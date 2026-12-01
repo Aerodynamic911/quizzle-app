@@ -14,9 +14,19 @@ const POOL: Mystere[] = (() => {
 
 export const TAILLE_POOL = POOL.length;
 
-/** Tous les mystères du jeu (pour retrouver celui d'un défi d'ami). */
+/**
+ * Mystères des événements publiés par le serveur après le lancement (ex. Noël) : ils ne sont pas dans POOL,
+ * calculé une seule fois au démarrage avec les seuls événements livrés avec l'appli.
+ */
+function mysteresEvenementsServeur(): Mystere[] {
+  const dansPool = new Set(POOL.map((m) => m.id));
+  return EVENEMENTS.flatMap((e) => e.etapes).filter((m) => !dansPool.has(m.id));
+}
+
+/** Tous les mystères du jeu, y compris ceux des événements du serveur (pour retrouver celui d'un défi d'ami). */
 export function tousLesMysteres(): Mystere[] {
-  return POOL;
+  const serveur = mysteresEvenementsServeur();
+  return serveur.length ? [...POOL, ...serveur] : POOL;
 }
 
 const poolsParAge = new Map<TrancheAge, Mystere[]>();
@@ -85,7 +95,7 @@ export function mystereAventure(niveau: number, reessai = 0, age: TrancheAge = '
 
 /** Retrouve un mystère de la liste par son identifiant (pour reprendre un niveau en cours). */
 export function mystereParId(id: string): Mystere | null {
-  return POOL.find((m) => m.id === id) ?? null;
+  return POOL.find((m) => m.id === id) ?? mysteresEvenementsServeur().find((m) => m.id === id) ?? null;
 }
 
 /** Combien d'identifiants on garde en mémoire. */
