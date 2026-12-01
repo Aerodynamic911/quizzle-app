@@ -603,7 +603,7 @@ def page_lien():
     return html
 
 
-def page_jouer(source=''):
+def page_jouer(source='', base='jouer'):
     """Pages « /jouer » pour les réseaux sociaux (vouvoiement) : même logique que /quizzle (iPhone -> App Store,
     Android -> Google Play, sinon boutons), mais une adresse par réseau (/jouer/facebook/, etc.) afin de mesurer
     d'où viennent les visiteurs dans le tableau de bord (qui compte les pages vues par chemin)."""
@@ -611,7 +611,7 @@ def page_jouer(source=''):
     racine = '../' * prof
     t = dict(TEXTES['fr'], racine=racine, url_conf=racine + 'confidentialite.html', url_ment=racine + 'mentions-legales.html')
     t_en = TEXTES['en']
-    chemin = 'jouer/' + (source + '/' if source else '')
+    chemin = base + '/' + (source + '/' if source else '')
     titre = 'Quizzle : téléchargez le jeu des mystères, gratuit'
     desc = 'Six indices, une seule réponse. Quizzle est gratuit, sans pub, et créé en famille. Téléchargez-le sur iPhone et Android.'
     html = ouverture_page(t, titre, desc, 'en/', chemin, noindex=True)
@@ -656,6 +656,15 @@ if __name__ == '__main__':
     ecrire('jouer/index.html', page_jouer())
     for _src in ('facebook', 'instagram', 'tiktok', 'youtube'):
         ecrire(f'jouer/{_src}/index.html', page_jouer(_src))
+    # Liens profonds de l'appli (événements intégrés et promotions de l'App Store) : si Quizzle est installé, le
+    # téléphone ouvre l'appli directement (fichier .well-known/apple-app-site-association) ; sinon, page de téléchargement.
+    ecrire('evenement/index.html', page_jouer(base='evenement'))
+    ecrire('boutique/index.html', page_jouer(base='boutique'))
+    ecrire('.well-known/apple-app-site-association', json.dumps({'applinks': {'details': [{
+        'appIDs': ['SCS33T25YR.com.occitangames.quizzle'],
+        'components': [{'/': '/evenement*'}, {'/': '/boutique*'}],
+    }]}}, indent=2) + '\n')
+    ecrire('_headers', '/.well-known/apple-app-site-association\n  Content-Type: application/json\n')
     ecrire('confidentialite.html', page_texte(fr, PRIVACY['fr'], 'confidentialite.html', 'en/privacy.html'))
     ecrire('en/privacy.html', page_texte(en, PRIVACY['en'], 'en/privacy.html', 'confidentialite.html'))
     ecrire('mentions-legales.html', page_texte(fr, LEGAL['fr'], 'mentions-legales.html', 'en/legal.html'))

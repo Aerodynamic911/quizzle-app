@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "SCS33T25YR.com.occitangames.quizzle"
+        ],
+        "components": [
+          {
+            "/": "/evenement*"
+          },
+          {
+            "/": "/boutique*"
+          }
+        ]
+      }
+    ]
+  }
+}
