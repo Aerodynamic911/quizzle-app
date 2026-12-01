@@ -14,7 +14,10 @@ export const FOURNISSEURS: Fournisseur[] = Platform.OS === 'ios' ? ['apple', 'go
 export const FOURNISSEUR: Fournisseur = FOURNISSEURS[0];
 
 export type ErreurCompte = 'annule' | 'indisponible' | 'deja_lie' | 'aucune_sauvegarde' | 'sauvegarde_vide' | 'autre_telephone' | 'reseau' | 'inconnue';
-export type ResultatCompte = { ok: true } | { ok: false; erreur: ErreurCompte };
+export type ResultatCompte = { ok: true } | { ok: false; erreur: ErreurCompte; code?: string };
+
+/** Code de la dernière erreur de connexion Apple/Google (affiché au joueur pour faciliter l'aide). */
+let dernierCode: string | undefined;
 
 /** Vrai quand la connexion est possible sur cet appareil. */
 export async function sauvegardeDisponible(): Promise<boolean> {
@@ -40,15 +43,17 @@ async function obtenirJeton(fournisseur: Fournisseur): Promise<string | 'annule'
     return r.data.idToken ?? null;
   } catch (e: any) {
     if (e?.code === 'ERR_REQUEST_CANCELED' || e?.code === 'SIGN_IN_CANCELLED' || e?.code === '12501') return 'annule';
+    dernierCode = e?.code != null ? String(e.code) : e?.message ? String(e.message).slice(0, 40) : undefined;
     return null;
   }
 }
 
 /** Lie le compte Apple/Google à ce joueur et envoie une première sauvegarde. */
 export async function lierCompte(fournisseur: Fournisseur = FOURNISSEUR): Promise<ResultatCompte> {
+  dernierCode = undefined;
   const jeton = await obtenirJeton(fournisseur);
   if (jeton === 'annule') return { ok: false, erreur: 'annule' };
-  if (!jeton) return { ok: false, erreur: 'indisponible' };
+  if (!jeton) return { ok: false, erreur: 'indisponible', code: dernierCode };
   try {
     // Le compte en ligne anonyme est créé ici si le joueur n'a pas encore choisi de pseudo.
     const compte = (await compteLocal()) ?? (await creerCompte());
@@ -66,9 +71,10 @@ export async function lierCompte(fournisseur: Fournisseur = FOURNISSEUR): Promis
 
 /** Nouveau téléphone : retrouve le joueur et sa progression grâce à son compte Apple/Google. */
 export async function restaurerProgression(fournisseur: Fournisseur = FOURNISSEUR): Promise<ResultatCompte> {
+  dernierCode = undefined;
   const jeton = await obtenirJeton(fournisseur);
   if (jeton === 'annule') return { ok: false, erreur: 'annule' };
-  if (!jeton) return { ok: false, erreur: 'indisponible' };
+  if (!jeton) return { ok: false, erreur: 'indisponible', code: dernierCode };
   try {
     const r = await appeler('/v1/compte/restaurer', 'POST', null, { fournisseur, jeton });
     if (r.status === 404) return { ok: false, erreur: 'aucune_sauvegarde' };

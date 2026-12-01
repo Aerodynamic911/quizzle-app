@@ -67,7 +67,7 @@ export default function SauvegardeBloc({ onRestaure }: Props) {
     setMessage('');
     const r = await lierCompte(f);
     setOccupe(false);
-    if (!r.ok) setMessage(MESSAGES[r.erreur]());
+    if (!r.ok) setMessage(MESSAGES[r.erreur]() + (r.code ? ` (${r.code})` : ''));
     await rafraichir();
   }
 
@@ -102,7 +102,7 @@ export default function SauvegardeBloc({ onRestaure }: Props) {
               setMessage(tr('Progression restaurée !', 'Progress restored!'));
               onRestaure();
             } else {
-              setMessage(MESSAGES[r.erreur]());
+              setMessage(MESSAGES[r.erreur]() + (r.code ? ` (${r.code})` : ''));
             }
           },
         },

@@ -195,6 +195,19 @@ function Application() {
     return () => abonnement.remove();
   }, []);
 
+  // Liens profonds : quizzle://evenement et https://occitangames.com/evenement… ouvrent l'événement en cours.
+  useEffect(() => {
+    if (!pret) return;
+    const ouvrir = (url: string | null) => {
+      if (url && /^(quizzle:\/\/evenement|https:\/\/(www\.)?occitangames\.com\/evenement)/i.test(url)) {
+        setEcran({ nom: 'evenement', id: evenementEnCours().id });
+      }
+    };
+    Linking.getInitialURL().then(ouvrir).catch(() => {});
+    const abo = Linking.addEventListener('url', (e) => ouvrir(e.url));
+    return () => abo.remove();
+  }, [pret]);
+
   // Contenus du serveur : au démarrage, puis chaque fois que l'appli revient au premier plan.
   useEffect(() => {
     if (!pret) return;
