@@ -110,6 +110,25 @@ export default function AccessoiresSkin({ skin }: { skin: string }) {
           <Rect x="94" y="38" width="12" height="9" rx="2" fill="#E5B338" />
         </G>
       );
+    case 'pere-noel':
+      // Bonnet de Noël rouge à bord de fourrure blanche, pompon et brin de houx.
+      return (
+        <G>
+          <Path d="M24 50 Q44 4 116 4 Q172 6 188 40 Q182 46 176 50 Z" fill="#E5484D" stroke="#8E1B22" strokeWidth="2.4" strokeLinejoin="round" />
+          <Path d="M50 34 Q76 12 118 12" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="6" strokeLinecap="round" fill="none" />
+          <Rect x="12" y="38" width="176" height="22" rx="11" fill="#FFFFFF" stroke="#C9CEDC" strokeWidth="2" />
+          {[30, 54, 78, 102, 126, 150, 172].map((x, i) => (
+            <Circle key={i} cx={x} cy={i % 2 ? 46 : 52} r="2.6" fill="#E3E7F0" />
+          ))}
+          <Circle cx="186" cy="42" r="12" fill="#FFFFFF" stroke="#C9CEDC" strokeWidth="2" />
+          <Circle cx="182" cy="38" r="3.5" fill="#FFFFFF" />
+          <Path d="M36 48 Q28 36 16 40 Q24 44 22 50 Q30 46 36 48 Z" fill="#2FA866" stroke="#1A6B3E" strokeWidth="1.4" strokeLinejoin="round" />
+          <Path d="M36 48 Q46 36 58 40 Q50 44 52 50 Q44 46 36 48 Z" fill="#2FA866" stroke="#1A6B3E" strokeWidth="1.4" strokeLinejoin="round" />
+          <Circle cx="33" cy="51" r="4" fill="#E8453C" stroke="#8E1B22" strokeWidth="1" />
+          <Circle cx="40" cy="52" r="4" fill="#E8453C" stroke="#8E1B22" strokeWidth="1" />
+          <Circle cx="36.5" cy="45.5" r="4" fill="#E8453C" stroke="#8E1B22" strokeWidth="1" />
+        </G>
+      );
     default:
       return null;
   }
