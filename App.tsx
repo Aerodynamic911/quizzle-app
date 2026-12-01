@@ -44,7 +44,7 @@ import Aventure from './src/screens/Aventure';
 import Boutique from './src/screens/Boutique';
 import Collection from './src/screens/Collection';
 import { acheterGlacon, acheterJoker, acheterJokerPasser, acheterJokerTemps, acheterSkin, equiperSkin } from './src/game/boutique';
-import { skinDEvenement, skinParId } from './src/game/skins';
+import { skinDEvenement, skinParId, skinsDEvenementDus } from './src/game/skins';
 import { SkinContext } from './src/ui/SkinContext';
 import RecompenseModal, { Recompense } from './src/ui/RecompenseModal';
 import NouveautesModal from './src/ui/NouveautesModal';
@@ -152,7 +152,7 @@ function Application() {
   const chargerTout = async () => {
       // Les événements téléchargés doivent être connus avant de lire la progression (sinon leurs étapes seraient oubliées).
       await chargerContenusLocaux();
-      const [s, j, p, pr, col, qu] = await Promise.all([
+      const [s0, j, p, pr, col, qu] = await Promise.all([
         chargerStats(),
         chargerJour(),
         chargerPreferences(),
@@ -161,8 +161,15 @@ function Application() {
         chargerQuetes(),
       ]);
       quetesRef.current = qu;
+      let s = s0;
       setEtatAvis(await chargerEtatAvis());
       setQuetes(qu);
+      // Skins d'événement mérités mais absents (événement terminé avant que son skin n'existe) : ils sont remis au joueur.
+      const skinsDus = skinsDEvenementDus(s.skins, (id) => evenementDe(pr, id).faites >= NB_ETAPES);
+      if (skinsDus.length) {
+        s = { ...s, skins: [...s.skins, ...skinsDus.map((sk) => sk.id)] };
+        sauverStats(s);
+      }
       setStats(s);
       setJour(j);
       setPrefs(p);
@@ -174,6 +181,7 @@ function Application() {
         sauverCollection([...col, ...dues]);
         setRecompenses(dues.map((id) => carteParId(id)).filter((c) => !!c).map((carte) => ({ type: 'carte' as const, carte: carte! })));
       }
+      if (skinsDus.length) setRecompenses((r) => [...r, ...skinsDus.map((skin) => ({ type: 'skin' as const, skin }))]);
       setNiveauVu(pr.aventure.niveau);
       setPret(true);
   };

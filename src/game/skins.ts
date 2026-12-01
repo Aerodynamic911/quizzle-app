@@ -41,6 +41,7 @@ export const SKINS: Skin[] = [
   { id: 'pirate', emoji: '🏴‍☠️', nomFr: 'Pirate', nomEn: 'Pirate', origine: 'boutique', prix: PRIX_COSTUME },
   { id: 'explorateur', emoji: '🧭', nomFr: 'Explorateur', nomEn: 'Explorer', origine: 'evenement', prix: 0, evenement: 'merveilles' },
   { id: 'empereur', emoji: '⚔️', nomFr: 'Empereur', nomEn: 'Emperor', origine: 'evenement', prix: 0, evenement: 'histoire' },
+  { id: 'pere-noel', emoji: '🎅', nomFr: 'Père Noël', nomEn: 'Santa', origine: 'evenement', prix: 0, evenement: 'noel-2026' },
 ];
 
 export function skinParId(id: string): Skin {
@@ -54,6 +55,11 @@ export function nomSkin(s: Skin): string {
 /** Le skin offert quand on termine cet événement (undefined s'il n'y en a pas). */
 export function skinDEvenement(idEvenement: string): Skin | undefined {
   return SKINS.find((s) => s.evenement === idEvenement);
+}
+
+/** Skins d'événement mérités (événement terminé) mais pas encore possédés : par exemple un événement fini avant que son skin n'existe dans l'appli. */
+export function skinsDEvenementDus(possedes: string[], termine: (idEvenement: string) => boolean): Skin[] {
+  return SKINS.filter((s) => s.origine === 'evenement' && s.evenement && !possedes.includes(s.id) && termine(s.evenement));
 }
 
 /** Couleurs du corps et du couvercle de la mascotte. */
@@ -92,6 +98,7 @@ const PALETTES: Record<string, Partial<Palette>> = {
   astronaute: { c0: '#FFFFFF', c1: '#E8EDF7', c2: '#B8C2D9', dos: '#6F7A96', bord: '#8D98B3', ombre: '#4E5873', bras: '#DDE3F0', brasBord: '#8D98B3', l0: '#9FB4FF', l1: '#5C78E0', l2: '#2E3F9E' },
   pirate: { l0: '#555B73', l1: '#2E3347', l2: '#171A28' },
   empereur: { l0: '#5C7CFF', l1: '#2F4FD0', l2: '#17288A' },
+  'pere-noel': { l0: '#7BE0A0', l1: '#2FA866', l2: '#1A6B3E' },
 };
 
 export function paletteDe(skin: string): Palette {
