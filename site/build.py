@@ -603,7 +603,7 @@ def page_lien():
     return html
 
 
-def page_jouer(source='', base='jouer'):
+def page_jouer(source=''):
     """Pages « /jouer » pour les réseaux sociaux (vouvoiement) : même logique que /quizzle (iPhone -> App Store,
     Android -> Google Play, sinon boutons), mais une adresse par réseau (/jouer/facebook/, etc.) afin de mesurer
     d'où viennent les visiteurs dans le tableau de bord (qui compte les pages vues par chemin)."""
@@ -611,7 +611,7 @@ def page_jouer(source='', base='jouer'):
     racine = '../' * prof
     t = dict(TEXTES['fr'], racine=racine, url_conf=racine + 'confidentialite.html', url_ment=racine + 'mentions-legales.html')
     t_en = TEXTES['en']
-    chemin = base + '/' + (source + '/' if source else '')
+    chemin = 'jouer/' + (source + '/' if source else '')
     titre = 'Quizzle : téléchargez le jeu des mystères, gratuit'
     desc = 'Six indices, une seule réponse. Quizzle est gratuit, sans pub, et créé en famille. Téléchargez-le sur iPhone et Android.'
     html = ouverture_page(t, titre, desc, 'en/', chemin, noindex=True)
@@ -641,6 +641,67 @@ def page_jouer(source='', base='jouer'):
     return html
 
 
+
+# Pages d'ouverture des liens profonds de l'appli (voir src/game/liens.ts de l'appli, version 1.4.1).
+# Android : ouvre l'appli (intent://), ou Google Play si elle n'est pas installée.
+# iPhone : bouton « Ouvrir dans Quizzle » (quizzle://) et bouton App Store ; le code reste affiché pour le saisir à la main.
+ROUTES_OUVRIR = {
+    'evenement': dict(fr="L’événement du mois", en='Event of the month', dfr="Ouvrez l’événement du mois dans Quizzle.", den='Open the event of the month in Quizzle.'),
+    'boutique': dict(fr='La boutique Quizzle', en='The Quizzle shop', dfr='Ouvrez la boutique de Quizzle : skins, jokers et promotions.', den='Open the Quizzle shop: skins, jokers and deals.'),
+    'jour': dict(fr='Le mystère du jour', en='Today’s mystery', dfr='Six indices, une seule réponse : à vous de jouer !', den='Six clues, one answer: your turn!'),
+    'defi': dict(fr='Un ami vous défie !', en='A friend challenges you!', dfr='Même mystère, mêmes indices : ferez-vous mieux ?', den='Same mystery, same clues: can you do better?',
+                 cfr='Dans Quizzle, touchez « Entre amis » et entrez le code :', cen='In Quizzle, tap “With friends” and enter the code:'),
+    'ami': dict(fr='Un ami vous invite', en='A friend invites you', dfr='Ajoutez votre ami dans Quizzle pour comparer vos résultats et vous défier.', den='Add your friend in Quizzle to compare results and challenge each other.',
+                cfr='Dans Quizzle, ouvrez votre profil, onglet Amis, et entrez le code :', cen='In Quizzle, open your profile, Friends tab, and enter the code:'),
+    'clan': dict(fr='Rejoignez un clan', en='Join a clan', dfr='Rejoignez le clan de vos amis ou de votre famille dans Quizzle.', den='Join your friends’ or family’s clan in Quizzle.',
+                 cfr='Dans Quizzle, ouvrez votre profil, onglet Clans, et entrez le code :', cen='In Quizzle, open your profile, Clans tab, and enter the code:'),
+}
+
+SCRIPT_OUVRIR = """<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var android = /Android/.test(ua);
+  var langue = ((navigator.language || 'fr') + '').slice(0, 2) === 'fr' ? 'fr' : 'en';
+  var nodes = document.querySelectorAll('[data-l]');
+  for (var i = 0; i < nodes.length; i++) nodes[i].hidden = nodes[i].getAttribute('data-l') !== langue;
+  var m = /[?&]c=([^&#]*)/.exec(location.search);
+  var code = m ? decodeURIComponent(m[1]).toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 16) : '';
+  var chemin = ROUTE + (code ? '/' + code : '');
+  document.getElementById('ouvrir').href = 'quizzle://' + chemin;
+  var bloc = document.getElementById('bloc-code');
+  if (bloc && code) { document.getElementById('code').textContent = code; bloc.hidden = false; }
+  if (android) {
+    location.replace('intent://' + chemin + '#Intent;scheme=quizzle;package=com.occitangames.quizzle;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end');
+  }
+})();
+</script>
+"""
+
+
+def page_ouvrir(route):
+    r = ROUTES_OUVRIR[route]
+    t = dict(TEXTES['fr'], racine='../', url_conf='../confidentialite.html', url_ment='../mentions-legales.html')
+    html = ouverture_page(t, 'Quizzle : ' + r['fr'], r['dfr'], 'en/', route + '/', noindex=True)
+    html += entete(t, '../en/', accueil=False)
+    bloc_code = ''
+    if 'cfr' in r:
+        bloc_code = ('<div id="bloc-code" hidden style="margin-top:22px"><p class="note"><span data-l="fr">%s</span><span data-l="en" hidden>%s</span></p>\n'
+                     '<p id="code" style="font-size:30px;font-weight:800;letter-spacing:4px;margin:8px 0 0"></p></div>') % (r['cfr'], r['cen'])
+    html += '''<main id="contenu" class="page lien"><div class="conteneur" style="text-align:center">
+%s
+<h1><span data-l="fr">%s</span><span data-l="en" hidden>%s</span></h1>
+<p class="chapeau" style="margin:14px auto 22px"><span data-l="fr">%s</span><span data-l="en" hidden>%s</span></p>
+<p><a id="ouvrir" class="boutique" style="display:inline-block" href="quizzle://%s"><strong><span data-l="fr">Ouvrir dans Quizzle</span><span data-l="en" hidden>Open in Quizzle</span></strong></a></p>
+<p class="note" style="margin:22px 0 10px"><span data-l="fr">Pas encore Quizzle ? Gratuit, sans pub :</span><span data-l="en" hidden>No Quizzle yet? Free, no ads:</span></p>
+<div style="display:flex;justify-content:center">%s</div>
+%s
+</div></main>
+''' % (mot_marque(), r['fr'], r['en'], r['dfr'], r['den'], route, boutiques(t), bloc_code)
+    html += SCRIPT_OUVRIR.replace('ROUTE', json.dumps(route)).replace('PLAY', json.dumps(LIEN_GOOGLE_PLAY))
+    html += pied(t)
+    return html
+
+
 def ecrire(chemin, contenu):
     complet = os.path.join(ICI, chemin)
     os.makedirs(os.path.dirname(complet), exist_ok=True)
@@ -656,13 +717,12 @@ if __name__ == '__main__':
     ecrire('jouer/index.html', page_jouer())
     for _src in ('facebook', 'instagram', 'tiktok', 'youtube'):
         ecrire(f'jouer/{_src}/index.html', page_jouer(_src))
-    # Liens profonds de l'appli (événements intégrés et promotions de l'App Store) : si Quizzle est installé, le
-    # téléphone ouvre l'appli directement (fichier .well-known/apple-app-site-association) ; sinon, page de téléchargement.
-    ecrire('evenement/index.html', page_jouer(base='evenement'))
-    ecrire('boutique/index.html', page_jouer(base='boutique'))
+    # Liens profonds de l'appli (événements intégrés et promotions de l'App Store, défis, invitations, mystère du jour).
+    for _route in ROUTES_OUVRIR:
+        ecrire(f'{_route}/index.html', page_ouvrir(_route))
     ecrire('.well-known/apple-app-site-association', json.dumps({'applinks': {'details': [{
         'appIDs': ['SCS33T25YR.com.occitangames.quizzle'],
-        'components': [{'/': '/evenement*'}, {'/': '/boutique*'}],
+        'components': [c for _r in ROUTES_OUVRIR for c in ({'/': f'/{_r}'}, {'/': f'/{_r}/*'})],
     }]}}, indent=2) + '\n')
     ecrire('_headers', '/.well-known/apple-app-site-association\n  Content-Type: application/json\n')
     ecrire('confidentialite.html', page_texte(fr, PRIVACY['fr'], 'confidentialite.html', 'en/privacy.html'))

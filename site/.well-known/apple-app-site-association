@@ -7,10 +7,40 @@
         ],
         "components": [
           {
-            "/": "/evenement*"
+            "/": "/evenement"
           },
           {
-            "/": "/boutique*"
+            "/": "/evenement/*"
+          },
+          {
+            "/": "/boutique"
+          },
+          {
+            "/": "/boutique/*"
+          },
+          {
+            "/": "/jour"
+          },
+          {
+            "/": "/jour/*"
+          },
+          {
+            "/": "/defi"
+          },
+          {
+            "/": "/defi/*"
+          },
+          {
+            "/": "/ami"
+          },
+          {
+            "/": "/ami/*"
+          },
+          {
+            "/": "/clan"
+          },
+          {
+            "/": "/clan/*"
           }
         ]
       }
