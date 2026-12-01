@@ -195,12 +195,22 @@ function Application() {
     return () => abonnement.remove();
   }, []);
 
-  // Liens profonds : quizzle://evenement et https://occitangames.com/evenement… ouvrent l'événement en cours.
+  // Liens profonds (événements intégrés et promotions de l'App Store, réseaux, site) :
+  //   quizzle://evenement ou https://occitangames.com/evenement (suivi ou non d'un identifiant) → l'événement en cours ;
+  //   quizzle://boutique ou https://occitangames.com/boutique → la boutique (promotions, skins) ;
+  //   quizzle://jour, aventure, collection, quetes, sprint, vf → l'écran correspondant.
   useEffect(() => {
     if (!pret) return;
     const ouvrir = (url: string | null) => {
-      if (url && /^(quizzle:\/\/evenement|https:\/\/(www\.)?occitangames\.com\/evenement)/i.test(url)) {
+      if (!url) return;
+      const m = /^(?:quizzle:\/\/|https:\/\/(?:www\.)?occitangames\.com\/)([a-z-]+)\/?([A-Za-z0-9_-]*)/i.exec(url);
+      if (!m) return;
+      const route = m[1].toLowerCase();
+      if (route === 'evenement') {
+        // Toujours l'événement en cours (un id d'événement futur ou passé ne doit pas l'ouvrir hors de ses dates).
         setEcran({ nom: 'evenement', id: evenementEnCours().id });
+      } else if (route === 'boutique' || route === 'jour' || route === 'aventure' || route === 'collection' || route === 'quetes' || route === 'sprint' || route === 'vf') {
+        setEcran({ nom: route });
       }
     };
     Linking.getInitialURL().then(ouvrir).catch(() => {});
