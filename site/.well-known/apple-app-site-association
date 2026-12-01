@@ -1,0 +1,49 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "SCS33T25YR.com.occitangames.quizzle"
+        ],
+        "components": [
+          {
+            "/": "/evenement"
+          },
+          {
+            "/": "/evenement/*"
+          },
+          {
+            "/": "/boutique"
+          },
+          {
+            "/": "/boutique/*"
+          },
+          {
+            "/": "/jour"
+          },
+          {
+            "/": "/jour/*"
+          },
+          {
+            "/": "/defi"
+          },
+          {
+            "/": "/defi/*"
+          },
+          {
+            "/": "/ami"
+          },
+          {
+            "/": "/ami/*"
+          },
+          {
+            "/": "/clan"
+          },
+          {
+            "/": "/clan/*"
+          }
+        ]
+      }
+    ]
+  }
+}
