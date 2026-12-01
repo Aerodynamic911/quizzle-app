@@ -36,32 +36,62 @@
             {
               "scheme": "https",
               "host": "occitangames.com",
-              "pathPrefix": "/evenement"
+              "path": "/evenement"
             },
             {
               "scheme": "https",
               "host": "occitangames.com",
-              "pathPrefix": "/boutique"
+              "pathPrefix": "/evenement/"
             },
             {
               "scheme": "https",
               "host": "occitangames.com",
-              "pathPrefix": "/jour"
+              "path": "/boutique"
             },
             {
               "scheme": "https",
               "host": "occitangames.com",
-              "pathPrefix": "/defi"
+              "pathPrefix": "/boutique/"
             },
             {
               "scheme": "https",
               "host": "occitangames.com",
-              "pathPrefix": "/ami"
+              "path": "/jour"
             },
             {
               "scheme": "https",
               "host": "occitangames.com",
-              "pathPrefix": "/clan"
+              "pathPrefix": "/jour/"
+            },
+            {
+              "scheme": "https",
+              "host": "occitangames.com",
+              "path": "/defi"
+            },
+            {
+              "scheme": "https",
+              "host": "occitangames.com",
+              "pathPrefix": "/defi/"
+            },
+            {
+              "scheme": "https",
+              "host": "occitangames.com",
+              "path": "/ami"
+            },
+            {
+              "scheme": "https",
+              "host": "occitangames.com",
+              "pathPrefix": "/ami/"
+            },
+            {
+              "scheme": "https",
+              "host": "occitangames.com",
+              "path": "/clan"
+            },
+            {
+              "scheme": "https",
+              "host": "occitangames.com",
+              "pathPrefix": "/clan/"
             }
           ],
           "category": [
