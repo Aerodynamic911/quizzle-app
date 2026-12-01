@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { EVENEMENTS, NB_ETAPES, evenementEnCours } from './src/data/evenements';
 import { NB_VUS_GARDES, choisirMystereAventure, essaisAventure, essaisEtape, mystereParId, tousLesMysteres } from './src/game/aventure';
 import { LIEN_PARTAGE } from './src/game/partage';
+import { lireLien } from './src/game/liens';
 import { Bonus, CADEAU_MERCI, PARTIES_CADEAU_MERCI } from './src/game/bonus';
 import { DELAI_AVIS_MS, MomentAvis, EtatAvis, bandeauAvisVisible, boutonAvisVisible, chargerEtatAvis, demanderAvisNatif, doitDemanderAvis, partiesJouees, sauverEtatAvis } from './src/game/avis';
 import { LIEN_AVIS } from './src/config';
@@ -85,7 +86,7 @@ const BOSS_PIECES = 25;
 type Ecran =
   | { nom: 'accueil' }
   | { nom: 'preferences' }
-  | { nom: 'profil'; retour: 'accueil' | 'preferences'; depuisNotification?: boolean }
+  | { nom: 'profil'; retour: 'accueil' | 'preferences'; depuisNotification?: boolean; invitation?: { type: 'ami' | 'clan'; code: string } }
   | { nom: 'jour' }
   | { nom: 'aventure' }
   | { nom: 'aventure-jeu'; niveau: number; essai: number; mystere: Mystere }
@@ -195,22 +196,27 @@ function Application() {
     return () => abonnement.remove();
   }, []);
 
-  // Liens profonds (événements intégrés et promotions de l'App Store, réseaux, site) :
-  //   quizzle://evenement ou https://occitangames.com/evenement (suivi ou non d'un identifiant) → l'événement en cours ;
-  //   quizzle://boutique ou https://occitangames.com/boutique → la boutique (promotions, skins) ;
-  //   quizzle://jour, aventure, collection, quetes, sprint, vf → l'écran correspondant.
+  // Liens profonds (événements intégrés et promotions de l'App Store, partages, site) : voir src/game/liens.ts.
   useEffect(() => {
     if (!pret) return;
     const ouvrir = (url: string | null) => {
-      if (!url) return;
-      const m = /^(?:quizzle:\/\/|https:\/\/(?:www\.)?occitangames\.com\/)([a-z-]+)\/?([A-Za-z0-9_-]*)/i.exec(url);
-      if (!m) return;
-      const route = m[1].toLowerCase();
-      if (route === 'evenement') {
-        // Toujours l'événement en cours (un id d'événement futur ou passé ne doit pas l'ouvrir hors de ses dates).
-        setEcran({ nom: 'evenement', id: evenementEnCours().id });
-      } else if (route === 'boutique' || route === 'jour' || route === 'aventure' || route === 'collection' || route === 'quetes' || route === 'sprint' || route === 'vf') {
-        setEcran({ nom: route });
+      const lien = lireLien(url);
+      if (!lien) return;
+      switch (lien.route) {
+        case 'evenement':
+          // Toujours l'événement en cours (un id d'événement futur ou passé ne doit pas l'ouvrir hors de ses dates).
+          setEcran({ nom: 'evenement', id: evenementEnCours().id });
+          break;
+        case 'defi':
+          // Code invalide (ou mystère absent de cette version) : on reste où l'on est.
+          if (lien.code) lancerDefi(lien.code);
+          break;
+        case 'ami':
+        case 'clan':
+          setEcran({ nom: 'profil', retour: 'accueil', invitation: lien.code ? { type: lien.route, code: lien.code } : undefined });
+          break;
+        default:
+          setEcran({ nom: lien.route });
       }
     };
     Linking.getInitialURL().then(ouvrir).catch(() => {});
@@ -567,6 +573,8 @@ function Application() {
           alertes={alertes}
           onAlertes={actualiserAlertes}
           depuisNotification={ecran.depuisNotification}
+          invitation={ecran.invitation}
+          key={ecran.invitation ? `profil-${ecran.invitation.type}-${ecran.invitation.code}` : 'profil'}
         />
       )}
 

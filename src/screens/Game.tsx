@@ -18,7 +18,8 @@ import { jouerEffet } from '../audio/effets';
 import { Mystere } from '../data/mysteres';
 import { MAX_ESSAIS, PASSE, estCorrect, normaliser } from '../game/engine';
 import { PARTAGES_PAR_JOKER } from '../config';
-import { LIEN_PARTAGE, messagePartage } from '../game/partage';
+import { messagePartage } from '../game/partage';
+import { lienPartage } from '../game/liens';
 import { Difficulte, INDICES_DE_BASE } from '../game/preferences';
 import { gainPieces } from '../game/boutique';
 import { genererCode } from '../game/social';
@@ -287,18 +288,18 @@ export default function Game({
     const code = genererCode(mystereBrut.id, essais);
     const accroche = gagne
       ? tr(
-          '🎯 Je te défie sur Quizzle ! J’ai trouvé en {n} essai{s}… à toi de faire mieux 😏',
-          '🎯 I challenge you on Quizzle! I found it in {n} attempt{s}… your turn to beat that 😏',
+          '🎯 Je l’ai trouvé en {n} essai{s}, à toi ! 😏',
+          '🎯 I found it in {n} attempt{s}, your turn! 😏',
           { n: essais, s: essais > 1 ? 's' : '' },
         )
       : tr(
-          '🎯 Je te défie sur Quizzle ! Celui-là m’a battu… tu arriveras à le trouver ? 😏',
-          '🎯 I challenge you on Quizzle! This one beat me… think you can find it? 😏',
+          '🎯 Celui-là m’a battu… tu arriveras à le trouver ? 😏',
+          '🎯 This one beat me… think you can find it? 😏',
         );
     const message = tr(
-      '{accroche}\n\n1️⃣ Télécharge Quizzle (gratuit, sans pub) :\n{lien}\n2️⃣ Touche « Entre amis »\n3️⃣ Entre le code : {code}\n\nTu auras exactement le même mystère que moi. Tu relèves le défi ?',
-      '{accroche}\n\n1️⃣ Download Quizzle (free, no ads):\n{lien}\n2️⃣ Tap “With friends”\n3️⃣ Enter the code: {code}\n\nYou’ll get exactly the same mystery as me. Challenge accepted?',
-      { accroche, lien: LIEN_PARTAGE, code },
+      '{accroche}\n👉 {lien}\n\nTu auras exactement le même mystère que moi. Pas encore Quizzle ? Le lien t’envoie vers le store (gratuit, sans pub), puis touche « Entre amis » et entre le code {code}.',
+      '{accroche}\n👉 {lien}\n\nYou’ll get exactly the same mystery as me. No Quizzle yet? The link takes you to the store (free, no ads), then tap “With friends” and enter the code {code}.',
+      { accroche, lien: lienPartage('defi', code), code },
     );
     try {
       const r = await Share.share({ message });

@@ -36,6 +36,8 @@ interface Props {
   onAlertes?: () => void;
   /** Ouvert en touchant une notification : on défile jusqu'aux onglets Amis / Défis. */
   depuisNotification?: boolean;
+  /** Ouvert par un lien d'invitation : onglet Amis ou Clans, avec le code prérempli. */
+  invitation?: { type: 'ami' | 'clan'; code: string };
 }
 
 const MESSAGES_ERREUR: Record<ErreurPseudo, () => string> = {
@@ -52,8 +54,10 @@ const MESSAGES_ERREUR: Record<ErreurPseudo, () => string> = {
   inconnue: () => tr('Une erreur est survenue. Réessayez plus tard.', 'Something went wrong. Please try again later.'),
 };
 
-export default function ProfilEcran({ onRetour, jour, resultatDuJour, onRelever, alertes = AUCUNE_ALERTE, onAlertes, depuisNotification }: Props) {
-  const [onglet, setOnglet] = useState<'amis' | 'groupes' | 'defis'>(alertes.amis === 0 && alertes.defis > 0 ? 'defis' : 'amis');
+export default function ProfilEcran({ onRetour, jour, resultatDuJour, onRelever, alertes = AUCUNE_ALERTE, onAlertes, depuisNotification, invitation }: Props) {
+  const [onglet, setOnglet] = useState<'amis' | 'groupes' | 'defis'>(
+    invitation ? (invitation.type === 'clan' ? 'groupes' : 'amis') : alertes.amis === 0 && alertes.defis > 0 ? 'defis' : 'amis',
+  );
   const [notifs, setNotifs] = useState<EtatNotifs>('jamais');
   const defilement = useRef<ScrollView>(null);
   useEffect(() => {
@@ -285,7 +289,7 @@ export default function ProfilEcran({ onRetour, jour, resultatDuJour, onRelever,
               <View
                 style={styles.onglets}
                 onLayout={(e) => {
-                  if (depuisNotification) defilement.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 12), animated: true });
+                  if (depuisNotification || invitation) defilement.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 12), animated: true });
                 }}
               >
                 {(
@@ -301,8 +305,8 @@ export default function ProfilEcran({ onRetour, jour, resultatDuJour, onRelever,
                 ))}
               </View>
             )}
-            {profil && onglet === 'amis' && <AmisBloc codeAmi={profil.codeAmi} jour={jour} onChange={onAlertes} />}
-            {profil && onglet === 'groupes' && <GroupesBloc jour={jour} />}
+            {profil && onglet === 'amis' && <AmisBloc codeAmi={profil.codeAmi} jour={jour} onChange={onAlertes} codeInitial={invitation?.type === 'ami' ? invitation.code : undefined} />}
+            {profil && onglet === 'groupes' && <GroupesBloc jour={jour} codeInitial={invitation?.type === 'clan' ? invitation.code : undefined} />}
             {profil && onglet === 'defis' && <DefisBloc onRelever={onRelever} onChange={onAlertes} />}
 
             {profil && (

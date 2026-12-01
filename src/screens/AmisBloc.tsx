@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { LIEN_QUIZZLE } from '../config';
+import { lienPartage } from '../game/liens';
 import {
   Ami,
   ErreurAmi,
@@ -21,6 +21,8 @@ interface Props {
   codeAmi: string;
   jour: string;
   onChange?: () => void;
+  /** Code reçu par un lien d'invitation : prérempli dans « Ajouter un ami ». */
+  codeInitial?: string;
 }
 
 const MESSAGES: Record<ErreurAmi, () => string> = {
@@ -41,11 +43,11 @@ function libelleResultat(a: Ami): string {
     : tr('✅ A trouvé le mystère du jour en {n} essais', "✅ Found today's mystery in {n} tries", { n: a.resultat.essais });
 }
 
-export default function AmisBloc({ codeAmi, jour, onChange }: Props) {
+export default function AmisBloc({ codeAmi, jour, onChange, codeInitial }: Props) {
   const [liste, setListe] = useState<ListeAmis | null>(null);
   const [chargement, setChargement] = useState(true);
   const [horsLigne, setHorsLigne] = useState(false);
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(codeInitial ?? '');
   const [envoi, setEnvoi] = useState(false);
   const [message, setMessage] = useState<{ texte: string; erreur: boolean } | null>(null);
 
@@ -85,9 +87,9 @@ export default function AmisBloc({ codeAmi, jour, onChange }: Props) {
 
   function partager() {
     const texte = tr(
-      'Rejoins-moi sur Quizzle ! Mon code ami : {code}\n{lien}',
-      'Join me on Quizzle! My friend code: {code}\n{lien}',
-      { code: codeAmi, lien: LIEN_QUIZZLE },
+      'Rejoins-moi sur Quizzle ! Touche ce lien pour m’ajouter en ami :\n{lien}\n(ou entre mon code ami dans l’appli : {code})',
+      'Join me on Quizzle! Tap this link to add me as a friend:\n{lien}\n(or enter my friend code in the app: {code})',
+      { code: codeAmi, lien: lienPartage('ami', codeAmi) },
     );
     Share.share({ message: texte }).catch(() => {});
   }

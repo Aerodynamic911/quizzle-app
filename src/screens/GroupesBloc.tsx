@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { LIEN_QUIZZLE } from '../config';
+import { lienPartage } from '../game/liens';
 import {
   DetailGroupe,
   ErreurGroupe,
@@ -18,6 +18,8 @@ import { couleurs, rayon } from '../theme';
 
 interface Props {
   jour: string;
+  /** Code reçu par un lien d'invitation : prérempli dans « Rejoindre un clan ». */
+  codeInitial?: string;
 }
 
 type Onglet = 'jour' | 'semaine' | 'mois' | 'serie';
@@ -51,13 +53,13 @@ function texteValeur(l: LigneClassement, o: Onglet): string {
   return `${l[o]} pt${l[o] > 1 ? 's' : ''}`;
 }
 
-export default function GroupesBloc({ jour }: Props) {
+export default function GroupesBloc({ jour, codeInitial }: Props) {
   const [groupes, setGroupes] = useState<GroupeResume[] | null>(null);
   const [chargement, setChargement] = useState(true);
   const [horsLigne, setHorsLigne] = useState(false);
   const [message, setMessage] = useState<{ texte: string; erreur: boolean } | null>(null);
   const [nom, setNom] = useState('');
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(codeInitial ?? '');
   const [envoi, setEnvoi] = useState(false);
   const [ouvert, setOuvert] = useState<string | null>(null);
   const [detail, setDetail] = useState<DetailGroupe | null>(null);
@@ -123,9 +125,9 @@ export default function GroupesBloc({ jour }: Props) {
 
   function partager(d: DetailGroupe) {
     const texte = tr(
-      'Rejoins mon clan « {nom} » sur Quizzle ! Code du clan : {code}\n{lien}',
-      'Join my clan “{nom}” on Quizzle! Clan code: {code}\n{lien}',
-      { nom: d.nom, code: d.code, lien: LIEN_QUIZZLE },
+      'Rejoins mon clan « {nom} » sur Quizzle ! Touche ce lien :\n{lien}\n(ou entre le code du clan dans l’appli : {code})',
+      'Join my clan “{nom}” on Quizzle! Tap this link:\n{lien}\n(or enter the clan code in the app: {code})',
+      { nom: d.nom, code: d.code, lien: lienPartage('clan', d.code) },
     );
     Share.share({ message: texte }).catch(() => {});
   }

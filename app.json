@@ -19,10 +19,7 @@
         ],
         "CFBundleAllowMixedLocalizations": true
       },
-      "usesAppleSignIn": true,
-      "associatedDomains": [
-        "applinks:occitangames.com"
-      ]
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.occitangames.quizzle",
@@ -45,6 +42,26 @@
               "scheme": "https",
               "host": "occitangames.com",
               "pathPrefix": "/boutique"
+            },
+            {
+              "scheme": "https",
+              "host": "occitangames.com",
+              "pathPrefix": "/jour"
+            },
+            {
+              "scheme": "https",
+              "host": "occitangames.com",
+              "pathPrefix": "/defi"
+            },
+            {
+              "scheme": "https",
+              "host": "occitangames.com",
+              "pathPrefix": "/ami"
+            },
+            {
+              "scheme": "https",
+              "host": "occitangames.com",
+              "pathPrefix": "/clan"
             }
           ],
           "category": [
