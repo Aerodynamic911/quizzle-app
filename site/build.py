@@ -33,21 +33,26 @@ def mot_marque(texte='QUIZZLE'):
     R = 720
     cx, cy = 320, 112 + R
     corps = []
+    defs = []
     for i, l in enumerate(lettres):
         th = (i - (n - 1) / 2) * emplacement / R
         x = cx + R * math.sin(th)
         y = cy - R * math.cos(th)
         deg = math.degrees(th)
         couleur = PALETTE[i % len(PALETTE)]
+        # la lettre n'est écrite qu'une fois (dans <defs>) : les 12 calques la réutilisent avec <use>,
+        # pour que Google et les lecteurs d'écran lisent « QUIZZLE » et non « QQQQ… UUUU… » (04/12/2026)
+        defs.append('<text id="qz-l%d">%s</text>' % (i, l))
+        ref = '#qz-l%d' % i
         calques = []
         for dy in range(10, 0, -1):
-            calques.append('<text y="%d" fill="%s" stroke="%s" stroke-width="7" stroke-linejoin="round">%s</text>' % (dy, assombrir(couleur, 0.62 - dy * 0.012), '#1A0F4A', l))
-        calques.append('<text fill="%s" stroke="#1A0F4A" stroke-width="7" stroke-linejoin="round" paint-order="stroke">%s</text>' % (couleur, l))
-        calques.append('<text fill="%s" stroke="none">%s</text>' % (couleur, l))
+            calques.append('<use href="%s" y="%d" fill="%s" stroke="%s" stroke-width="7" stroke-linejoin="round"/>' % (ref, dy, assombrir(couleur, 0.62 - dy * 0.012), '#1A0F4A'))
+        calques.append('<use href="%s" fill="%s" stroke="#1A0F4A" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/>' % (ref, couleur))
+        calques.append('<use href="%s" fill="%s" stroke="none"/>' % (ref, couleur))
         corps.append(
             '<g transform="translate(%.1f %.1f) rotate(%.2f)"><g class="lettre" style="--i:%d" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="%d">%s</g></g>'
             % (x, y, deg, i, taille, ''.join(calques)))
-    return ('<svg class="mot-marque" viewBox="-24 0 688 190" role="img" aria-label="Quizzle">%s</svg>' % ''.join(corps))
+    return ('<svg class="mot-marque" viewBox="-24 0 688 190" role="img" aria-label="Quizzle"><defs>%s</defs>%s</svg>' % (''.join(defs), ''.join(corps)))
 
 
 def boutiques(t):
