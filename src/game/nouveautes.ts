@@ -3,7 +3,7 @@ import { Stats } from './storage';
 import { partiesJouees } from './avis';
 
 /** Version dont l'écran de nouveautés est affiché. À changer à chaque version qui a des nouveautés à annoncer. */
-export const VERSION_NOUVEAUTES = '1.4.0';
+export const VERSION_NOUVEAUTES = '1.4.2';
 /** Nombre maximum d'ouvertures de l'appli pendant lesquelles l'écran apparaît. */
 export const MAX_AFFICHAGES_NOUVEAUTES = 3;
 

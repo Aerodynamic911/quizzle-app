@@ -16,26 +16,26 @@ export default function NouveautesModal({ visible, onCompris, onSauvegarde }: Pr
   const lignes: { emoji: string; titre: string; texte: string }[] = [
     {
       emoji: '👥',
-      titre: tr('Jouez entre amis', 'Play with friends'),
+      titre: tr('Vos amis sur l’accueil', 'Your friends on the home screen'),
       texte: tr(
-        'Choisissez un pseudo, partagez votre code ami, comparez votre résultat du jour avec celui de vos amis, lancez des défis et des revanches. Tout se passe dans « Profil ».',
-        'Pick a nickname, share your friend code, compare today’s result with your friends, send challenges and rematches. It all happens in “Profile”.',
+        'Amis, clans et défis sont maintenant sur l’accueil, dans « Jouez entre amis ». Ajoutez vos amis, comparez votre résultat du jour et lancez un défi en un geste.',
+        'Friends, clans and challenges are now on the home screen, in “Play with friends”. Add your friends, compare today’s result and start a challenge in one tap.',
       ),
     },
     {
       emoji: '🛡️',
       titre: tr('Créez votre clan', 'Create your clan'),
       texte: tr(
-        'Réunissez votre famille, vos amis ou vos collègues dans un clan : un code à partager, un classement du jour et la fierté d’être le clan le plus malin. À retrouver dans l’onglet « Clans » de votre profil.',
-        'Bring your family, friends or coworkers together in a clan: a code to share, a daily ranking and the pride of being the smartest clan. Find it in the “Clans” tab of your profile.',
+        'Réunissez votre famille, vos amis ou vos collègues dans un clan : un code à partager, un classement du jour et la fierté d’être le clan le plus malin. Touchez « Clans » sur l’accueil.',
+        'Bring your family, friends or coworkers together in a clan: a code to share, a daily ranking and the pride of being the smartest clan. Tap “Clans” on the home screen.',
       ),
     },
     {
       emoji: '🎄',
       titre: tr('Un événement chaque mois', 'A new event every month'),
       texte: tr(
-        'Un nouvel événement à thème arrive chaque mois, sans mise à jour : 20 étapes à deviner. Le prochain, « Noël autour du monde », commence le 1er décembre.',
-        'A new themed event arrives every month, with no update needed: 20 steps to guess. The next one, “Christmas Around the World”, starts on 1 December.',
+        'Un nouvel événement à thème arrive chaque mois, sans mise à jour : 20 étapes à deviner.',
+        'A new themed event arrives every month, with no update needed: 20 steps to guess.',
       ),
     },
     {
