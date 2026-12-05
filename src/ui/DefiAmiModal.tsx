@@ -60,10 +60,10 @@ export default function DefiAmiModal({ visible, mystereId, essais, gagne, onFerm
             <ActivityIndicator color={couleurs.accent} style={{ marginVertical: 20 }} />
           ) : !profil ? (
             <Text style={styles.note}>
-              {tr('Créez votre profil (accueil › 👤) et ajoutez des amis pour leur envoyer des défis directement.', 'Create your profile (home › 👤) and add friends to challenge them directly.')}
+              {tr('Choisissez un pseudo et ajoutez des amis depuis « Jouez entre amis » sur l’accueil pour leur envoyer des défis directement.', 'Pick a nickname and add friends from “Play with friends” on the home screen to challenge them directly.')}
             </Text>
           ) : !amis || amis.length === 0 ? (
-            <Text style={styles.note}>{tr("Vous n'avez pas encore d'amis dans Quizzle. Ajoutez-en depuis votre profil (👤).", 'You have no friends in Quizzle yet. Add some from your profile (👤).')}</Text>
+            <Text style={styles.note}>{tr("Vous n'avez pas encore d'amis dans Quizzle. Ajoutez-en depuis « Jouez entre amis » sur l’accueil.", 'You have no friends in Quizzle yet. Add some from “Play with friends” on the home screen.')}</Text>
           ) : (
             <ScrollView style={{ maxHeight: 280 }}>
               {amis.map((a) => (
