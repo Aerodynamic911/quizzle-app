@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -13,13 +13,10 @@ import {
 } from 'react-native';
 import { AUCUNE_ALERTE, Alertes } from '../game/alertes';
 import { EtatNotifs, activerNotifications, couperNotifications, etatNotifications } from '../game/notifications';
-import { DefiEnLigne, ErreurPseudo, ProfilServeur, envoyerResultat, lireProfil, proposerPseudo, supprimerProfil } from '../game/serveur';
+import { ErreurPseudo, ProfilServeur, envoyerResultat, lireProfil, proposerPseudo, supprimerProfil } from '../game/serveur';
 import { tr } from '../i18n';
 import { couleurs, rayon } from '../theme';
 import FondAnime from '../ui/FondAnime';
-import AmisBloc from './AmisBloc';
-import DefisBloc from './DefisBloc';
-import GroupesBloc from './GroupesBloc';
 import StatsBloc from './StatsBloc';
 
 interface Props {
@@ -28,16 +25,12 @@ interface Props {
   jour: string;
   /** Résultat du mystère du jour s'il est terminé : renvoyé au serveur à l'ouverture (sans danger), au cas où l'envoi aurait échoué. */
   resultatDuJour: { essais: number; gagne: boolean } | null;
-  /** Lance un défi reçu ; renvoie `false` si le mystère est inconnu de cette version. */
-  onRelever: (defi: DefiEnLigne) => boolean;
   /** Demandes d'amis et défis en attente. */
   alertes?: Alertes;
-  /** À appeler quand une demande ou un défi a été traité, pour rafraîchir la pastille de l'accueil. */
-  onAlertes?: () => void;
-  /** Ouvert en touchant une notification : on défile jusqu'aux onglets Amis / Défis. */
-  depuisNotification?: boolean;
-  /** Ouvert par un lien d'invitation : onglet Amis ou Clans, avec le code prérempli. */
-  invitation?: { type: 'ami' | 'clan'; code: string };
+  /** Ouvre l'écran « Entre amis » (amis, clans, défis). */
+  onEntreAmis: () => void;
+  /** Appelé après un pseudo validé (retour automatique vers « Entre amis » si on en vient). */
+  onPseudoValide?: () => void;
 }
 
 const MESSAGES_ERREUR: Record<ErreurPseudo, () => string> = {
@@ -54,12 +47,8 @@ const MESSAGES_ERREUR: Record<ErreurPseudo, () => string> = {
   inconnue: () => tr('Une erreur est survenue. Réessayez plus tard.', 'Something went wrong. Please try again later.'),
 };
 
-export default function ProfilEcran({ onRetour, jour, resultatDuJour, onRelever, alertes = AUCUNE_ALERTE, onAlertes, depuisNotification, invitation }: Props) {
-  const [onglet, setOnglet] = useState<'amis' | 'groupes' | 'defis'>(
-    invitation ? (invitation.type === 'clan' ? 'groupes' : 'amis') : alertes.amis === 0 && alertes.defis > 0 ? 'defis' : 'amis',
-  );
+export default function ProfilEcran({ onRetour, jour, resultatDuJour, alertes = AUCUNE_ALERTE, onEntreAmis, onPseudoValide }: Props) {
   const [notifs, setNotifs] = useState<EtatNotifs>('jamais');
-  const defilement = useRef<ScrollView>(null);
   useEffect(() => {
     etatNotifications().then(setNotifs);
   }, []);
@@ -111,6 +100,7 @@ export default function ProfilEcran({ onRetour, jour, resultatDuJour, onRelever,
     await charger();
     // Une fois le pseudo choisi, on propose d'être prévenu des demandes d'amis et des défis.
     if ((await etatNotifications()) === 'jamais') setNotifs(await activerNotifications());
+    onPseudoValide?.();
   }
 
   function supprimer() {
@@ -153,7 +143,7 @@ export default function ProfilEcran({ onRetour, jour, resultatDuJour, onRelever,
         <View style={styles.espaceur} />
       </View>
 
-      <ScrollView ref={defilement} contentContainerStyle={styles.contenu} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.contenu} keyboardShouldPersistTaps="handled">
         {chargement ? (
           <ActivityIndicator color={couleurs.accent} style={styles.attente} />
         ) : horsLigne ? (
@@ -240,7 +230,7 @@ export default function ProfilEcran({ onRetour, jour, resultatDuJour, onRelever,
             {profil && (alertes.amis > 0 || alertes.defis > 0) && (
               <TouchableOpacity
                 style={styles.bandeau}
-                onPress={() => setOnglet(alertes.amis > 0 ? 'amis' : 'defis')}
+                onPress={onEntreAmis}
                 activeOpacity={0.8}
                 accessibilityRole="button"
               >
@@ -286,28 +276,10 @@ export default function ProfilEcran({ onRetour, jour, resultatDuJour, onRelever,
             )}
 
             {profil && (
-              <View
-                style={styles.onglets}
-                onLayout={(e) => {
-                  if (depuisNotification || invitation) defilement.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 12), animated: true });
-                }}
-              >
-                {(
-                  [
-                    ['amis', tr('Amis', 'Friends') + (alertes.amis > 0 ? ` (${alertes.amis})` : '')],
-                    ['groupes', tr('Clans', 'Clans')],
-                    ['defis', tr('Défis', 'Challenges') + (alertes.defis > 0 ? ` (${alertes.defis})` : '')],
-                  ] as const
-                ).map(([id, libelle]) => (
-                  <TouchableOpacity key={id} style={[styles.onglet, onglet === id && styles.ongletActif]} onPress={() => setOnglet(id)} accessibilityRole="button">
-                    <Text style={[styles.ongletTexte, onglet === id && styles.ongletTexteActif]}>{libelle}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
+              <TouchableOpacity style={styles.boutonSecondaire} onPress={onEntreAmis} activeOpacity={0.85} accessibilityRole="button">
+                <Text style={styles.boutonSecondaireTexte}>👥 {tr('Mes amis, clans et défis ›', 'My friends, clans and challenges ›')}</Text>
+              </TouchableOpacity>
             )}
-            {profil && onglet === 'amis' && <AmisBloc codeAmi={profil.codeAmi} jour={jour} onChange={onAlertes} codeInitial={invitation?.type === 'ami' ? invitation.code : undefined} />}
-            {profil && onglet === 'groupes' && <GroupesBloc jour={jour} codeInitial={invitation?.type === 'clan' ? invitation.code : undefined} />}
-            {profil && onglet === 'defis' && <DefisBloc onRelever={onRelever} onChange={onAlertes} />}
 
             {profil && (
               <TouchableOpacity onPress={supprimer} style={styles.supprimer} activeOpacity={0.8} accessibilityRole="button">
@@ -322,11 +294,6 @@ export default function ProfilEcran({ onRetour, jour, resultatDuJour, onRelever,
 }
 
 const styles = StyleSheet.create({
-  onglets: { flexDirection: 'row', gap: 8, marginBottom: 16 },
-  onglet: { flex: 1, borderRadius: rayon, borderWidth: 1, borderColor: couleurs.bordure, paddingVertical: 10, alignItems: 'center' },
-  ongletActif: { backgroundColor: couleurs.accent, borderColor: couleurs.accent },
-  ongletTexte: { color: couleurs.texteSecondaire, fontSize: 14, fontWeight: '700' },
-  ongletTexteActif: { color: '#1B1B1B' },
   racine: { flex: 1, backgroundColor: couleurs.fond },
   entete: {
     flexDirection: 'row',

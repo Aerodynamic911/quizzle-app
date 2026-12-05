@@ -66,7 +66,7 @@ export default function DefisBloc({ onRelever, onChange }: Props) {
         <Text style={styles.sectionTitre}>{tr('Défis reçus', 'Challenges received')}</Text>
         {recus.length === 0 && (
           <Text style={styles.note}>
-            {tr('Aucun défi pour le moment. À la fin d’une partie, touchez « Défier un ami de ma liste » pour en envoyer un.', 'No challenge for now. At the end of a game, tap “Challenge a friend from my list” to send one.')}
+            {tr('Aucun défi reçu pour le moment. Touchez « Lancer un défi » pour défier vos amis.', 'No challenge received for now. Tap “Start a challenge” to challenge your friends.')}
           </Text>
         )}
         {recus.map((d) => (

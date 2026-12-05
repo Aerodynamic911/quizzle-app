@@ -12,7 +12,7 @@ import { Bonus, CADEAU_MERCI, PARTIES_CADEAU_MERCI } from './src/game/bonus';
 import { DELAI_AVIS_MS, MomentAvis, EtatAvis, bandeauAvisVisible, boutonAvisVisible, chargerEtatAvis, demanderAvisNatif, doitDemanderAvis, partiesJouees, sauverEtatAvis } from './src/game/avis';
 import { LIEN_AVIS } from './src/config';
 import { enregistrerDefiGagne, enregistrerPartage, lireCode } from './src/game/social';
-import EntreAmis from './src/ui/EntreAmis';
+import EntreAmisEcran, { OngletSocial } from './src/screens/EntreAmisEcran';
 import { Mystere } from './src/data/mysteres';
 import { MAX_ESSAIS, cleDuJour, mystereDuJour, numeroDuJour } from './src/game/engine';
 import {
@@ -86,7 +86,8 @@ const BOSS_PIECES = 25;
 type Ecran =
   | { nom: 'accueil' }
   | { nom: 'preferences' }
-  | { nom: 'profil'; retour: 'accueil' | 'preferences'; depuisNotification?: boolean; invitation?: { type: 'ami' | 'clan'; code: string } }
+  | { nom: 'profil'; retour: 'accueil' | 'preferences' | 'amis' }
+  | { nom: 'amis'; onglet?: OngletSocial; invitation?: { type: 'ami' | 'clan'; code: string } }
   | { nom: 'jour' }
   | { nom: 'aventure' }
   | { nom: 'aventure-jeu'; niveau: number; essai: number; mystere: Mystere }
@@ -97,7 +98,7 @@ type Ecran =
   | { nom: 'sprint' }
   | { nom: 'vf' }
   | { nom: 'boutique' }
-  | { nom: 'defi'; mystere: Mystere; essaisAmi: number; essai: number; defiId?: string; revanche?: boolean }
+  | { nom: 'defi'; mystere: Mystere; essaisAmi: number; essai: number; defiId?: string; revanche?: boolean; /** Défi lancé depuis « Entre amis » : à envoyer ensuite à un ami. */ lance?: boolean }
   | { nom: 'evenement'; id: string }
   | { nom: 'etape'; id: string; etape: number };
 
@@ -133,7 +134,6 @@ function Application() {
   const ecranRef = useRef(ecran);
   ecranRef.current = ecran;
   const [etatAvis, setEtatAvis] = useState<EtatAvis>('ouvert');
-  const [amisOuvert, setAmisOuvert] = useState(false);
   // Écran de nouveautés après une mise à jour (au plus 3 ouvertures, voir src/game/nouveautes.ts).
   const [nouveautes, setNouveautes] = useState(false);
   // Change quand le serveur apporte un nouveau contenu (événement) : l'écran se redessine.
@@ -213,7 +213,7 @@ function Application() {
           break;
         case 'ami':
         case 'clan':
-          setEcran({ nom: 'profil', retour: 'accueil', invitation: lien.code ? { type: lien.route, code: lien.code } : undefined });
+          setEcran({ nom: 'amis', invitation: lien.code ? { type: lien.route, code: lien.code } : undefined });
           break;
         default:
           setEcran({ nom: lien.route });
@@ -270,7 +270,7 @@ function Application() {
       if (e === 'active') actualiserAlertes();
     });
     const arreter = surToucheNotification(() => {
-      setEcran({ nom: 'profil', retour: 'accueil', depuisNotification: true });
+      setEcran({ nom: 'amis' });
     });
     return () => {
       abo.remove();
@@ -445,7 +445,6 @@ function Application() {
   function lancerDefi(code: string): string | null {
     const lu = lireCode(code, tousLesMysteres());
     if (!lu) return tr("Ce code n'est pas valide. Vérifiez-le et réessayez.", 'This code is not valid. Check it and try again.');
-    setAmisOuvert(false);
     setEcran({ nom: 'defi', mystere: lu.mystere, essaisAmi: lu.essaisAmi, essai: 0 });
     return null;
   }
@@ -454,6 +453,12 @@ function Application() {
   function lancerRevanche(dejaJouee: Mystere) {
     const mystere = choisirMystereAventure(Date.now() % 1000, [...prog.aventure.vus, mystereJour.id, dejaJouee.id], prefs.age);
     setEcran({ nom: 'defi', mystere, essaisAmi: 0, essai: 0, revanche: true });
+  }
+
+  /** Nouveau défi lancé depuis « Entre amis » : une énigme inédite, à envoyer ensuite à un ami de la liste. */
+  function lancerNouveauDefi() {
+    const mystere = choisirMystereAventure(Date.now() % 1000, [...prog.aventure.vus, mystereJour.id], prefs.age);
+    setEcran({ nom: 'defi', mystere, essaisAmi: 0, essai: 0, lance: true });
   }
 
   /** Relève un défi reçu via le serveur : même mystère, score de l'ami affiché à la fin. */
@@ -536,8 +541,12 @@ function Application() {
           onJouerDuJour={() => setEcran({ nom: 'jour' })}
           onPreferences={() => setEcran({ nom: 'preferences' })}
           onProfil={() => setEcran({ nom: 'profil', retour: 'accueil' })}
-          alertes={alertes.amis + alertes.defis}
-          onAmis={() => setAmisOuvert(true)}
+          demandesAmis={alertes.amis}
+          defisARelever={alertes.defis}
+          nbAmis={alertes.nbAmis}
+          nbClans={alertes.nbClans}
+          onSocial={(onglet) => setEcran({ nom: 'amis', onglet })}
+          onInviter={inviterUnAmi}
           pieces={stats.pieces}
           onBoutique={() => setEcran({ nom: 'boutique' })}
           niveauAventure={prog.aventure.niveau}
@@ -566,15 +575,28 @@ function Application() {
 
       {ecran.nom === 'profil' && (
         <ProfilEcran
-          onRetour={() => setEcran({ nom: ecran.retour })}
+          onRetour={() => setEcran(ecran.retour === 'amis' ? { nom: 'amis' } : { nom: ecran.retour })}
           jour={cle}
           resultatDuJour={jourCourant?.terminee ? { essais: jourCourant.propositions.length, gagne: jourCourant.gagnee } : null}
+          alertes={alertes}
+          onEntreAmis={() => setEcran({ nom: 'amis' })}
+          onPseudoValide={ecran.retour === 'amis' ? () => setEcran({ nom: 'amis' }) : undefined}
+        />
+      )}
+
+      {ecran.nom === 'amis' && (
+        <EntreAmisEcran
+          onRetour={() => setEcran({ nom: 'accueil' })}
+          jour={cle}
+          onglet={ecran.onglet}
           onRelever={relever}
+          onLancerDefi={lancerNouveauDefi}
+          onCode={lancerDefi}
+          onPseudo={() => setEcran({ nom: 'profil', retour: 'amis' })}
           alertes={alertes}
           onAlertes={actualiserAlertes}
-          depuisNotification={ecran.depuisNotification}
           invitation={ecran.invitation}
-          key={ecran.invitation ? `profil-${ecran.invitation.type}-${ecran.invitation.code}` : 'profil'}
+          key={ecran.invitation ? `amis-${ecran.invitation.type}-${ecran.invitation.code}` : `amis-${ecran.onglet ?? ''}`}
         />
       )}
 
@@ -756,7 +778,7 @@ function Application() {
           key={`defi-${ecran.mystere.id}-${ecran.essai}`}
           difficulte={prefs.difficulte}
           mystere={ecran.mystere}
-          titre={tr('Défi d\'ami', 'Friend challenge')}
+          titre={ecran.lance ? tr('Nouveau défi', 'New challenge') : tr('Défi d\'ami', 'Friend challenge')}
           maxEssais={MAX_ESSAIS}
           libellePartage={tr('Quizzle · Défi', 'Quizzle · Challenge')}
           propositionsInitiales={[]}
@@ -765,12 +787,18 @@ function Application() {
           onPartage={partageFait}
           onAvis={avisFinPartie}
           mode="defi"
-          sansDefi={!ecran.revanche}
+          sansDefi={!ecran.revanche && !ecran.lance}
           onTerminee={(propositions, gagne) => {
             if (ecran.defiId) repondreDefi(ecran.defiId, propositions.length, gagne);
             finDePartie('defi', propositions, gagne, prog, gagne ? (s) => enregistrerDefiGagne(s, cle) : undefined);
           }}
           commentaireFin={(gagne, essais) => {
+            if (ecran.lance) {
+              return tr(
+                'À vous de jouer : envoyez cette énigme à un ami avec « Défier un ami de ma liste » !',
+                'Your move: send this mystery to a friend with “Challenge a friend from my list”!',
+              );
+            }
             const ami = ecran.essaisAmi;
             if (gagne) {
               if (ami === 0 || essais < ami) return tr('🏆 Vous battez votre ami !', '🏆 You beat your friend!');
@@ -783,7 +811,9 @@ function Application() {
           }}
           onRetour={() => setEcran({ nom: 'accueil' })}
           actionFin={() =>
-            ecran.revanche
+            ecran.lance
+              ? { libelle: tr('👥 Retour à « Entre amis »', '👥 Back to “With friends”'), onPress: () => setEcran({ nom: 'amis', onglet: 'defis' }) }
+              : ecran.revanche
               ? { libelle: tr("Retour à l'accueil", 'Back to home'), onPress: () => setEcran({ nom: 'accueil' }) }
               : { libelle: tr('🔁 Revanche : une autre énigme', '🔁 Rematch: a new mystery'), onPress: () => lancerRevanche(ecran.mystere) }
           }
@@ -886,14 +916,6 @@ function Application() {
         <Collection possedees={collection} progression={prog} stats={stats} onRetour={() => setEcran({ nom: 'accueil' })} />
       )}
 
-      <EntreAmis
-        visible={amisOuvert}
-        partages={stats.partages}
-        partageAujourdhui={stats.dernierPartage === cle}
-        onFermer={() => setAmisOuvert(false)}
-        onInviter={inviterUnAmi}
-        onCode={lancerDefi}
-      />
 
       <NouveautesModal
         visible={nouveautes && recompenses.length === 0}
