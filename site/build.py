@@ -68,8 +68,8 @@ def boutiques(t):
 TEXTES = {
     'fr': dict(
         lang='fr', racine='', autre_lang='en/', autre_nom='EN', autre_label='English version',
-        titre='Quizzle, le jeu des mystères : devinez à partir d’indices',
-        description='Quizzle : six indices, une réponse. Un mystère par jour, une aventure sans fin, des événements mensuels, un mode Image, un Sprint et plus de 300 énigmes pour tous les âges. Gratuit sur iPhone et Android.',
+        titre='Quizzle : quiz de culture générale gratuit, 6 indices',
+        description='Quiz de culture générale gratuit : six indices, une réponse. Un mystère par jour, une aventure sans fin, des événements mensuels, un mode Image, un Sprint et plus de 300 énigmes pour tous les âges. Gratuit sur iPhone et Android.',
         aller='Aller au contenu', nav_jouer='Essayer', nav_modes='Modes de jeu', nav_dl='Télécharger',
         h1='Six indices. Une seule réponse.',
         chapeau='Chaque énigme commence vague et devient de plus en plus précise. Moins vous demandez d’indices, plus votre score monte. Un mystère par jour, une aventure sans fin et plus de 300 énigmes.',
@@ -114,8 +114,8 @@ TEXTES = {
     ),
     'en': dict(
         lang='en', racine='../', autre_lang='../', autre_nom='FR', autre_label='Version française',
-        titre='Quizzle, the mystery game: guess from the clues',
-        description='Quizzle: six clues, one answer. A daily mystery, an endless adventure, monthly events, a Picture mode, a Sprint and over 300 riddles for every age. Free on iPhone and Android.',
+        titre='Quizzle: free trivia quiz, guess the mystery in 6 clues',
+        description='Free trivia quiz: six clues, one answer. A daily mystery, an endless adventure, monthly events, a Picture mode, a Sprint and over 300 riddles for every age. Free on iPhone and Android.',
         aller='Skip to content', nav_jouer='Try it', nav_modes='Ways to play', nav_dl='Download',
         h1='Six clues. One answer.',
         chapeau='Every riddle starts vague and gets sharper with each clue. The fewer clues you ask for, the higher your score. A mystery every day, an endless adventure and over 300 riddles.',
@@ -174,7 +174,10 @@ def ouverture_page(t, titre, description, chemin_autre, canon, noindex=False):
               "inLanguage": ["fr", "en"], "description": description, "url": SITE + "/" + canon,
               "image": SITE + "/img/og.png", "downloadUrl": LIEN_APP_STORE,
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-              "publisher": {"@type": "Organization", "name": "Occitan Games", "url": SITE}}
+              "sameAs": [u for u in (LIEN_APP_STORE, LIEN_GOOGLE_PLAY) if u],
+              "publisher": {"@type": "Organization", "name": "Occitan Games", "url": SITE,
+                            "sameAs": ["https://www.youtube.com/channel/UCFF7p57Bg7dU0GJUKPoAmIg", "https://www.instagram.com/quizzle.app/",
+                                       "https://www.tiktok.com/@quizzle.app", "https://www.facebook.com/1465234773337619"]}}
         jsonld = '<script type="application/ld+json">' + _j.dumps(ld, ensure_ascii=False) + '</script>\n'
     return f'''<!doctype html>
 <html lang="{t['lang']}">
@@ -579,13 +582,13 @@ def page_lien():
     C'est cette adresse que l'appli met dans ses messages de partage : elle ne change jamais, seule cette page évolue."""
     t = dict(TEXTES['fr'], racine='../', url_conf='../confidentialite.html', url_ment='../mentions-legales.html')
     t_en = TEXTES['en']
-    titre = 'Quizzle : télécharge le jeu des mystères, gratuit'
-    desc = 'Six indices, une seule réponse. Quizzle est gratuit, sans pub, et créé en famille. Télécharge-le sur iPhone et Android.'
-    html = ouverture_page(t, titre, desc, 'en/', 'quizzle')
+    titre = 'Quizzle : téléchargez le jeu des mystères, gratuit'
+    desc = 'Six indices, une seule réponse. Quizzle est gratuit, sans pub, et créé en famille. Téléchargez-le sur iPhone et Android.'
+    html = ouverture_page(t, titre, desc, 'en/', 'quizzle', noindex=True)  # lien de partage : doublon de l'accueil, hors Google
     html += entete(t, '../en/', accueil=False)
     html += f'''<main id="contenu" class="page lien"><div class="conteneur" style="text-align:center">
 {mot_marque()}
-<h1><span data-l="fr">Télécharge Quizzle</span><span data-l="en" hidden>Download Quizzle</span></h1>
+<h1><span data-l="fr">Téléchargez Quizzle</span><span data-l="en" hidden>Download Quizzle</span></h1>
 <p class="chapeau" style="margin:14px auto 22px"><span data-l="fr">Six indices, une seule réponse. Gratuit, sans pub, créé en famille.</span><span data-l="en" hidden>Six clues, one answer. Free, no ads, made by a family.</span></p>
 <div id="telecharger">{boutiques(t)}</div>
 <p class="note" style="margin-top:16px"><span data-l="fr">{t['note_dispo'] if (LIEN_APP_STORE or LIEN_GOOGLE_PLAY) else t['note_bientot']}</span><span data-l="en" hidden>{t_en['note_dispo'] if (LIEN_APP_STORE or LIEN_GOOGLE_PLAY) else t_en['note_bientot']}</span></p>
