@@ -8,6 +8,7 @@ import { couleurs, rayon } from '../theme';
 import FondAnime from '../ui/FondAnime';
 import Mascotte from '../ui/Mascotte';
 import TitreArc from '../ui/TitreArc';
+import type { OngletSocial } from './EntreAmisEcran';
 
 interface Props {
   numero: number;
@@ -20,9 +21,13 @@ interface Props {
   onJouerDuJour: () => void;
   onPreferences: () => void;
   onProfil: () => void;
-  /** Demandes d'amis + défis en attente (pastille sur le bouton profil). */
-  alertes?: number;
-  onAmis: () => void;
+  /** Bloc « Jouez entre amis » : demandes d'amis et défis en attente (pastilles), nombre d'amis et de clans (`null` si inconnu). */
+  demandesAmis: number;
+  defisARelever: number;
+  nbAmis: number | null;
+  nbClans: number | null;
+  onSocial: (onglet: OngletSocial) => void;
+  onInviter: () => void;
   pieces: number;
   onBoutique: () => void;
   niveauAventure: number;
@@ -58,8 +63,12 @@ export default function Home({
   onJouerDuJour,
   onPreferences,
   onProfil,
-  alertes = 0,
-  onAmis,
+  demandesAmis,
+  defisARelever,
+  nbAmis,
+  nbClans,
+  onSocial,
+  onInviter,
   pieces,
   onBoutique,
   niveauAventure,
@@ -83,12 +92,14 @@ export default function Home({
   // Sur un petit écran (iPhone SE), le bandeau écraserait la mascotte : le bouton des préférences reste disponible.
   const { height: hauteurEcran } = useWindowDimensions();
   const afficherAvis = avisVisible && hauteurEcran >= 800;
+  // Petit écran : le bloc « Jouez entre amis » perd son titre et ses lignes d'état pour laisser de la place à la mascotte.
+  const compact = hauteurEcran < 760;
   const [statsOuvertes, setStatsOuvertes] = useState(false);
   // Infobulle ouverte en touchant la série ou les jokers.
   const [info, setInfo] = useState<'serie' | 'jokers' | null>(null);
   const [hauteurScene, setHauteurScene] = useState(0);
-  // La place restante après le texte « Mystère du jour » et les puces (≈ 84 px) revient à la mascotte.
-  const tailleMascotte = hauteurScene ? Math.max(48, Math.min(190, hauteurScene - 84)) : 190;
+  // La place restante après les puces (≈ 100 px avec leur libellé et les marges) revient à la mascotte.
+  const tailleMascotte = hauteurScene ? Math.max(48, Math.min(190, hauteurScene - 100)) : 190;
   const tauxVictoire = stats.parties > 0 ? Math.round((stats.victoires / stats.parties) * 100) : 0;
   const maxRep = Math.max(1, ...stats.repartition);
 
@@ -110,15 +121,10 @@ export default function Home({
         onPress={onProfil}
         activeOpacity={0.8}
         accessibilityRole="button"
-        accessibilityLabel={alertes > 0 ? tr('Mon profil, {n} nouveauté(s)', 'My profile, {n} new', { n: alertes }) : tr('Mon profil', 'My profile')}
+        accessibilityLabel={tr('Mon profil', 'My profile')}
         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
       >
         <Text style={styles.boutonSonTexte}>👤</Text>
-        {alertes > 0 && (
-          <View style={styles.alertePastille} pointerEvents="none">
-            <Text style={styles.alertePastilleTexte}>{alertes > 9 ? '9+' : alertes}</Text>
-          </View>
-        )}
       </TouchableOpacity>
       <TouchableOpacity
         style={[styles.boutonSon, styles.boutonReglages]}
@@ -180,6 +186,42 @@ export default function Home({
         {onImage && <PetitMode emoji="🖼️" titre={tr('Image', 'Picture')} onPress={onImage} />}
       </View>
 
+      <View style={[styles.social, compact && styles.socialCompact]}>
+        {!compact && <Text style={styles.socialTitre}>{tr('JOUEZ ENTRE AMIS', 'PLAY WITH FRIENDS')}</Text>}
+        <View style={styles.socialLigne}>
+          <TuileSociale
+            emoji="👥"
+            titre={tr('Amis', 'Friends')}
+            detail={
+              demandesAmis > 0
+                ? tr('{n} demande{s}', '{n} request{s}', { n: demandesAmis, s: demandesAmis > 1 ? 's' : '' })
+                : nbAmis
+                  ? tr('{n} ami{s}', '{n} friend{s}', { n: nbAmis, s: nbAmis > 1 ? 's' : '' })
+                  : tr('Ajoutez-les', 'Add them')
+            }
+            pastille={demandesAmis}
+            compact={compact}
+            onPress={() => onSocial('amis')}
+          />
+          <TuileSociale
+            emoji="🛡️"
+            titre={tr('Clans', 'Clans')}
+            detail={nbClans ? tr('{n} clan{s}', '{n} clan{s}', { n: nbClans, s: nbClans > 1 ? 's' : '' }) : tr('Créez le vôtre', 'Create yours')}
+            pastille={0}
+            compact={compact}
+            onPress={() => onSocial('clans')}
+          />
+          <TuileSociale
+            emoji="⚔️"
+            titre={tr('Défis', 'Challenges')}
+            detail={defisARelever > 0 ? tr('{n} à relever', '{n} to take', { n: defisARelever }) : tr('Lancez-en un', 'Start one')}
+            pastille={defisARelever}
+            compact={compact}
+            onPress={() => onSocial('defis')}
+          />
+        </View>
+      </View>
+
       {afficherAvis && (
         <View style={styles.bandeauAvis}>
           <TouchableOpacity style={styles.bandeauAvisCorps} onPress={onAvis} activeOpacity={0.85} accessibilityRole="button">
@@ -218,8 +260,8 @@ export default function Home({
           </Text>
         </TouchableOpacity>
         <View style={styles.ligneSecondaire}>
-          <TouchableOpacity style={styles.boutonSecondaire} onPress={onAmis} activeOpacity={0.85}>
-            <Text style={styles.boutonPreferencesTexte}>👥  {tr('Entre amis', 'With friends')}</Text>
+          <TouchableOpacity style={styles.boutonSecondaire} onPress={onInviter} activeOpacity={0.85}>
+            <Text style={styles.boutonPreferencesTexte}>📤  {tr('Inviter un ami', 'Invite a friend')}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.boutonSecondaire} onPress={onQuetes} activeOpacity={0.85}>
             <Text style={styles.boutonPreferencesTexte}>🎯  {tr('Quêtes', 'Quests')}</Text>
@@ -396,6 +438,33 @@ function Puce({ icone, valeur, libelle, onPress }: { icone: string; valeur: numb
   );
 }
 
+/** Tuile du bloc « Jouez entre amis » : emoji, titre, une ligne d'état et une pastille rouge s'il y a du nouveau. */
+function TuileSociale({ emoji, titre, detail, pastille, compact, onPress }: { emoji: string; titre: string; detail: string; pastille: number; compact: boolean; onPress: () => void }) {
+  return (
+    <TouchableOpacity
+      style={[styles.tuile, compact && styles.tuileCompacte]}
+      onPress={onPress}
+      activeOpacity={0.85}
+      accessibilityRole="button"
+      accessibilityLabel={`${titre}, ${detail}`}
+    >
+      <Text style={styles.tuileTitre} numberOfLines={1}>
+        {emoji} {titre}
+      </Text>
+      {!compact && (
+        <Text style={styles.tuileDetail} numberOfLines={1}>
+          {detail}
+        </Text>
+      )}
+      {pastille > 0 && (
+        <View style={styles.alertePastille} pointerEvents="none">
+          <Text style={styles.alertePastilleTexte}>{pastille > 9 ? '9+' : pastille}</Text>
+        </View>
+      )}
+    </TouchableOpacity>
+  );
+}
+
 /** Petite tuile pour les modes rapides (Sprint, Vrai ou faux, Image). */
 function PetitMode({ emoji, titre, onPress }: { emoji: string; titre: string; onPress: () => void }) {
   return (
@@ -553,6 +622,34 @@ const styles = StyleSheet.create({
   bandeauAvisTexte: { color: couleurs.texte, fontSize: 13, fontWeight: '600' },
   bandeauAvisAction: { color: couleurs.accent, fontSize: 13, fontWeight: '800', marginTop: 2 },
   bandeauAvisFermer: { color: couleurs.texteSecondaire, fontSize: 16, paddingLeft: 12 },
+  social: {
+    marginHorizontal: 16,
+    marginBottom: 12,
+    paddingHorizontal: 6,
+    paddingTop: 7,
+    paddingBottom: 8,
+    borderRadius: rayon + 2,
+    borderWidth: 1.5,
+    borderColor: couleurs.accent,
+    backgroundColor: 'rgba(245,185,66,0.08)',
+  },
+  socialCompact: { paddingTop: 5, paddingBottom: 5, marginBottom: 8 },
+  tuileCompacte: { paddingVertical: 7 },
+  socialTitre: { color: couleurs.accent, fontSize: 11, fontWeight: '900', letterSpacing: 2, textAlign: 'center', marginBottom: 6 },
+  socialLigne: { flexDirection: 'row' },
+  tuile: {
+    flex: 1,
+    marginHorizontal: 3,
+    alignItems: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 2,
+    borderRadius: rayon,
+    backgroundColor: 'rgba(26,31,58,0.92)',
+    borderWidth: 1.5,
+    borderColor: couleurs.bordure,
+  },
+  tuileTitre: { color: couleurs.texte, fontSize: 14, fontWeight: '800' },
+  tuileDetail: { color: couleurs.texteSecondaire, fontSize: 11, fontWeight: '600', marginTop: 2 },
   modesPetits: { flexDirection: 'row', paddingHorizontal: 16, paddingBottom: 12 },
   petitMode: {
     flex: 1,
