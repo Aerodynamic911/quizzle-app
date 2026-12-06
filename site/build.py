@@ -223,7 +223,7 @@ def entete(t, url_autre, accueil=True):
     r = t['racine']
     nav = ''
     if accueil:
-        nav = f'<a class="lien-nav" href="#essai">{t["nav_jouer"]}</a><a class="lien-nav" href="#modes">{t["nav_modes"]}</a><a class="lien-nav" href="#telecharger">{t["nav_dl"]}</a>'
+        nav = ('<a class="lien-nav" href="enigmes/">Énigmes</a>' if t['lang'] == 'fr' else '') + f'<a class="lien-nav" href="#essai">{t["nav_jouer"]}</a><a class="lien-nav" href="#modes">{t["nav_modes"]}</a><a class="lien-nav" href="#telecharger">{t["nav_dl"]}</a>'
     return f'''<header class="entete"><div class="conteneur">
 <a class="marque" href="./"><img src="{r}img/favicon.png" alt="" width="34" height="34">Quizzle</a>
 <nav class="nav" aria-label="Navigation">{nav}<a class="langue" href="{url_autre}" hreflang="{'fr' if t['lang'] == 'en' else 'en'}" lang="{'fr' if t['lang'] == 'en' else 'en'}" aria-label="{t['autre_label']}">{t['autre_nom']}</a></nav>
@@ -235,7 +235,7 @@ def pied(t):
     r = t['racine']
     return f'''<footer class="pied"><div class="conteneur">
 <p>© 2026 Occitan Games · {t['pied_pub']}</p>
-<nav aria-label="{t['conf']}"><a href="{t['url_conf']}">{t['conf']}</a><a href="{t['url_ment']}">{t['ment']}</a><a href="mailto:{CONTACT}">{t['contact']}</a></nav>
+<nav aria-label="{t['conf']}">{('<a href="' + r + 'enigmes/">Énigmes</a>') if t['lang'] == 'fr' else ''}<a href="{t['url_conf']}">{t['conf']}</a><a href="{t['url_ment']}">{t['ment']}</a><a href="mailto:{CONTACT}">{t['contact']}</a></nav>
 </div></footer>
 </body>
 </html>
@@ -723,6 +723,150 @@ def ecrire(chemin, contenu):
         f.write(contenu)
 
 
+# ---------------------------------------------------------------------------
+# Pages « Énigmes » (SEO) : énigmes de l'aventure, choisies par scripts/export-enigmes-site.ts
+# (jamais les événements ni les prochains mystères du jour). Français seulement, pour l'instant.
+# ---------------------------------------------------------------------------
+THEMES = [
+    # (adresse, titre court, H1, intro, catégories de l'appli)
+    ('personnages', 'Personnages célèbres', 'Devinettes « Qui suis-je ? » : personnages célèbres',
+     'Savants, artistes, sportifs, héros de légende : chaque énigme décrit une personne célèbre en six indices, du plus vague au plus précis. Combien d’indices vous faut-il pour trouver ?',
+     ['Personnage', 'Héros']),
+    ('animaux', 'Animaux', 'Devinettes sur les animaux',
+     'Des animaux de la ferme aux créatures des abysses : devinez l’animal mystère grâce à six indices. Parfait pour jouer en famille, avec les réponses et une anecdote pour chaque animal.',
+     ['Animal', 'Animaux']),
+    ('pays-et-villes', 'Pays, villes et lieux', 'Devinettes de géographie : pays, villes et lieux',
+     'Un pays, une ville, un lieu célèbre se cache derrière six indices. Un quiz de géographie pour voyager sans quitter son canapé.',
+     ['Pays', 'Ville', 'Lieu']),
+    ('musique', 'Musique', 'Devinettes sur la musique',
+     'Chanteurs, groupes, instruments et grands classiques : trouvez la réponse avant le sixième indice.',
+     ['Musique', 'Chanson']),
+    ('cinema-series-bd', 'Cinéma, séries et BD', 'Devinettes cinéma, séries, manga et BD',
+     'Films cultes, sagas, héros de BD et de manga : six indices pour retrouver l’œuvre ou le personnage.',
+     ['Cinéma', 'Série', 'Saga', 'Manga', 'BD', 'Œuvre']),
+    ('sciences-et-espace', 'Sciences, espace et nature', 'Devinettes de sciences : espace, nature et corps humain',
+     'Planètes, découvertes, phénomènes naturels et corps humain : des énigmes de culture scientifique, avec les réponses expliquées.',
+     ['Espace', 'Science', 'Sciences', 'Corps humain', 'Découverte', 'Nature']),
+    ('inventions-et-technologie', 'Inventions et technologie', 'Devinettes sur les inventions et la technologie',
+     'Qui a inventé quoi ? Objets du quotidien, grandes inventions et culture internet en six indices.',
+     ['Invention', 'Technologie', 'Internet', 'Objet', 'Transport']),
+    ('histoire-et-monuments', 'Histoire et monuments', 'Devinettes d’histoire et de monuments',
+     'Grands événements, monuments célèbres et moments qui ont marqué le monde : un quiz d’histoire en six indices.',
+     ['Histoire', 'Événement', 'Monument', 'Société', 'Économie', 'Culture', 'Tradition', 'Fête']),
+    ('cuisine', 'Cuisine', 'Devinettes sur la cuisine et les plats',
+     'Plats du monde, desserts et spécialités régionales : saurez-vous deviner ce qu’il y a dans l’assiette ?',
+     ['Cuisine', 'Plat']),
+    ('sport-et-jeux', 'Sport et jeux', 'Devinettes sur le sport et les jeux',
+     'Sports, champions, jeux de société et jeux vidéo : six indices pour trouver la réponse.',
+     ['Sport', 'Jeu', 'Jeu vidéo']),
+]
+THEMES_PRESENTS = set()
+
+
+def charger_enigmes_site():
+    chemin = os.path.join(ICI, 'data', 'enigmes-site.json')
+    if not os.path.exists(chemin):
+        return {}
+    with open(chemin, encoding='utf-8') as f:
+        donnees = json.load(f)
+    par_theme = {}
+    for th in THEMES:
+        liste = [e for e in donnees['enigmes'] if e['categorie'] in th[4]]
+        if liste:
+            par_theme[th[0]] = sorted(liste, key=lambda e: e['id'][::-1])  # ordre stable qui ne trahit pas les réponses
+    return par_theme
+
+
+def esc(x):
+    return x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+
+def ld_fil(elements):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": nom, "item": SITE + '/' + url} for i, (nom, url) in enumerate(elements)]}
+
+
+def tete_enigmes(titre, desc, canon, ld):
+    r = '../' * canon.count('/')
+    t = dict(TEXTES['fr'], racine=r, url_conf=r + 'confidentialite', url_ment=r + 'mentions-legales')
+    html = ouverture_page(t, titre, desc, 'en/', canon)
+    # pas de version anglaise : on retire les hreflang
+    html = '\n'.join(l for l in html.split('\n') if 'hreflang=' not in l)
+    html = html.replace('</head>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>')
+    html += ('<header class="entete"><div class="conteneur">\n'
+             f'<a class="marque" href="{r}"><img src="{r}img/favicon.png" alt="" width="34" height="34">Quizzle</a>\n'
+             f'<nav class="nav" aria-label="Navigation"><a class="lien-nav" href="{r}enigmes/">Énigmes</a>'
+             f'<a class="lien-nav" href="{r}#telecharger">Télécharger</a></nav>\n</div></header>\n')
+    return html, t
+
+
+def bloc_appli(t):
+    return ('<aside class="appel-appli">\n<h2>Un nouveau mystère chaque jour</h2>\n'
+            '<p>Ces énigmes viennent de <strong>Quizzle</strong>, le quiz de culture générale en six indices. '
+            'Dans l’appli : un mystère du jour, une aventure de plus de 300 énigmes, des défis entre amis '
+            'et des événements à thème. Gratuit, sans pub.</p>\n' + boutiques(t) + '\n</aside>\n')
+
+
+def carte_enigme(e, n):
+    indices = ''.join(f'<li>{esc(i)}</li>' for i in e['indices'])
+    return (f'<article class="enigme-carte" id="{e["id"]}">\n'
+            f'<h2><span class="num">Énigme {n}</span> {esc(e["categorie"])} : qui suis-je ?</h2>\n'
+            f'<ol class="liste-indices">{indices}</ol>\n'
+            f'<details><summary>Voir la réponse</summary>\n<p class="la-reponse">{esc(e["reponse"])}</p>\n'
+            f'<p><strong>Le saviez-vous ?</strong> {esc(e["anecdote"])}</p>\n</details>\n</article>\n')
+
+
+def page_theme(theme, liste):
+    adr, court, h1, intro, _ = theme
+    n = len(liste)
+    titre = f'Devinettes {court[0].lower() + court[1:]} : {n} énigmes avec réponses'
+    desc = f'{n} devinettes en six indices, avec les réponses et une anecdote. {intro}'
+    if len(desc) > 160:
+        desc = desc[:157].rsplit(' ', 1)[0] + '…'
+    canon = f'enigmes/{adr}/'
+    ld = ld_fil([('Quizzle', ''), ('Énigmes', 'enigmes/'), (court, canon)])
+    html, t = tete_enigmes(esc(titre), esc(desc), canon, ld)
+    autres = ''.join(f'<li><a href="../{th[0]}/">{th[1]}</a></li>' for th in THEMES if th[0] != adr and th[0] in THEMES_PRESENTS)
+    html += ('<main id="contenu" class="page enigmes"><div class="conteneur">\n'
+             f'<nav class="fil" aria-label="Fil d’Ariane"><a href="../../">Accueil</a> › <a href="../">Énigmes</a> › {court}</nav>\n'
+             f'<h1>{h1}</h1>\n<p class="chapeau-page">{intro}</p>\n'
+             '<p class="regle">Le principe : lisez les indices un par un et essayez de trouver la réponse le plus tôt possible. '
+             'La réponse est cachée sous chaque énigme.</p>\n'
+             + ''.join(carte_enigme(e, i + 1) for i, e in enumerate(liste))
+             + bloc_appli(t)
+             + f'<h2>Autres thèmes</h2>\n<ul class="themes-liens">{autres}</ul>\n</div></main>\n')
+    html += pied(t)
+    return html
+
+
+def page_hub(par_theme):
+    total = sum(len(v) for v in par_theme.values())
+    titre = 'Énigmes et devinettes de culture générale avec réponses'
+    desc = (f'{total} énigmes « Qui suis-je ? » en six indices, avec les réponses : personnages, animaux, '
+            'géographie, cinéma, sciences, histoire… Gratuit.')
+    ld = ld_fil([('Quizzle', ''), ('Énigmes', 'enigmes/')])
+    html, t = tete_enigmes(titre, esc(desc), 'enigmes/', ld)
+    cartes = ''
+    for th in THEMES:
+        if th[0] not in par_theme:
+            continue
+        ex = esc(max(par_theme[th[0]], key=lambda e: len(e['indices'][0]))['indices'][0]).rstrip('.')
+        cartes += (f'<li><a class="theme-carte" href="{th[0]}/"><strong>{th[1]}</strong>'
+                   f'<span>{len(par_theme[th[0]])} énigmes</span><em>« {ex}… »</em></a></li>\n')
+    html += ('<main id="contenu" class="page enigmes"><div class="conteneur">\n'
+             '<nav class="fil" aria-label="Fil d’Ariane"><a href="../">Accueil</a> › Énigmes</nav>\n'
+             '<h1>Énigmes et devinettes de culture générale</h1>\n'
+             f'<p class="chapeau-page">{total} énigmes « Qui suis-je ? » avec leurs réponses. Chaque énigme se joue en six indices, '
+             'du plus vague au plus précis : moins il vous en faut, plus vous êtes fort. Choisissez un thème.</p>\n'
+             f'<ul class="themes">{cartes}</ul>\n<h2>Comment jouer ?</h2>\n'
+             '<p>Lisez le premier indice et proposez une réponse. Pas trouvé ? Passez à l’indice suivant. Au sixième, '
+             'la réponse devient presque évidente. Sous chaque énigme, un bouton « Voir la réponse » donne la solution et une anecdote.</p>\n'
+             '<p>À plusieurs, chacun annonce sa réponse à voix haute : le premier qui trouve marque autant de points '
+             'qu’il restait d’indices.</p>\n' + bloc_appli(t) + '</div></main>\n')
+    html += pied(t)
+    return html
+
+
 if __name__ == '__main__':
     fr, en = TEXTES['fr'], TEXTES['en']
     ecrire('index.html', page_accueil(fr))
@@ -746,8 +890,19 @@ if __name__ == '__main__':
     ecrire('en/privacy.html', page_texte(en, PRIVACY['en'], 'en/privacy', 'confidentialite'))
     ecrire('mentions-legales.html', page_texte(fr, LEGAL['fr'], 'mentions-legales', 'en/legal'))
     ecrire('en/legal.html', page_texte(en, LEGAL['en'], 'en/legal', 'mentions-legales'))
+    # Pages « Énigmes »
+    _themes = charger_enigmes_site()
+    THEMES_PRESENTS.update(_themes)
+    urls_enigmes = []
+    if _themes:
+        ecrire('enigmes/index.html', page_hub(_themes))
+        urls_enigmes.append('enigmes/')
+        for _th in THEMES:
+            if _th[0] in _themes:
+                ecrire(f'enigmes/{_th[0]}/index.html', page_theme(_th, _themes[_th[0]]))
+                urls_enigmes.append(f'enigmes/{_th[0]}/')
     # sitemap et robots
-    urls = ['', 'en/', 'confidentialite', 'en/privacy', 'mentions-legales', 'en/legal']
+    urls = ['', 'en/', 'confidentialite', 'en/privacy', 'mentions-legales', 'en/legal'] + urls_enigmes
     ecrire('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}/{u}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     ecrire('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print('Site généré.')

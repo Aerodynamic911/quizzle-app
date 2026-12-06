@@ -1,0 +1,2106 @@
+{
+ "genere": "2026-12-06",
+ "premierMystereDuJourDans": 105,
+ "enigmes": [
+  {
+   "id": "abba",
+   "categorie": "Musique",
+   "reponse": "ABBA",
+   "indices": [
+    "Je suis un groupe de musique pop venu d'Europe du Nord.",
+    "Nous étions quatre : deux femmes et deux hommes.",
+    "J'ai gagné l'Eurovision en 1974 avec « Waterloo ».",
+    "J'ai chanté « Dancing Queen », « Mamma Mia » et « Gimme! Gimme! Gimme! ».",
+    "Mon nom est formé des initiales de nos prénoms.",
+    "Je viens de Suède."
+   ],
+   "anecdote": "Le nom ABBA vient des initiales d'Agnetha, Björn, Benny et Anni-Frid. La comédie musicale « Mamma Mia ! » reprend ses chansons."
+  },
+  {
+   "id": "accordeon",
+   "categorie": "Musique",
+   "reponse": "L'accordéon",
+   "indices": [
+    "Je suis un instrument de musique à soufflet.",
+    "On me joue en écartant et en resserrant mes deux côtés.",
+    "J'ai un clavier d'un côté et des boutons de l'autre.",
+    "On me trouve dans les bals musette et les musiques traditionnelles.",
+    "En France, je suis associé à Paris et à des chanteurs comme Édith Piaf.",
+    "Mon nom ressemble au mot « accord »."
+   ],
+   "anecdote": "L'accordéon a été inventé à Vienne, en 1829. Il s'est répandu dans les bals populaires parisiens au début du XXe siècle."
+  },
+  {
+   "id": "aimant",
+   "categorie": "Sciences",
+   "reponse": "Un aimant",
+   "indices": [
+    "Je suis un objet.",
+    "J'attire certains métaux, comme le fer.",
+    "J'ai deux pôles : un nord et un sud.",
+    "Deux pôles identiques se repoussent, deux pôles opposés s'attirent.",
+    "On me trouve sur la porte d'un réfrigérateur.",
+    "Dans une boussole, l'aiguille est un petit aimant qui suit le champ magnétique de la Terre."
+   ],
+   "anecdote": "La Terre elle-même se comporte comme un gigantesque aimant, avec un pôle magnétique près de chaque pôle géographique."
+  },
+  {
+   "id": "alfred-hitchcock",
+   "categorie": "Personnage",
+   "reponse": "Alfred Hitchcock",
+   "indices": [
+    "Je suis né à Londres en 1899.",
+    "Je suis un réalisateur de cinéma.",
+    "On me surnomme « le maître du suspense ».",
+    "J'apparais en passant dans presque tous mes films.",
+    "J'ai tourné « Les Oiseaux » et « Psychose ».",
+    "La scène de douche de « Psychose » est ma plus célèbre."
+   ],
+   "anecdote": "Hitchcock faisait une courte apparition dans la plupart de ses films, souvent dans la foule ou à l'arrière-plan."
+  },
+  {
+   "id": "allemagne",
+   "categorie": "Pays",
+   "reponse": "L'Allemagne",
+   "indices": [
+    "Je suis un pays d'Europe centrale.",
+    "J'ai des frontières avec neuf pays.",
+    "Je suis connue pour mes voitures, ma bière et mes fêtes comme l'Oktoberfest.",
+    "J'ai été divisée en deux pays après la Seconde Guerre mondiale.",
+    "Ma capitale est Berlin.",
+    "Ma langue officielle est l'allemand."
+   ],
+   "anecdote": "L'Allemagne a été réunifiée en 1990. Elle est la première économie d'Europe et compte environ 84 millions d'habitants."
+  },
+  {
+   "id": "ampoule",
+   "categorie": "Invention",
+   "reponse": "L'ampoule électrique",
+   "indices": [
+    "Je suis un objet du quotidien qui a changé les nuits.",
+    "Avant moi, on s'éclairait avec des bougies ou des lampes à gaz.",
+    "Un fin filament chauffé à blanc me fait briller.",
+    "Thomas Edison a rendu ma version commerciale durable, vers 1879.",
+    "Mon image est devenue le symbole d'une bonne idée.",
+    "Je m'allume quand on tourne l'interrupteur."
+   ],
+   "anecdote": "Edison n'a pas été le seul inventeur : Joseph Swan, en Angleterre, travaillait sur une ampoule à la même époque. Les deux hommes ont fini par s'associer."
+  },
+  {
+   "id": "araignee",
+   "categorie": "Animaux",
+   "reponse": "L'araignée",
+   "indices": [
+    "Je suis un animal.",
+    "Je ne suis pas un insecte.",
+    "J'ai huit pattes.",
+    "Je fabrique des fils très fins avec mon corps.",
+    "Avec ces fils, je tisse un piège pour capturer mes proies.",
+    "Je tisse ma toile : on me trouve dans les coins des maisons."
+   ],
+   "anecdote": "Le fil d'araignée est, à poids égal, plus résistant que l'acier."
+  },
+  {
+   "id": "arc-triomphe",
+   "categorie": "Monument",
+   "reponse": "L’Arc de Triomphe",
+   "indices": [
+    "Je suis un monument de pierre commandé pour célébrer des victoires militaires.",
+    "C'est un empereur qui a voulu me construire, mais je n'ai été terminé qu'après lui.",
+    "Je suis au centre de la place où douze avenues se rejoignent.",
+    "Sous ma voûte brûle la flamme du Soldat inconnu.",
+    "Les Champs-Élysées me relient à la place de la Concorde.",
+    "Je me trouve à Paris, place Charles-de-Gaulle, à l'Étoile."
+   ],
+   "anecdote": "Napoléon l'a commandé en 1806 après Austerlitz ; il a été achevé en 1836. La flamme du Soldat inconnu y est ravivée chaque soir depuis 1923."
+  },
+  {
+   "id": "baguette",
+   "categorie": "Cuisine",
+   "reponse": "La baguette",
+   "indices": [
+    "Je suis un aliment très répandu en France.",
+    "Je suis faite avec de la farine, de l'eau, du sel et de la levure.",
+    "On me vend dans les boulangeries.",
+    "Je suis longue et dorée, avec une croûte croustillante.",
+    "Mon nom signifie « petit bâton ».",
+    "Un concours parisien élit chaque année la meilleure d'entre nous."
+   ],
+   "anecdote": "En 2022, le savoir-faire de la baguette française a été inscrit au patrimoine culturel immatériel de l'UNESCO."
+  },
+  {
+   "id": "baleine-bleue",
+   "categorie": "Animal",
+   "reponse": "La baleine bleue",
+   "indices": [
+    "Je suis le plus grand animal qui ait jamais vécu sur Terre.",
+    "Je me nourris de minuscules crustacés, par tonnes.",
+    "Mon cœur est aussi gros qu'une petite voiture.",
+    "Mon chant peut se propager sur des centaines de kilomètres sous l'eau.",
+    "Je suis un mammifère : je respire de l'air et j'allaite mon petit.",
+    "Mon nom parle de ma couleur : je suis la baleine bleue, et je mesure jusqu'à 30 mètres."
+   ],
+   "anecdote": "Une baleine bleue peut avaler jusqu'à 40 millions de krills par jour. Sa langue pèse autant qu'un éléphant."
+  },
+  {
+   "id": "barcelone",
+   "categorie": "Ville",
+   "reponse": "Barcelone",
+   "indices": [
+    "Je suis une grande ville au bord de la Méditerranée.",
+    "Je suis la capitale d'une région d'Espagne, la Catalogne.",
+    "Un célèbre club de football, aux couleurs bleu et grenat, porte mon nom.",
+    "J'ai accueilli les Jeux olympiques d'été en 1992.",
+    "Un architecte, Antoni Gaudí, a laissé sa marque sur beaucoup de mes bâtiments.",
+    "Ma basilique de la Sagrada Família est toujours en construction."
+   ],
+   "anecdote": "Barcelone compte plusieurs œuvres de Gaudí classées à l'UNESCO, dont le parc Güell et la Casa Batlló. Sa promenade la plus connue s'appelle Las Ramblas."
+  },
+  {
+   "id": "bastille",
+   "categorie": "Événement",
+   "reponse": "La prise de la Bastille",
+   "indices": [
+    "Je suis un événement qui a eu lieu un jour d'été.",
+    "Une foule en colère s'est rassemblée à la recherche de poudre et d'armes.",
+    "J'ai eu lieu en 1789, à Paris.",
+    "Mon théâtre était une forteresse qui servait de prison.",
+    "Le 14 juillet est la date que la France commémore à cause de moi.",
+    "Mon nom est celui d'une prison d'État de Paris, prise par le peuple."
+   ],
+   "anecdote": "Le 14 juillet 1789, il n'y avait que sept prisonniers à la Bastille. La forteresse a été démolie dans les mois qui ont suivi."
+  },
+  {
+   "id": "beatles",
+   "categorie": "Musique",
+   "reponse": "Les Beatles",
+   "indices": [
+    "Nous sommes un groupe né à Liverpool, en 1960.",
+    "Nous étions quatre garçons aux cheveux coupés au bol.",
+    "Nous avons enregistré à Abbey Road, à Londres.",
+    "Nous nous sommes séparés en 1970.",
+    "Nos membres : John Lennon, Paul McCartney, George Harrison et Ringo Starr.",
+    "Notre nom joue sur le mot « scarabée » en anglais, et nous avons chanté « Yesterday »."
+   ],
+   "anecdote": "Les Beatles ont vendu plus de 600 millions de disques. La photographie de la couverture d'« Abbey Road » les montre traversant un passage piéton."
+  },
+  {
+   "id": "beethoven-neuvieme",
+   "categorie": "Musique",
+   "reponse": "La Neuvième Symphonie",
+   "indices": [
+    "Je suis une œuvre de musique classique.",
+    "J'ai été créée en 1824.",
+    "Mon compositeur était presque sourd quand il m'a écrite.",
+    "Mon dernier mouvement fait chanter un chœur et des solistes.",
+    "On y trouve l'« Ode à la joie », d'après un poème de Schiller.",
+    "Mon thème est devenu l'hymne de l'Union européenne : je suis de Beethoven."
+   ],
+   "anecdote": "Beethoven était si sourd à la première que l'on raconte qu'une chanteuse a dû le retourner pour qu'il voie les applaudissements."
+  },
+  {
+   "id": "berlin",
+   "categorie": "Ville",
+   "reponse": "Berlin",
+   "indices": [
+    "Je suis une grande capitale européenne.",
+    "Pendant la guerre froide, j'ai été coupée en deux parties.",
+    "Un mur m'a séparée de 1961 à 1989.",
+    "Ma porte de Brandebourg est l'un de mes symboles.",
+    "Mon histoire du XXe siècle est très marquée par la guerre et la réunification.",
+    "Je suis la capitale de l'Allemagne."
+   ],
+   "anecdote": "Le mur de Berlin est tombé le 9 novembre 1989. L'Allemagne a été réunifiée le 3 octobre 1990 et Berlin est redevenue capitale."
+  },
+  {
+   "id": "big-bang",
+   "categorie": "Science",
+   "reponse": "Le Big Bang",
+   "indices": [
+    "Je suis une théorie sur l'origine de l'Univers.",
+    "Selon moi, l'Univers était à l'origine extrêmement chaud et dense.",
+    "Depuis, il est en expansion et continue de grandir.",
+    "J'aurais eu lieu il y a environ 13,8 milliards d'années.",
+    "Une lueur très faible, le fond diffus cosmologique, en est un témoin.",
+    "Mon nom anglais évoque un grand bruit, alors qu'il n'y a pas eu d'explosion au sens habituel."
+   ],
+   "anecdote": "Le nom « Big Bang » a été lancé à la radio par l'astronome Fred Hoyle, en 1949, plutôt pour se moquer de la théorie. L'expansion de l'Univers a été mise en évidence par Edwin Hubble."
+  },
+  {
+   "id": "bresil",
+   "categorie": "Pays",
+   "reponse": "Le Brésil",
+   "indices": [
+    "Je suis un pays d'Amérique du Sud.",
+    "Je suis le plus grand pays de mon continent.",
+    "On y parle portugais.",
+    "Mon carnaval de Rio est célèbre dans le monde entier.",
+    "La forêt amazonienne couvre une grande partie de mon territoire.",
+    "Ma capitale est Brasilia, et j'ai gagné cinq Coupes du monde de football."
+   ],
+   "anecdote": "La capitale du Brésil a été inaugurée en 1960 : Brasilia a été construite en quelques années au milieu du pays."
+  },
+  {
+   "id": "cameleon",
+   "categorie": "Animal",
+   "reponse": "Le caméléon",
+   "indices": [
+    "Je suis un reptile qui vit surtout dans les arbres.",
+    "Mes yeux peuvent regarder dans deux directions différentes en même temps.",
+    "Ma langue peut se projeter à une vitesse fulgurante pour attraper un insecte.",
+    "Ma queue s'enroule autour des branches.",
+    "Ma peau change de couleur selon mon humeur ou la température.",
+    "On me connaît pour ma capacité à changer de couleur, et mon nom est devenu une expression."
+   ],
+   "anecdote": "Contrairement à une idée reçue, le caméléon change surtout de couleur pour communiquer ou réguler sa température, pas seulement pour se camoufler."
+  },
+  {
+   "id": "castor",
+   "categorie": "Animal",
+   "reponse": "Le castor",
+   "indices": [
+    "Je suis un rongeur qui vit près de l'eau.",
+    "Mes grandes incisives poussent toute ma vie.",
+    "Je construis des barrages avec des branches et de la boue.",
+    "Ma queue est large et plate, comme une rame.",
+    "Je construis aussi une hutte, dont l'entrée est cachée sous l'eau.",
+    "Je suis un emblème du Canada."
+   ],
+   "anecdote": "Le castor est un des rares animaux capables de modifier fortement son environnement en construisant des barrages. C'est le symbole animal du Canada."
+  },
+  {
+   "id": "cerveau",
+   "categorie": "Corps humain",
+   "reponse": "Le cerveau",
+   "indices": [
+    "Je suis un organe protégé par une boîte osseuse.",
+    "Je pèse environ 1,4 kg chez un adulte.",
+    "Je contiens des dizaines de milliards de cellules appelées neurones.",
+    "Je consomme à peu près 20 % de l'énergie de ton corps.",
+    "Je suis divisé en deux hémisphères.",
+    "Je commande tes pensées, tes mouvements et tes souvenirs."
+   ],
+   "anecdote": "Le cerveau humain contient environ 86 milliards de neurones. Il ne ressent pas la douleur lui-même : il n'a pas de récepteurs de la douleur."
+  },
+  {
+   "id": "charlemagne",
+   "categorie": "Personnage",
+   "reponse": "Charlemagne",
+   "indices": [
+    "Je suis né il y a plus de 1 200 ans et je suis un roi des Francs.",
+    "J'ai étendu mon royaume sur une grande partie de l'Europe occidentale.",
+    "J'ai été couronné empereur à Rome, la nuit de Noël de l'an 800.",
+    "Ma capitale préférée était Aix-la-Chapelle.",
+    "On dit que j'ai encouragé l'ouverture d'écoles.",
+    "Ma barbe est célèbre, même si mon nom dit surtout que je suis « grand »."
+   ],
+   "anecdote": "Le nom de Charlemagne vient du latin « Carolus Magnus » : Charles le Grand. Il est mort en 814, à Aix-la-Chapelle."
+  },
+  {
+   "id": "charlie-et-la-chocolaterie",
+   "categorie": "Cinéma",
+   "reponse": "Charlie et la Chocolaterie",
+   "indices": [
+    "Je suis un roman pour enfants, publié en 1964.",
+    "Mon héros est un garçon pauvre au grand cœur.",
+    "Cinq enfants gagnent un ticket doré.",
+    "Ils visitent une usine mystérieuse où travaillent des Oompa-Loompas.",
+    "On y trouve une rivière de chocolat et des gommes qui changent de goût.",
+    "L'excentrique Willy Wonka dirige mon usine : mon auteur est Roald Dahl."
+   ],
+   "anecdote": "Roald Dahl a écrit aussi « Matilda », « Le Bon Gros Géant » et « Les Deux Gredins »."
+  },
+  {
+   "id": "chatgpt",
+   "categorie": "Technologie",
+   "reponse": "ChatGPT",
+   "indices": [
+    "J'ai été lancé à la fin de 2022.",
+    "Un million de personnes m'avaient essayé en cinq jours.",
+    "Je suis un assistant qui répond par écrit à vos questions.",
+    "Je suis une intelligence artificielle fondée sur un modèle de langage.",
+    "Mon créateur est la société OpenAI.",
+    "Mon nom contient « GPT » et le mot « chat », qui veut dire « discussion »."
+   ],
+   "anecdote": "ChatGPT a atteint un million d'utilisateurs en cinq jours seulement, et 100 millions en deux mois : un record à l'époque."
+  },
+  {
+   "id": "chine",
+   "categorie": "Pays",
+   "reponse": "La Chine",
+   "indices": [
+    "Je suis un pays d'Asie très peuplé.",
+    "J'ai plus d'un milliard d'habitants.",
+    "J'ai inventé le papier, la poudre et la boussole.",
+    "Une longue muraille traverse mon territoire.",
+    "Les pandas géants vivent chez moi.",
+    "Ma capitale est Pékin."
+   ],
+   "anecdote": "La Chine est le quatrième plus grand pays du monde par sa superficie. Le papier y a été inventé il y a près de 2 000 ans."
+  },
+  {
+   "id": "chocolat",
+   "categorie": "Cuisine",
+   "reponse": "Le chocolat",
+   "indices": [
+    "Je suis un aliment très apprécié des petits et des grands.",
+    "Je viens d'un arbre qui pousse dans les régions tropicales.",
+    "Je suis fait à partir de fèves.",
+    "Les Aztèques m'ont bu, amer et épicé, avant l'arrivée des Européens.",
+    "On m'a ajouté du sucre en Europe, au XVIe siècle.",
+    "Je peux être noir, au lait ou blanc, et je suis fabriqué avec du cacao."
+   ],
+   "anecdote": "Les Aztèques et les Mayas utilisaient les fèves de cacao comme monnaie."
+  },
+  {
+   "id": "chopin",
+   "categorie": "Personnage",
+   "reponse": "Frédéric Chopin",
+   "indices": [
+    "Je suis né en 1810, près de Varsovie.",
+    "J'étais pianiste et compositeur, et j'ai surtout écrit pour le piano.",
+    "Je me suis installé à Paris, où j'ai fréquenté la société artistique.",
+    "J'ai composé des nocturnes, des valses, des mazurkas et des polonaises.",
+    "J'ai été le compagnon de l'écrivaine George Sand.",
+    "Je repose au Père-Lachaise, mais mon cœur est conservé à Varsovie."
+   ],
+   "anecdote": "Chopin est mort à Paris en 1849, à 39 ans. Selon ses vœux, son cœur a été rapporté à Varsovie, où il est conservé dans une église."
+  },
+  {
+   "id": "chouette",
+   "categorie": "Animaux",
+   "reponse": "La chouette",
+   "indices": [
+    "Je suis un animal.",
+    "Je suis un oiseau.",
+    "Je chasse la nuit.",
+    "Mes grands yeux voient très bien dans l'obscurité.",
+    "Je peux tourner la tête presque entièrement.",
+    "Je suis un rapace nocturne et mon cri est le « hou hou »."
+   ],
+   "anecdote": "Une chouette ne peut pas bouger ses yeux : c'est pour cela qu'elle tourne la tête, jusqu'à environ 270 degrés."
+  },
+  {
+   "id": "cite-interdite",
+   "categorie": "Monument",
+   "reponse": "La Cité interdite",
+   "indices": [
+    "Je suis un immense palais aux toits jaunes.",
+    "Pendant des siècles, presque personne n'avait le droit d'y entrer.",
+    "Des empereurs y ont vécu pendant près de cinq cents ans.",
+    "Mes quelque 9 000 pièces sont entourées de douves et de hauts murs.",
+    "Je suis aujourd'hui un musée, et on me visite par milliers chaque jour.",
+    "Je suis au cœur de Pékin, en Chine, au nord de la place Tiananmen."
+   ],
+   "anecdote": "La Cité interdite a été le palais impérial des dynasties Ming et Qing, de 1420 à 1912. Elle couvre environ 72 hectares."
+  },
+  {
+   "id": "cleopatre",
+   "categorie": "Personnage",
+   "reponse": "Cléopâtre",
+   "indices": [
+    "J'ai régné sur l'Égypte au Ier siècle avant J.-C.",
+    "Je suis la dernière souveraine de la dynastie des Ptolémées.",
+    "On dit que je parlais plusieurs langues, dont l'égyptien.",
+    "Ma capitale était Alexandrie.",
+    "Je me suis alliée à Jules César, puis à Marc Antoine.",
+    "Je suis morte en 30 avant J.-C., après la défaite d'Actium."
+   ],
+   "anecdote": "Cléopâtre était d'origine grecque macédonienne. Elle est considérée comme la première de sa dynastie à avoir appris la langue égyptienne."
+  },
+  {
+   "id": "coco-chanel",
+   "categorie": "Personnage",
+   "reponse": "Coco Chanel",
+   "indices": [
+    "Je suis une créatrice française née en 1883.",
+    "J'ai grandi dans un orphelinat, où j'ai appris à coudre.",
+    "J'ai libéré les femmes du corset en leur proposant des vêtements plus pratiques.",
+    "J'ai lancé le petit tailleur et la petite robe noire.",
+    "Mon parfum n°5, créé en 1921, est toujours vendu.",
+    "Ma maison de couture porte mon nom."
+   ],
+   "anecdote": "« Coco » est un surnom que Gabrielle Chanel a gardé de ses débuts de chanteuse de cabaret. Elle est morte en 1971 à Paris, dans sa suite de l'hôtel Ritz."
+  },
+  {
+   "id": "coeur",
+   "categorie": "Corps humain",
+   "reponse": "Le cœur",
+   "indices": [
+    "Je suis un muscle de la taille d'un poing.",
+    "Je me trouve dans la poitrine, légèrement à gauche.",
+    "Je ne m'arrête jamais, jour et nuit.",
+    "Je bats en moyenne 60 à 80 fois par minute au repos.",
+    "J'ai quatre cavités, dont deux oreillettes et deux ventricules.",
+    "Je pousse le sang dans les artères pour alimenter tout le corps."
+   ],
+   "anecdote": "Au cours d'une vie, le cœur bat plus de 2 milliards de fois. Il envoie environ 5 litres de sang par minute dans le corps."
+  },
+  {
+   "id": "coupe-monde-1998",
+   "categorie": "Sport",
+   "reponse": "La Coupe du monde 1998",
+   "indices": [
+    "Je suis un événement sportif qui a rassemblé la France l'été 1998.",
+    "Le Stade de France a été construit pour moi.",
+    "Les Bleus ont battu le Brésil en finale, 3 à 0.",
+    "Zinédine Zidane y a marqué deux buts de la tête.",
+    "Aimé Jacquet était le sélectionneur de l'équipe de France.",
+    "On me surnomme le Mondial de la « génération black-blanc-beur »."
+   ],
+   "anecdote": "La victoire des Bleus en 1998 a été fêtée par plus d'un million de personnes sur les Champs-Élysées. Le slogan « On a gagné ! » a marqué l'époque."
+  },
+  {
+   "id": "couscous",
+   "categorie": "Cuisine",
+   "reponse": "Le couscous",
+   "indices": [
+    "Je suis un plat du Maghreb, au Maroc, en Algérie et en Tunisie.",
+    "Je suis fait de petites graines de semoule de blé dur.",
+    "On me cuit à la vapeur dans une marmite spéciale.",
+    "On me sert avec un bouillon de légumes, des pois chiches et de la viande.",
+    "Je suis souvent mangé en famille le vendredi.",
+    "Je suis l'un des plats préférés des Français, d'après les sondages."
+   ],
+   "anecdote": "Le couscous est inscrit au patrimoine culturel immatériel de l'UNESCO depuis 2020, au nom du Maroc, de l'Algérie, de la Mauritanie et de la Tunisie."
+  },
+  {
+   "id": "cousteau",
+   "categorie": "Personnage",
+   "reponse": "Jacques-Yves Cousteau",
+   "indices": [
+    "Je suis né en 1910, en Gironde.",
+    "J'étais officier de marine, explorateur et cinéaste.",
+    "J'ai co-inventé le scaphandre autonome, l'« Aqua-lung ».",
+    "Mon film « Le Monde du silence » a remporté la Palme d'or à Cannes en 1956.",
+    "Mon bateau portait le nom d'un oiseau de mer : la Calypso.",
+    "Je portais un bonnet rouge et je filmais les fonds marins pour la télévision."
+   ],
+   "anecdote": "Cousteau a mis au point avec Émile Gagnan le scaphandre autonome en 1943. Son film « Le Monde du silence » a aussi reçu un Oscar."
+  },
+  {
+   "id": "crocodile",
+   "categorie": "Animaux",
+   "reponse": "Le crocodile",
+   "indices": [
+    "Je suis un animal.",
+    "Je suis un reptile.",
+    "Je vis dans les fleuves et les marais des régions chaudes.",
+    "Mon corps est couvert d'écailles et je suis un excellent nageur.",
+    "J'ai une gueule pleine de dents et une queue puissante.",
+    "Je ressemble à l'alligator, mais mon museau est plus pointu."
+   ],
+   "anecdote": "Les crocodiles existent depuis plus de 200 millions d'années : ils ont vécu à l'époque des dinosaures."
+  },
+  {
+   "id": "dauphin",
+   "categorie": "Animal",
+   "reponse": "Le dauphin",
+   "indices": [
+    "Je suis un mammifère qui vit dans la mer.",
+    "On me connaît pour mon intelligence et mon air joueur.",
+    "Je communique avec des sifflements et des clics.",
+    "Je m'oriente grâce à un sonar naturel, l'écholocation.",
+    "J'aime sauter hors de l'eau et surfer sur les vagues des bateaux.",
+    "Mon museau forme comme un bec et je vis en groupe, souvent près des côtes."
+   ],
+   "anecdote": "Chaque dauphin a un « sifflement signature », une sorte de prénom que les autres reconnaissent."
+  },
+  {
+   "id": "de-funes",
+   "categorie": "Cinéma",
+   "reponse": "Louis de Funès",
+   "indices": [
+    "Je suis né en 1914 en France.",
+    "J'ai longtemps joué des petits rôles avant d'être une vedette.",
+    "Je suis célèbre pour mes grimaces et mes colères comiques.",
+    "J'ai joué le gendarme de Saint-Tropez et Fantômas.",
+    "Dans « La Grande Vadrouille », j'étais chef d'orchestre avec Bourvil.",
+    "Je suis un acteur comique français mort en 1983."
+   ],
+   "anecdote": "Louis de Funès est devenu une star à 50 ans passés. « La Grande Vadrouille » (1966) est resté plus de quarante ans le film français le plus vu en salles."
+  },
+  {
+   "id": "debarquement-normandie",
+   "categorie": "Événement",
+   "reponse": "Le Débarquement de Normandie",
+   "indices": [
+    "Je suis une opération militaire de la Seconde Guerre mondiale.",
+    "J'ai eu lieu le 6 juin 1944, à l'aube.",
+    "Des milliers de bateaux et d'avions ont participé à ma préparation.",
+    "Mes troupes venaient surtout des États-Unis, du Royaume-Uni et du Canada.",
+    "Mes plages portaient des noms de code : Omaha, Utah, Juno, Gold et Sword.",
+    "Je suis le début de la libération de la France de l'occupation allemande."
+   ],
+   "anecdote": "Le Débarquement du 6 juin 1944 s'appelait officiellement l'opération Overlord. Environ 156 000 soldats alliés ont débarqué le premier jour."
+  },
+  {
+   "id": "deep-blue",
+   "categorie": "Technologie",
+   "reponse": "Deep Blue",
+   "indices": [
+    "Je suis un ordinateur construit par IBM.",
+    "En 1997, j'ai fait la une des journaux du monde entier.",
+    "J'ai joué contre un champion du monde dans un match de six parties.",
+    "Mon adversaire était Garry Kasparov.",
+    "J'ai gagné le match 3,5 à 2,5.",
+    "C'est moi, l'ordinateur qui a battu un champion du monde d'échecs."
+   ],
+   "anecdote": "Kasparov avait battu une première version de Deep Blue en 1996. Il a accusé IBM de tricherie après sa défaite en 1997."
+  },
+  {
+   "id": "dubai",
+   "categorie": "Ville",
+   "reponse": "Dubaï",
+   "indices": [
+    "Je suis une ville du golfe Persique, en plein désert.",
+    "En quelques décennies, je suis passée d'un petit port à une métropole de gratte-ciel.",
+    "On m'associe à la plus haute tour du monde.",
+    "J'ai des îles artificielles en forme de palmier.",
+    "Je suis l'un des sept émirats d'un pays du Moyen-Orient.",
+    "Je suis une ville des Émirats arabes unis."
+   ],
+   "anecdote": "Dubaï abrite le Burj Khalifa, la plus haute tour du monde, avec plus de 800 mètres. La ville se trouve dans l'émirat du même nom."
+  },
+  {
+   "id": "elephant",
+   "categorie": "Animal",
+   "reponse": "L'éléphant",
+   "indices": [
+    "Je suis le plus gros animal terrestre.",
+    "Je vis en troupeau, dirigé par une femelle âgée.",
+    "On dit que je n’oublie jamais rien.",
+    "Mes défenses sont en ivoire, et on me chasse pour elles.",
+    "Je me douche en aspirant de l'eau avec un organe très mobile.",
+    "Ma trompe me sert de nez, de bras et de tuyau d'arrosage."
+   ],
+   "anecdote": "Un éléphant d'Afrique peut peser jusqu'à 6 tonnes. Les éléphanteaux restent environ 22 mois dans le ventre de leur mère, la plus longue gestation du règne animal."
+  },
+  {
+   "id": "espagne",
+   "categorie": "Pays",
+   "reponse": "L'Espagne",
+   "indices": [
+    "Je suis un pays du sud-ouest de l'Europe.",
+    "Je partage la péninsule Ibérique avec un autre pays.",
+    "Je suis connue pour le flamenco, la paella et la sieste.",
+    "Mes îles comprennent les Baléares et les Canaries.",
+    "J'ai remporté la Coupe du monde de football en 2010.",
+    "Ma capitale est Madrid."
+   ],
+   "anecdote": "Après l'espagnol, on parle aussi le catalan, le basque et le galicien en Espagne. Le pays est l'un des plus visités au monde."
+  },
+  {
+   "id": "everest",
+   "categorie": "Lieu",
+   "reponse": "L'Everest",
+   "indices": [
+    "Je suis le sommet le plus haut de la planète.",
+    "Je fais partie de la chaîne de l'Himalaya.",
+    "Le mal des montagnes et le manque d’oxygène guettent ceux qui tentent de me gravir.",
+    "Je suis à la frontière entre le Népal et le Tibet (Chine).",
+    "On a dépassé mes 8 800 mètres pour la première fois en 1953.",
+    "Edmund Hillary et Tenzing Norgay m'ont conquis en premier."
+   ],
+   "anecdote": "L'Everest mesure environ 8 849 mètres. Il porte le nom d'un géographe britannique, George Everest ; les Tibétains l'appellent Chomolungma."
+  },
+  {
+   "id": "facebook",
+   "categorie": "Internet",
+   "reponse": "Facebook",
+   "indices": [
+    "Je suis né en 2004 dans une chambre d'étudiant.",
+    "À l'origine, je servais à relier les étudiants d'une université américaine.",
+    "Mon créateur a abandonné ses études à Harvard pour me développer.",
+    "On y met un « like » sur les publications.",
+    "Mark Zuckerberg m'a créé.",
+    "Mon nom désigne un trombinoscope d'étudiants, et mon logo est un « f » blanc sur fond bleu."
+   ],
+   "anecdote": "Facebook a atteint le milliard d'utilisateurs en 2012. En 2021, sa maison mère a pris le nom de Meta."
+  },
+  {
+   "id": "fondue-savoyarde",
+   "categorie": "Cuisine",
+   "reponse": "La fondue savoyarde",
+   "indices": [
+    "Je suis un plat d'hiver.",
+    "Je viens des Alpes.",
+    "On me cuit dans un caquelon.",
+    "On trempe de petits morceaux de pain dans ma préparation.",
+    "Je suis faite avec du fromage fondu et du vin blanc.",
+    "Le beaufort, le comté et l'emmental sont mes ingrédients habituels."
+   ],
+   "anecdote": "Selon la tradition, celui qui perd son morceau de pain dans le caquelon doit payer sa tournée ou embrasser son voisin."
+  },
+  {
+   "id": "frida-kahlo",
+   "categorie": "Personnage",
+   "reponse": "Frida Kahlo",
+   "indices": [
+    "Je suis une artiste mexicaine née en 1907.",
+    "Un grave accident de bus à 18 ans m'a laissée avec des douleurs toute ma vie.",
+    "J'ai peint beaucoup d'autoportraits, souvent avec des fleurs et des singes.",
+    "Mes sourcils épais et mes vêtements traditionnels sont devenus mon image de marque.",
+    "J'ai vécu dans la « Maison bleue », à Coyoacán.",
+    "J'ai été mariée, puis remariée, au peintre Diego Rivera."
+   ],
+   "anecdote": "Sur les quelque 150 tableaux de Frida Kahlo, plus de la moitié sont des autoportraits. Elle expliquait se peindre elle-même parce que c'était le sujet qu'elle connaissait le mieux."
+  },
+  {
+   "id": "gagarine",
+   "categorie": "Espace",
+   "reponse": "Youri Gagarine",
+   "indices": [
+    "Je suis né en 1934 dans un village russe.",
+    "J'étais pilote de chasse.",
+    "Le 12 avril 1961, j'ai quitté la Terre à bord de Vostok 1.",
+    "J'ai fait un tour complet de la planète en 108 minutes.",
+    "J'aurais dit : « La Terre est bleue ».",
+    "Je suis le premier homme dans l'espace."
+   ],
+   "anecdote": "Youri Gagarine est mort en 1968 lors d'un vol d'entraînement. Il avait 34 ans."
+  },
+  {
+   "id": "galilee",
+   "categorie": "Personnage",
+   "reponse": "Galilée",
+   "indices": [
+    "Je suis un savant italien, né à Pise en 1564.",
+    "J'ai étudié la chute des corps et le mouvement du pendule.",
+    "J'ai perfectionné la lunette astronomique pour observer le ciel.",
+    "J'ai découvert quatre grosses lunes autour de Jupiter.",
+    "Je soutenais que la Terre tourne autour du Soleil.",
+    "L'Inquisition m'a condamné à vivre en résidence surveillée."
+   ],
+   "anecdote": "Les quatre lunes de Jupiter découvertes par Galilée en 1610 s'appellent Io, Europe, Ganymède et Callisto : ce sont les « satellites galiléens »."
+  },
+  {
+   "id": "game-boy",
+   "categorie": "Technologie",
+   "reponse": "La Game Boy",
+   "indices": [
+    "Je suis une console de poche sortie en 1989.",
+    "Mon écran est monochrome, dans des tons de vert.",
+    "Je fonctionne avec quatre piles.",
+    "J'avais Tetris dans mon pack de départ.",
+    "Nintendo m'a créée.",
+    "Ma version couleur est sortie en 1998."
+   ],
+   "anecdote": "La Game Boy était moins puissante que ses concurrentes, mais sa batterie et son prix l'ont rendue très populaire. Plus de 118 millions de consoles ont été vendues avec la Color."
+  },
+  {
+   "id": "game-of-thrones",
+   "categorie": "Série",
+   "reponse": "Game of Thrones",
+   "indices": [
+    "Je suis une série télévisée diffusée de 2011 à 2019.",
+    "Mon histoire se déroule dans un monde imaginaire appelé Westeros.",
+    "Des familles nobles s'y disputent le pouvoir.",
+    "Dans mon histoire, « l'hiver vient ».",
+    "Les Stark, les Lannister et les Targaryen y apparaissent.",
+    "Je suis adaptée des romans de George R. R. Martin, et je tourne autour d'un siège en fer forgé."
+   ],
+   "anecdote": "La série a remporté 59 Emmy Awards, un record pour une série dramatique. Le livre s'appelle « Le Trône de fer » en français."
+  },
+  {
+   "id": "gandhi",
+   "categorie": "Personnage",
+   "reponse": "Gandhi",
+   "indices": [
+    "Je suis né en 1869 en Inde, à l'époque une colonie britannique.",
+    "J'ai d'abord été avocat, y compris en Afrique du Sud.",
+    "J'ai fait une « marche du sel » de près de 400 km en 1930.",
+    "Mon arme était la non-violence, et je jeûnais parfois pour protester.",
+    "On me donne le titre de « Mahatma », qui signifie « grande âme ».",
+    "J'ai mené l'Inde à l'indépendance, obtenue en 1947."
+   ],
+   "anecdote": "Gandhi a été assassiné en janvier 1948. Son anniversaire, le 2 octobre, est la Journée internationale de la non-violence."
+  },
+  {
+   "id": "geyser",
+   "categorie": "Nature",
+   "reponse": "Le geyser",
+   "indices": [
+    "Je suis un phénomène naturel lié à la chaleur du sous-sol.",
+    "Je projette régulièrement de l'eau et de la vapeur dans les airs.",
+    "On me trouve dans quelques régions volcaniques seulement.",
+    "L'Islande, la Nouvelle-Zélande et les États-Unis m'abritent.",
+    "Mon nom vient d'une source célèbre d'Islande.",
+    "Dans un parc américain, l'un de mes frères, « Old Faithful », entre en éruption à peu près toutes les 90 minutes."
+   ],
+   "anecdote": "Le mot « geyser » vient de « Geysir », une source d'Islande dont le nom signifie « celui qui jaillit ». « Old Faithful » est situé dans le parc de Yellowstone."
+  },
+  {
+   "id": "gorille",
+   "categorie": "Animal",
+   "reponse": "Le gorille",
+   "indices": [
+    "Je suis le plus grand des primates.",
+    "Je vis dans les forêts d'Afrique centrale.",
+    "Je me nourris surtout de feuilles, de tiges et de fruits.",
+    "Je vis en groupe familial, mené par un grand mâle.",
+    "Le mâle adulte a le dos qui devient gris : on l'appelle « dos argenté ».",
+    "Je me tape sur la poitrine pour impressionner."
+   ],
+   "anecdote": "Le gorille partage environ 98 % de son ADN avec l'être humain. Le gorille des montagnes est une espèce en danger, avec un peu plus de 1 000 individus."
+  },
+  {
+   "id": "gravite",
+   "categorie": "Science",
+   "reponse": "La gravité",
+   "indices": [
+    "Je suis une force qui agit sur tout ce qui a une masse.",
+    "Je suis la raison pour laquelle les objets tombent quand on les lâche.",
+    "Je retiens l'atmosphère autour de la Terre.",
+    "Je fais tourner la Lune autour de la Terre et les planètes autour du Soleil.",
+    "Sur la Lune, je suis environ six fois plus faible que sur Terre.",
+    "Isaac Newton, puis Albert Einstein, ont proposé des théories pour m'expliquer."
+   ],
+   "anecdote": "Dans la Station spatiale internationale, les astronautes flottent parce qu'ils sont en chute libre autour de la Terre, pas parce qu'il n'y aurait plus de gravité."
+  },
+  {
+   "id": "grece",
+   "categorie": "Pays",
+   "reponse": "La Grèce",
+   "indices": [
+    "Je suis un pays du sud-est de l'Europe, au bord de la Méditerranée.",
+    "Mon territoire compte des milliers d'îles.",
+    "Mes ancêtres ont inventé la démocratie et les Jeux olympiques.",
+    "Je suis célèbre pour mes temples antiques, comme le Parthénon.",
+    "Ma mythologie parle de Zeus, d'Athéna et d'Apollon.",
+    "Ma capitale est Athènes."
+   ],
+   "anecdote": "Les premiers Jeux olympiques antiques ont eu lieu à Olympie en 776 av. J.-C. La Grèce compte environ 6 000 îles, dont une petite partie seulement est habitée."
+  },
+  {
+   "id": "hamburger",
+   "categorie": "Cuisine",
+   "reponse": "Le hamburger",
+   "indices": [
+    "Je suis un sandwich très populaire dans le monde.",
+    "Je suis souvent associé aux États-Unis.",
+    "Je contiens un steak haché dans un pain rond.",
+    "On me garnit de salade, de tomate, d'oignon et de fromage.",
+    "On me sert souvent avec des frites.",
+    "Mon nom vient d'une ville d'Allemagne, Hambourg."
+   ],
+   "anecdote": "Le nom « hamburger » vient de Hambourg, ville allemande d'où venaient des immigrants installés aux États-Unis. Il n'y a pas de jambon dedans, malgré son nom."
+  },
+  {
+   "id": "harpe",
+   "categorie": "Musique",
+   "reponse": "La harpe",
+   "indices": [
+    "Je suis un instrument de musique à cordes.",
+    "Je suis presque aussi grande qu'un adulte.",
+    "On me joue assis, en pinçant mes cordes avec les doigts.",
+    "J'ai une forme de triangle et des pédales à mes pieds.",
+    "J'ai accompagné des anges, dans l'imaginaire.",
+    "Je figure sur les pièces d'euro irlandaises."
+   ],
+   "anecdote": "La harpe de concert compte 47 cordes et sept pédales. Elle est le symbole national de l'Irlande."
+  },
+  {
+   "id": "herisson",
+   "categorie": "Animal",
+   "reponse": "Le hérisson",
+   "indices": [
+    "Je suis un petit mammifère qui vit dans les jardins et les haies.",
+    "Je me nourris surtout d'insectes, de limaces et de vers.",
+    "Je suis actif la nuit.",
+    "J'hiberne quand il fait froid.",
+    "Mon dos est couvert de milliers de piquants.",
+    "Quand j'ai peur, je me roule en boule."
+   ],
+   "anecdote": "Un hérisson adulte porte environ 6 000 piquants. Ces piquants ne sont pas lancés : ils sont faits de kératine, comme nos ongles."
+  },
+  {
+   "id": "hugo",
+   "categorie": "Personnage",
+   "reponse": "Victor Hugo",
+   "indices": [
+    "Je suis né en 1802 à Besançon.",
+    "Je suis écrivain, mais aussi dessinateur et homme politique.",
+    "Opposant à Napoléon III, j'ai vécu en exil à Jersey puis à Guernesey.",
+    "J'ai écrit l'histoire d'un sonneur de cloches bossu qui vit dans une cathédrale.",
+    "Mon roman le plus célèbre suit Jean Valjean.",
+    "Mon tombeau se trouve au Panthéon."
+   ],
+   "anecdote": "À sa mort en 1885, Victor Hugo a eu droit à des obsèques nationales : sa dépouille a été exposée sous l'Arc de Triomphe avant de rejoindre le Panthéon, suivie par une foule immense."
+  },
+  {
+   "id": "imprimerie",
+   "categorie": "Invention",
+   "reponse": "L'imprimerie",
+   "indices": [
+    "Je suis une invention qui a changé la diffusion du savoir en Europe.",
+    "Avant moi, on copiait les livres à la main, lentement et à grands frais.",
+    "Je fonctionne avec des caractères mobiles en métal.",
+    "Un orfèvre allemand m'a mise au point vers 1450.",
+    "Le premier grand livre imprimé avec moi est une Bible.",
+    "Johannes Gutenberg est mon inventeur."
+   ],
+   "anecdote": "La Bible de Gutenberg, imprimée vers 1455, est l'un des premiers grands livres imprimés en Europe avec des caractères mobiles."
+  },
+  {
+   "id": "inception",
+   "categorie": "Cinéma",
+   "reponse": "Inception",
+   "indices": [
+    "Je suis un film sorti en 2010.",
+    "Mon réalisateur est Christopher Nolan.",
+    "Mes personnages entrent dans les rêves des autres.",
+    "Le monde s'y replie sur lui-même, avec une ville qui se plie.",
+    "Une toupie qui tourne dans le dernier plan laisse le doute sur la fin.",
+    "Leonardo DiCaprio y vole des idées, et mon titre signifie « implantation »."
+   ],
+   "anecdote": "La fin d'Inception, avec la toupie qui vacille, fait encore débat. Christopher Nolan a refusé de trancher."
+  },
+  {
+   "id": "inde",
+   "categorie": "Pays",
+   "reponse": "L'Inde",
+   "indices": [
+    "Je suis un pays d'Asie.",
+    "Je suis l'un des pays les plus peuplés du monde.",
+    "Je suis le pays où est né le yoga.",
+    "Le Gange, fleuve sacré, me traverse.",
+    "Je suis la patrie du Taj Mahal, des épices et du cricket.",
+    "Ma capitale est New Delhi, et le hindi est l'une de mes langues officielles."
+   ],
+   "anecdote": "Les échecs sont nés en Inde vers le VIe siècle, sous le nom de « chaturanga »."
+  },
+  {
+   "id": "indiana-jones",
+   "categorie": "Cinéma",
+   "reponse": "Les Aventuriers de l'arche perdue",
+   "indices": [
+    "Je suis un film d'aventure sorti en 1981.",
+    "Mon héros est un professeur d'archéologie.",
+    "Il porte un chapeau et manie un fouet.",
+    "Il cherche un objet sacré avant que les nazis ne le trouvent.",
+    "Steven Spielberg m'a réalisé et Harrison Ford m'incarne.",
+    "Je suis le premier film d'une série qui met en scène Indiana Jones."
+   ],
+   "anecdote": "Pour la scène des cobras dans le puits, une vitre a été placée entre l'acteur et les serpents venimeux."
+  },
+  {
+   "id": "jeanne-d-arc",
+   "categorie": "Histoire",
+   "reponse": "Jeanne d'Arc",
+   "indices": [
+    "Je suis née vers 1412, dans un village de Lorraine.",
+    "Je suis une paysanne devenue chef de guerre.",
+    "J'entendais des voix qui me demandaient de sauver la France.",
+    "J'ai libéré Orléans en 1429, pendant la guerre de Cent Ans.",
+    "J'ai conduit Charles VII jusqu'à Reims, pour son sacre.",
+    "J'ai été brûlée à Rouen en 1431, à dix-neuf ans, et je suis devenue sainte."
+   ],
+   "anecdote": "Jeanne d'Arc a été réhabilitée par un second procès, en 1456, puis canonisée par l'Église catholique en 1920."
+  },
+  {
+   "id": "judo",
+   "categorie": "Sport",
+   "reponse": "Le judo",
+   "indices": [
+    "Je suis un sport de combat venu du Japon.",
+    "Je me pratique sur un tatami.",
+    "On y porte un kimono blanc ou bleu, attaché par une ceinture.",
+    "La couleur de la ceinture montre le niveau de pratique.",
+    "On y projette l'adversaire ou on le maîtrise au sol.",
+    "Je suis un sport olympique depuis 1964."
+   ],
+   "anecdote": "Le judo a été créé en 1882 par le Japonais Jigoro Kano. Son nom signifie « voie de la souplesse »."
+  },
+  {
+   "id": "jules-verne",
+   "categorie": "Personnage",
+   "reponse": "Jules Verne",
+   "indices": [
+    "Je suis né à Nantes en 1828.",
+    "Je suis écrivain, et mes livres parlent de voyages et de sciences.",
+    "J'ai imaginé un tour du monde en quatre-vingts jours.",
+    "J'ai inventé le capitaine Nemo et son sous-marin, le Nautilus.",
+    "J'ai écrit « De la Terre à la Lune » bien avant que l'homme n'y aille.",
+    "Mes romans s'appellent « Vingt mille lieues sous les mers » et « Voyage au centre de la Terre »."
+   ],
+   "anecdote": "Jules Verne a écrit plus de 60 romans d'aventures, la série des « Voyages extraordinaires ». Il est l'un des auteurs les plus traduits au monde."
+  },
+  {
+   "id": "kilimandjaro",
+   "categorie": "Lieu",
+   "reponse": "Le Kilimandjaro",
+   "indices": [
+    "Je suis une montagne isolée, qui s'élève au milieu d'une plaine.",
+    "Je suis un volcan éteint.",
+    "Mon sommet porte des glaciers, malgré la chaleur de la région.",
+    "Je suis le point culminant de mon continent.",
+    "Les safaris de l'Afrique de l'Est m'ont en toile de fond.",
+    "Je suis en Tanzanie et je mesure près de 5 900 mètres."
+   ],
+   "anecdote": "Le Kilimandjaro est le plus haut sommet d'Afrique (environ 5 895 m). Ses glaciers ont fortement reculé depuis un siècle."
+  },
+  {
+   "id": "koala",
+   "categorie": "Animaux",
+   "reponse": "Le koala",
+   "indices": [
+    "Je suis un animal.",
+    "Je suis un marsupial.",
+    "Je vis en Australie.",
+    "Je dors jusqu'à vingt heures par jour.",
+    "Je grimpe aux arbres, et je suis souvent pris pour un ours.",
+    "Je me nourris presque exclusivement de feuilles d'eucalyptus."
+   ],
+   "anecdote": "Le koala n'est pas un ours : c'est un marsupial, comme le kangourou. Il porte son petit dans une poche."
+  },
+  {
+   "id": "la-reine-des-neiges",
+   "categorie": "Cinéma",
+   "reponse": "La Reine des neiges",
+   "indices": [
+    "Je suis un film d'animation sorti en 2013.",
+    "Mon histoire parle de deux sœurs, Elsa et Anna.",
+    "L'une d'elles a le pouvoir de créer de la glace.",
+    "Un bonhomme de neige nommé Olaf rêve de l'été.",
+    "Ma chanson la plus célèbre s'appelle « Libérée, délivrée ».",
+    "Un royaume y reste figé dans un hiver éternel : je suis un grand succès de Disney."
+   ],
+   "anecdote": "La chanson « Let It Go » a remporté l'Oscar de la meilleure chanson originale en 2014."
+  },
+  {
+   "id": "las-vegas",
+   "categorie": "Ville",
+   "reponse": "Las Vegas",
+   "indices": [
+    "Je suis une ville des États-Unis construite en plein désert.",
+    "Je suis surnommée « la capitale mondiale du divertissement ».",
+    "Mes hôtels géants imitent Paris, Venise ou New York.",
+    "On y trouve de nombreux casinos.",
+    "Mon avenue principale s'appelle le « Strip ».",
+    "Je suis située dans l'État du Nevada."
+   ],
+   "anecdote": "Des hôtels y abritent des répliques de la tour Eiffel et d'un canal de Venise. Las Vegas est aussi réputée pour ses mariages express."
+  },
+  {
+   "id": "lascaux",
+   "categorie": "Lieu",
+   "reponse": "La grotte de Lascaux",
+   "indices": [
+    "Je suis une cavité naturelle située en Dordogne, en France.",
+    "J'ai été découverte en 1940 par des adolescents qui cherchaient leur chien.",
+    "Mes parois portent environ 600 peintures et près de 1 500 gravures.",
+    "Mes peintures représentent des chevaux, des cerfs, des bisons et des aurochs.",
+    "Elles ont plus de 17 000 ans, de l'époque de la Préhistoire.",
+    "Je suis fermée au public depuis 1963 et on visite surtout une copie."
+   ],
+   "anecdote": "La grotte de Lascaux a été fermée en 1963 car la respiration des visiteurs abîmait les peintures. Une réplique, Lascaux IV, a ouvert en 2016."
+  },
+  {
+   "id": "laser",
+   "categorie": "Technologie",
+   "reponse": "Le laser",
+   "indices": [
+    "Je suis un faisceau de lumière très concentrée.",
+    "Ma lumière est d'une seule couleur et part toute droite.",
+    "On m'a inventé dans les années 1960.",
+    "Je lis les CD et les DVD.",
+    "Les chirurgiens m'utilisent pour opérer l'œil et les spectacles pour faire de beaux effets.",
+    "Mon nom est un sigle anglais : « amplification de lumière par émission stimulée de rayonnement »."
+   ],
+   "anecdote": "Le premier laser a fonctionné en 1960, construit par Theodore Maiman. Le mot « laser » est un acronyme anglais : Light Amplification by Stimulated Emission of Radiation."
+  },
+  {
+   "id": "lune",
+   "categorie": "Espace",
+   "reponse": "La Lune",
+   "indices": [
+    "Je suis un astre.",
+    "Je ne produis pas ma propre lumière.",
+    "Je tourne autour de la Terre.",
+    "Je mets environ 27 jours à faire un tour, et je change de forme, du croissant à la pleine lune.",
+    "Je provoque les marées dans les océans.",
+    "Neil Armstrong a posé le pied sur moi en 1969."
+   ],
+   "anecdote": "La Lune s'éloigne de la Terre d'environ 3,8 centimètres par an."
+  },
+  {
+   "id": "macaron",
+   "categorie": "Cuisine",
+   "reponse": "Le macaron",
+   "indices": [
+    "Je suis une pâtisserie.",
+    "Je suis fait avec des amandes, du sucre et des blancs d'œufs.",
+    "Je suis composé de deux coques rondes et d'une garniture.",
+    "Mon goût varie : chocolat, framboise, pistache ou vanille.",
+    "Ladurée m'a rendu célèbre à Paris.",
+    "Je suis fin, coloré et croquant au dehors, moelleux au dedans."
+   ],
+   "anecdote": "Le macaron tel qu'on le connaît, garni de crème entre deux coques, aurait été inventé au XXe siècle chez Ladurée à Paris."
+  },
+  {
+   "id": "machu-picchu",
+   "categorie": "Lieu",
+   "reponse": "Machu Picchu",
+   "indices": [
+    "Je suis un site archéologique d'Amérique du Sud.",
+    "Je me trouve dans les Andes, à environ 2 400 mètres d'altitude.",
+    "J'ai été bâti au XVe siècle par une grande civilisation précolombienne.",
+    "Mon nom signifie à peu près « vieille montagne ».",
+    "On m'a révélé au monde en 1911, grâce à l'explorateur Hiram Bingham.",
+    "Je suis surnommé la « cité perdue des Incas »."
+   ],
+   "anecdote": "Machu Picchu aurait été un domaine royal de l'empereur inca Pachacutec. Le site est classé à l'UNESCO depuis 1983."
+  },
+  {
+   "id": "mammouth",
+   "categorie": "Animal",
+   "reponse": "Le mammouth",
+   "indices": [
+    "Je suis un animal préhistorique disparu.",
+    "Mon épais pelage me protégeait du froid de l'ère glaciaire.",
+    "Mes défenses étaient immenses et recourbées.",
+    "Les hommes préhistoriques me chassaient et me dessinaient dans les grottes.",
+    "On retrouve parfois mes restes conservés dans le permafrost de Sibérie.",
+    "Je suis un cousin de l'éléphant, couvert de laine."
+   ],
+   "anecdote": "Certains mammouths ont survécu sur l'île de Wrangel, en Sibérie, jusqu'à il y a environ 4 000 ans, soit à l'époque des pyramides."
+  },
+  {
+   "id": "manchot",
+   "categorie": "Animal",
+   "reponse": "Le manchot empereur",
+   "indices": [
+    "Je suis un oiseau, mais je ne sais pas voler.",
+    "Je nage très bien, comme un poisson dans l'eau glacée.",
+    "Je vis au pôle Sud, où il fait jusqu'à -50 °C.",
+    "Nous nous serrons en groupe pour avoir chaud pendant les tempêtes.",
+    "Le mâle garde l'œuf sur ses pattes pendant l'hiver.",
+    "Je suis le plus grand de mon espèce et je vis en Antarctique."
+   ],
+   "anecdote": "Chez le manchot empereur, c'est le père qui couve l'œuf, sans manger, pendant plus de deux mois d'hiver polaire."
+  },
+  {
+   "id": "marathon",
+   "categorie": "Sport",
+   "reponse": "Le marathon",
+   "indices": [
+    "Je suis une épreuve de course à pied.",
+    "Mon nom vient d'une ville grecque.",
+    "Une légende raconte qu'un messager a couru jusqu'à Athènes pour annoncer une victoire.",
+    "Je fais partie des épreuves des Jeux olympiques depuis 1896.",
+    "Il faut un souffle d'acier pour m'achever.",
+    "Ma distance officielle est de 42,195 kilomètres."
+   ],
+   "anecdote": "La distance de 42,195 km a été fixée lors des Jeux de Londres en 1908, pour que le départ soit au château de Windsor et l'arrivée devant la loge royale."
+  },
+  {
+   "id": "marco-polo",
+   "categorie": "Personnage",
+   "reponse": "Marco Polo",
+   "indices": [
+    "Je suis un marchand et voyageur né à Venise vers 1254.",
+    "J'ai accompagné mon père et mon oncle, marchands, jusqu'en Asie.",
+    "Ce voyage a duré plus de vingt ans.",
+    "J'ai été reçu à la cour d'un empereur mongol, Kubilai Khan.",
+    "J'ai raconté mes voyages dans « Le Devisement du monde ».",
+    "Une route de la soie m'a mené jusqu'en Chine."
+   ],
+   "anecdote": "Marco Polo a dicté le récit de ses voyages en prison à Gênes, vers 1298, à l'écrivain Rustichello da Pisa. Le livre a fait connaître la Chine à l'Europe."
+  },
+  {
+   "id": "mario",
+   "categorie": "Jeu vidéo",
+   "reponse": "Super Mario",
+   "indices": [
+    "Je suis un personnage de jeu vidéo apparu au début des années 1980.",
+    "Je porte une casquette rouge et une moustache.",
+    "Mon frère s'appelle Luigi.",
+    "Je saute sur mes ennemis pour sauver une princesse.",
+    "Bowser est mon ennemi juré.",
+    "Nintendo m'a créé, et je suis un plombier italien."
+   ],
+   "anecdote": "Mario est né en 1981 dans Donkey Kong sous le nom de Jumpman. Son créateur, Shigeru Miyamoto, l'a fait plombier à cause du décor du jeu."
+  },
+  {
+   "id": "maroc",
+   "categorie": "Pays",
+   "reponse": "Le Maroc",
+   "indices": [
+    "Je suis un pays d'Afrique du Nord.",
+    "Je suis séparé de l'Europe par un détroit, celui de Gibraltar.",
+    "Mes villes impériales sont Marrakech, Fès, Meknès et Rabat.",
+    "Mon désert, le Sahara, commence dans le sud.",
+    "On y boit du thé à la menthe et on y mange du couscous et du tajine.",
+    "Ma capitale est Rabat."
+   ],
+   "anecdote": "Au Maroc, la plus grande ville est Casablanca, mais la capitale est Rabat. En 2022, l'équipe nationale a atteint les demi-finales de la Coupe du monde de football."
+  },
+  {
+   "id": "matrix",
+   "categorie": "Cinéma",
+   "reponse": "Matrix",
+   "indices": [
+    "Je suis un film de science-fiction sorti en 1999.",
+    "Mon héros est un informaticien qui s'appelle Neo.",
+    "Il doit choisir entre une pilule rouge et une pilule bleue.",
+    "Le monde que l'on croit réel y est une simulation.",
+    "On y voit des balles qui s'arrêtent presque en l'air.",
+    "Les sœurs Wachowski m'ont réalisé, et Keanu Reeves y est Neo."
+   ],
+   "anecdote": "Matrix a rendu célèbre l'effet « bullet time », qui permet de tourner autour d'une scène figée."
+  },
+  {
+   "id": "mer-morte",
+   "categorie": "Nature",
+   "reponse": "La mer Morte",
+   "indices": [
+    "Je suis un grand lac d'eau très salée.",
+    "Je suis situé au Moyen-Orient.",
+    "Je suis bordé par Israël, la Jordanie et la Cisjordanie.",
+    "On ne peut pas y couler, car mon eau est très dense.",
+    "Aucun poisson n'y vit, d'où mon nom.",
+    "Je suis le point le plus bas de la surface terrestre, à environ 430 mètres sous le niveau de la mer."
+   ],
+   "anecdote": "Avec environ 34 % de sel, la mer Morte est près de dix fois plus salée que l'océan, ce qui fait flotter les baigneurs."
+  },
+  {
+   "id": "messi",
+   "categorie": "Sport",
+   "reponse": "Lionel Messi",
+   "indices": [
+    "Je suis né en 1987 à Rosario, en Argentine.",
+    "On m'a soigné pendant mon enfance pour que je grandisse.",
+    "J'ai longtemps joué au FC Barcelone.",
+    "J'ai remporté huit Ballons d'or.",
+    "J'ai soulevé la Coupe du monde en 2022.",
+    "Je suis un footballeur argentin surnommé « La Pulga », la puce."
+   ],
+   "anecdote": "Lionel Messi a remporté la Coupe du monde 2022 au Qatar contre la France, après une finale à rebondissements conclue aux tirs au but."
+  },
+  {
+   "id": "mexique",
+   "categorie": "Pays",
+   "reponse": "Le Mexique",
+   "indices": [
+    "Je suis un pays d'Amérique du Nord, au sud des États-Unis.",
+    "On y parle espagnol.",
+    "Les Mayas et les Aztèques ont vécu sur mon territoire.",
+    "Mon plat célèbre est le taco, et on y mange du guacamole.",
+    "Chaque année, je fête le Jour des morts.",
+    "Ma capitale est Mexico, et je donne mon nom à un golfe."
+   ],
+   "anecdote": "Le chocolat, le maïs, la tomate et l'avocat sont originaires du Mexique ou de la région qui l'entoure."
+  },
+  {
+   "id": "michel-ange",
+   "categorie": "Personnage",
+   "reponse": "Michel-Ange",
+   "indices": [
+    "Je suis né en 1475, en Italie.",
+    "J'étais sculpteur, peintre, architecte et poète.",
+    "Un pape m'a demandé de peindre un plafond immense, que j'ai peint allongé sur un échafaudage.",
+    "J'ai sculpté dans le marbre un jeune héros biblique, haut de plus de cinq mètres.",
+    "J'ai aussi sculpté la Pietà, une Vierge tenant son fils.",
+    "Mes fresques ornent la chapelle Sixtine, au Vatican."
+   ],
+   "anecdote": "Michel-Ange a mis quatre ans (1508-1512) à peindre le plafond de la chapelle Sixtine. Son David de marbre mesure plus de cinq mètres."
+  },
+  {
+   "id": "microscope",
+   "categorie": "Invention",
+   "reponse": "Le microscope",
+   "indices": [
+    "Je suis un instrument qui montre ce qu’on ne voit pas à l’œil nu.",
+    "Grâce à moi, on a découvert un monde d'êtres minuscules.",
+    "Un drapier néerlandais a observé avec moi des « animalcules » au XVIIe siècle.",
+    "Antoni van Leeuwenhoek m'a perfectionné.",
+    "Je sers à étudier les cellules, les bactéries et les cristaux.",
+    "J'ai une ou plusieurs lentilles et on m'utilise en laboratoire."
+   ],
+   "anecdote": "Van Leeuwenhoek fabriquait ses propres lentilles et a été l'un des premiers à observer des bactéries, vers 1676."
+  },
+  {
+   "id": "minitel",
+   "categorie": "Technologie",
+   "reponse": "Le Minitel",
+   "indices": [
+    "J'ai été lancé en France au début des années 1980.",
+    "J'ai été distribué gratuitement aux abonnés du téléphone.",
+    "J'ai un petit écran et un clavier.",
+    "On me branchait sur le téléphone.",
+    "On y consultait l'annuaire, les horaires de train et la messagerie, avant internet.",
+    "Mon numéro d'accès célèbre était le 3615."
+   ],
+   "anecdote": "Le Minitel a été arrêté le 30 juin 2012. Il a compté jusqu'à 9 millions de terminaux en France, bien avant le web."
+  },
+  {
+   "id": "moliere",
+   "categorie": "Personnage",
+   "reponse": "Molière",
+   "indices": [
+    "Je suis un homme de théâtre né à Paris en 1622.",
+    "Le nom sous lequel on me connaît n'est pas celui de ma naissance : c'est un nom de scène.",
+    "J'étais à la fois auteur, comédien et directeur de troupe.",
+    "J'ai écrit « Le Malade imaginaire », « L'Avare » et « Tartuffe ».",
+    "Le roi Louis XIV protégeait ma troupe.",
+    "Aujourd'hui, la langue française est parfois surnommée « la langue de Molière »."
+   ],
+   "anecdote": "Molière est mort en 1673, quelques heures après avoir joué dans « Le Malade imaginaire ». La Comédie-Française est souvent appelée « la maison de Molière »."
+  },
+  {
+   "id": "nelson-mandela",
+   "categorie": "Personnage",
+   "reponse": "Nelson Mandela",
+   "indices": [
+    "Je suis né en 1918 en Afrique du Sud.",
+    "J'étais avocat et je me suis battu contre un régime de ségrégation raciale.",
+    "J'ai passé 27 ans en prison.",
+    "J'ai été libéré en 1990.",
+    "J'ai reçu le prix Nobel de la paix en 1993.",
+    "En 1994, je suis devenu le premier président noir de mon pays."
+   ],
+   "anecdote": "Surnommé « Madiba », du nom de son clan, Nelson Mandela est mort en 2013. Le 18 juillet, jour de son anniversaire, est la Journée internationale Nelson Mandela."
+  },
+  {
+   "id": "neptune",
+   "categorie": "Espace",
+   "reponse": "Neptune",
+   "indices": [
+    "Je suis une planète géante.",
+    "Je suis la plus éloignée du Soleil dans notre Système solaire.",
+    "Ma couleur est d'un bleu profond.",
+    "Mes vents sont les plus rapides du Système solaire.",
+    "Je mets environ 165 ans à faire le tour du Soleil.",
+    "On m'a découverte en 1846 grâce à des calculs mathématiques."
+   ],
+   "anecdote": "Neptune a été repérée grâce aux calculs de l'astronome français Urbain Le Verrier. Depuis sa découverte, elle n'a fait qu'un seul tour du Soleil."
+  },
+  {
+   "id": "neuschwanstein",
+   "categorie": "Monument",
+   "reponse": "Le château de Neuschwanstein",
+   "indices": [
+    "Je ressemble à un château de conte de fées.",
+    "Un roi rêveur m'a fait construire au XIXe siècle.",
+    "Je suis perché sur un rocher, au pied des Alpes.",
+    "Un célèbre studio de dessin animé s'est inspiré de moi pour son château.",
+    "Mon constructeur, Louis II, a été surnommé le « roi fou ».",
+    "Je suis en Bavière, en Allemagne."
+   ],
+   "anecdote": "Le roi Louis II de Bavière n'a vécu que quelques mois dans son château, qu'il n'a jamais vu terminé."
+  },
+  {
+   "id": "nirvana",
+   "categorie": "Musique",
+   "reponse": "Nirvana",
+   "indices": [
+    "Nous sommes un groupe de rock formé à Seattle en 1987.",
+    "Nous avons lancé le mouvement « grunge ».",
+    "Notre album le plus célèbre est sorti en 1991.",
+    "Il contient « Smells Like Teen Spirit ».",
+    "Notre chanteur s'appelait Kurt Cobain.",
+    "Notre nom désigne un état de paix dans le bouddhisme."
+   ],
+   "anecdote": "L'album Nevermind (1991), avec son bébé nageant vers un billet d'un dollar, s'est vendu à plus de 30 millions d'exemplaires."
+  },
+  {
+   "id": "norvege",
+   "categorie": "Pays",
+   "reponse": "La Norvège",
+   "indices": [
+    "Je suis un pays du nord de l'Europe.",
+    "Ma côte est découpée par de longs bras de mer encaissés.",
+    "Je suis célèbre pour mes aurores boréales et mes fjords.",
+    "Mes ancêtres vikings ont exploré les mers.",
+    "Je ne fais pas partie de l'Union européenne, mais je suis très riche grâce au pétrole.",
+    "Ma capitale est Oslo."
+   ],
+   "anecdote": "Le mot « fjord » est norvégien. Chaque année, le prix Nobel de la paix est remis à Oslo, alors que les autres Nobel sont remis à Stockholm."
+  },
+  {
+   "id": "nuit-etoilee",
+   "categorie": "Œuvre",
+   "reponse": "La Nuit étoilée",
+   "indices": [
+    "Je suis un tableau peint en 1889.",
+    "Mon ciel tourbillonne en spirales bleues et jaunes.",
+    "Mon peintre l'a imaginé depuis la fenêtre d'un asile où il se soignait.",
+    "Un grand cyprès sombre s'élève au premier plan.",
+    "Un village endormi est niché sous mon ciel.",
+    "Vincent van Gogh m'a peinte, et je suis exposée à New York, au MoMA."
+   ],
+   "anecdote": "Van Gogh a peint La Nuit étoilée en juin 1889, depuis sa chambre de l'asile de Saint-Rémy-de-Provence, de mémoire. Le tableau est exposé au MoMA, à New York."
+  },
+  {
+   "id": "one-piece",
+   "categorie": "Manga",
+   "reponse": "One Piece",
+   "indices": [
+    "Je suis un manga japonais publié depuis 1997.",
+    "Mon héros est un garçon au chapeau de paille.",
+    "Il a mangé un fruit qui rend son corps élastique.",
+    "Il rêve de devenir le roi des pirates.",
+    "Il part à la recherche d'un trésor légendaire.",
+    "Eiichirō Oda m'a créé, et Luffy est mon héros."
+   ],
+   "anecdote": "One Piece est le manga le plus vendu de l'histoire, avec plus de 500 millions d'exemplaires. Son auteur dit avoir prévu la fin dès le début."
+  },
+  {
+   "id": "ornithorynque",
+   "categorie": "Animal",
+   "reponse": "L'ornithorynque",
+   "indices": [
+    "Je suis un animal qui vit en Australie.",
+    "J'ai un bec plat, comme un canard.",
+    "J'ai une queue de castor et des pattes palmées.",
+    "Je suis un mammifère, mais je ponds des œufs.",
+    "Le mâle porte un éperon venimeux sur les pattes arrière.",
+    "Je vis dans les rivières et je trouve ma nourriture avec mon bec."
+   ],
+   "anecdote": "L'ornithorynque est l'un des rares mammifères à pondre des œufs, avec l'échidné. Quand les premiers spécimens sont arrivés en Europe, certains scientifiques pensaient à un canular."
+  },
+  {
+   "id": "ours-polaire",
+   "categorie": "Animal",
+   "reponse": "L’ours polaire",
+   "indices": [
+    "Je suis le plus grand carnivore terrestre.",
+    "Je vis dans une région où la glace fond de plus en plus vite.",
+    "Mon pelage semble blanc, mais mes poils sont en fait transparents.",
+    "Ma peau sous la fourrure est noire, pour mieux absorber la chaleur.",
+    "Je chasse les phoques en les guettant près des trous dans la glace.",
+    "Je suis le roi de l'Arctique, et mon cousin brun vit dans les forêts."
+   ],
+   "anecdote": "Un ours polaire peut nager plusieurs jours d'affilée et parcourir des centaines de kilomètres à la recherche de nourriture."
+  },
+  {
+   "id": "panda",
+   "categorie": "Animal",
+   "reponse": "Le panda géant",
+   "indices": [
+    "Je passe l'essentiel de mon temps à manger.",
+    "Mon pelage est noir et blanc.",
+    "Bien que je sois classé parmi les carnivores, je mange presque uniquement des végétaux.",
+    "Je dévore chaque jour plus de dix kilos de bambou.",
+    "Des cernes noirs entourent mes yeux.",
+    "Je suis l'emblème de la Chine et du WWF."
+   ],
+   "anecdote": "Le panda géant mange du bambou pendant 12 à 14 heures par jour. Le logo du WWF le représente depuis 1961."
+  },
+  {
+   "id": "papier",
+   "categorie": "Invention",
+   "reponse": "Le papier",
+   "indices": [
+    "Je suis une invention qui a rendu l'écriture accessible à tous.",
+    "Je suis né en Chine, il y a près de 2 000 ans.",
+    "Un fonctionnaire de la cour impériale, Cai Lun, m'a perfectionné.",
+    "Je suis fait à partir de fibres végétales broyées.",
+    "Avant moi, on écrivait sur de l'argile, du papyrus ou du parchemin.",
+    "Vous écrivez et imprimez sur moi tous les jours."
+   ],
+   "anecdote": "Selon la tradition, Cai Lun a présenté le papier à l'empereur chinois en l'an 105. Il a mis des siècles à gagner l'Europe."
+  },
+  {
+   "id": "penicilline",
+   "categorie": "Découverte",
+   "reponse": "La pénicilline",
+   "indices": [
+    "Je suis une découverte médicale qui a sauvé des millions de vies.",
+    "Je suis née d'une moisissure oubliée dans une boîte de laboratoire.",
+    "Je tue des bactéries et je soigne de nombreuses infections.",
+    "J'ai été découverte par hasard en 1928.",
+    "Un médecin écossais m'a remarquée à Londres.",
+    "Alexander Fleming m'a découverte, et j'ai été le premier antibiotique."
+   ],
+   "anecdote": "Fleming a remarqué en 1928 qu'une moisissure détruisait les bactéries autour d'elle. Il a reçu le prix Nobel en 1945, avec Florey et Chain."
+  },
+  {
+   "id": "perou",
+   "categorie": "Pays",
+   "reponse": "Le Pérou",
+   "indices": [
+    "Je suis un pays d'Amérique du Sud, au bord du Pacifique.",
+    "Les Andes et une partie de l'Amazonie couvrent mon territoire.",
+    "Les Incas ont bâti ici un grand empire.",
+    "Un animal à laine, le lama, ou son cousin l'alpaga, y est élevé.",
+    "Mon site le plus célèbre est le Machu Picchu.",
+    "Ma capitale est Lima."
+   ],
+   "anecdote": "La pomme de terre est originaire des Andes, et le Pérou en cultive des milliers de variétés. L'ancienne capitale de l'empire inca était Cusco."
+  },
+  {
+   "id": "petit-prince",
+   "categorie": "Œuvre",
+   "reponse": "Le Petit Prince",
+   "indices": [
+    "Je suis un livre qui a été traduit dans plus de 500 langues et dialectes.",
+    "Mon auteur était aussi aviateur.",
+    "Je commence par un narrateur tombé en panne dans le désert.",
+    "Un enfant venu d'une petite planète lui demande de lui dessiner un mouton.",
+    "J'ai été publié pour la première fois en 1943, à New York.",
+    "Antoine de Saint-Exupéry m'a écrit, et on y lit : « L'essentiel est invisible pour les yeux »."
+   ],
+   "anecdote": "Le Petit Prince est l'une des œuvres les plus traduites au monde, après la Bible. Saint-Exupéry a disparu en vol en 1944, un an après sa publication."
+  },
+  {
+   "id": "phoque",
+   "categorie": "Animal",
+   "reponse": "Le phoque",
+   "indices": [
+    "Je suis un mammifère marin.",
+    "Je vis près des côtes, souvent dans les mers froides.",
+    "Mon corps est couvert d'une couche de graisse qui me protège du froid.",
+    "Sur la terre, je me déplace en rampant, mais je nage très bien.",
+    "Je mange du poisson.",
+    "On me voit dans les aquariums, où je fais des tours en échange de poissons."
+   ],
+   "anecdote": "Contrairement à l'otarie, le phoque n'a pas d'oreilles externes visibles et rampe sur le ventre. Il peut rester plus d'une demi-heure sous l'eau."
+  },
+  {
+   "id": "piaf",
+   "categorie": "Musique",
+   "reponse": "Édith Piaf",
+   "indices": [
+    "Je suis née en 1915 à Paris.",
+    "J'ai commencé à chanter dans la rue.",
+    "On m'a surnommée « la Môme », puis « le petit moineau ».",
+    "J'ai chanté « La Vie en rose » et « Hymne à l'amour ».",
+    "Ma dernière grande chanson : « Non, je ne regrette rien ».",
+    "Je suis morte en 1963, et mon nom d'artiste signifie « moineau » en argot."
+   ],
+   "anecdote": "Édith Piaf mesurait 1,47 m. Elle a lancé la carrière de nombreux artistes, dont Yves Montand et Charles Aznavour."
+  },
+  {
+   "id": "picasso",
+   "categorie": "Personnage",
+   "reponse": "Pablo Picasso",
+   "indices": [
+    "Je suis un artiste espagnol né à Malaga en 1881.",
+    "J'ai vécu longtemps en France et je suis mort à Mougins en 1973.",
+    "J'ai été peintre, sculpteur, graveur et céramiste.",
+    "J'ai cofondé le cubisme, qui montre les objets sous plusieurs angles à la fois.",
+    "J'ai peint « Les Demoiselles d'Avignon ».",
+    "Mon tableau « Guernica » dénonce un bombardement de la guerre d'Espagne."
+   ],
+   "anecdote": "Picasso a produit près de 50 000 œuvres au cours de sa vie : peintures, dessins, sculptures, céramiques. « Guernica » date de 1937."
+  },
+  {
+   "id": "pieuvre",
+   "categorie": "Animal",
+   "reponse": "La pieuvre",
+   "indices": [
+    "Je suis un animal marin très intelligent.",
+    "Je peux changer de couleur pour me camoufler.",
+    "Je n'ai pas d'os : je me faufile dans les plus petits trous.",
+    "J'ai trois cœurs et du sang bleu.",
+    "Pour fuir, je projette un nuage d'encre.",
+    "J'ai huit bras couverts de ventouses."
+   ],
+   "anecdote": "La pieuvre possède trois cœurs et environ 500 millions de neurones, dont une grande partie dans ses bras."
+  },
+  {
+   "id": "pokemon",
+   "categorie": "Jeu vidéo",
+   "reponse": "Pokémon",
+   "indices": [
+    "Je suis né au Japon en 1996.",
+    "Un jeune dresseur parcourt le monde pour devenir un maître.",
+    "Je suis une licence qui comprend jeux, cartes à collectionner et dessin animé.",
+    "À mes débuts, il fallait en attraper 151.",
+    "Pikachu est ma mascotte jaune et électrique.",
+    "Mon nom vient de « Pocket Monsters », et on dit : « Attrapez-les tous ! »."
+   ],
+   "anecdote": "Pokémon a été créé par Satoshi Tajiri, passionné d'insectes enfant. C'est la licence de divertissement la plus rentable du monde."
+  },
+  {
+   "id": "pompei",
+   "categorie": "Lieu",
+   "reponse": "Pompéi",
+   "indices": [
+    "Je suis une ancienne ville romaine.",
+    "Un jour de l'an 79, ma vie s'est arrêtée brutalement.",
+    "Une montagne voisine m'a ensevelie sous la cendre.",
+    "Les archéologues ont retrouvé mes rues, mes maisons et même des fresques intactes.",
+    "On a fait des moulages avec les corps de mes habitants, figés par les cendres.",
+    "Je suis près de Naples, au pied du Vésuve."
+   ],
+   "anecdote": "Pompéi est restée ensevelie pendant près de 1 700 ans, jusqu'aux premières fouilles au XVIIIe siècle."
+  },
+  {
+   "id": "prague",
+   "categorie": "Ville",
+   "reponse": "Prague",
+   "indices": [
+    "Je suis une ville d'Europe centrale surnommée « la ville aux cent clochers ».",
+    "La rivière Vltava me traverse.",
+    "Mon pont Charles est bordé de statues.",
+    "Mon horloge astronomique, au centre-ville, date du Moyen Âge.",
+    "Mon château est l'un des plus grands complexes de ce type au monde.",
+    "Je suis la capitale de la République tchèque."
+   ],
+   "anecdote": "L'horloge astronomique de Prague, installée en 1410, est l'une des plus anciennes encore en fonctionnement. Le château domine la ville depuis plus de mille ans."
+  },
+  {
+   "id": "premiere-guerre-mondiale",
+   "categorie": "Événement",
+   "reponse": "La Première Guerre mondiale",
+   "indices": [
+    "Je suis un conflit qui a touché de nombreux pays sur plusieurs continents.",
+    "Mon déclencheur est l'assassinat d'un archiduc à Sarajevo.",
+    "Mes soldats se battaient dans des tranchées, dans la boue.",
+    "Je me suis déroulé de 1914 à 1918.",
+    "On m'a longtemps appelée « la der des ders ».",
+    "L'armistice qui m'a mis fin a été signé le 11 novembre 1918, à Rethondes."
+   ],
+   "anecdote": "Chaque 11 novembre, la France commémore l'armistice de 1918. La bataille de Verdun, en 1916, a duré environ dix mois."
+  },
+  {
+   "id": "raclette",
+   "categorie": "Cuisine",
+   "reponse": "La raclette",
+   "indices": [
+    "Je suis un plat convivial qui se partage autour d'un appareil.",
+    "Je suis surtout mangée en hiver.",
+    "Je viens des Alpes, en Suisse et en Savoie.",
+    "On me sert avec des pommes de terre, de la charcuterie et des cornichons.",
+    "Mon fromage fond sous une source de chaleur, puis on le racle.",
+    "Mon nom vient du verbe « racler »."
+   ],
+   "anecdote": "Le mot « raclette » vient du verbe « racler », car on raclait la face fondue d'une meule de fromage. En Valais, en Suisse, la raclette est un plat traditionnel."
+  },
+  {
+   "id": "ratatouille-film",
+   "categorie": "Cinéma",
+   "reponse": "Ratatouille",
+   "indices": [
+    "Je suis un film d'animation sorti en 2007.",
+    "Mon histoire se passe à Paris.",
+    "Mon héros rêve de devenir cuisinier.",
+    "Il a une particularité : c'est un rat.",
+    "Il s'allie avec un apprenti nommé Linguini dans un restaurant.",
+    "Je porte le nom d'un plat de légumes provençal : je suis un film des studios Pixar."
+   ],
+   "anecdote": "Les animateurs ont suivi des cours de cuisine et visité de vrais restaurants pour rendre les gestes des chefs crédibles."
+  },
+  {
+   "id": "requin-blanc",
+   "categorie": "Animal",
+   "reponse": "Le grand requin blanc",
+   "indices": [
+    "Je suis un redoutable prédateur des océans.",
+    "Mes dents se renouvellent toute ma vie.",
+    "Je peux sentir une goutte de sang à des kilomètres.",
+    "Je suis surtout connu grâce à un célèbre film de 1975.",
+    "Je mesure jusqu'à six mètres, et je peux bondir hors de l'eau pour attraper un phoque.",
+    "Mon ventre est blanc, mon dos est gris, et le film « Les Dents de la mer » m'a rendu célèbre."
+   ],
+   "anecdote": "Le grand requin blanc peut perdre et remplacer des milliers de dents au cours de sa vie. Il est bien plus menacé par l'homme qu'il ne le menace."
+  },
+  {
+   "id": "retour-vers-le-futur",
+   "categorie": "Cinéma",
+   "reponse": "Retour vers le futur",
+   "indices": [
+    "Je suis un film de science-fiction sorti en 1985.",
+    "Mon héros est un adolescent nommé Marty.",
+    "Un savant fou construit une machine à voyager dans le temps.",
+    "Cette machine est une voiture : une DeLorean.",
+    "Pour fonctionner, elle doit atteindre 88 miles à l'heure.",
+    "Marty McFly et le docteur Emmett Brown sont mes héros."
+   ],
+   "anecdote": "Dans le projet initial, la machine à voyager dans le temps devait être un réfrigérateur, avant que l'équipe ne choisisse la DeLorean."
+  },
+  {
+   "id": "revolution-francaise",
+   "categorie": "Événement",
+   "reponse": "La Révolution française",
+   "indices": [
+    "Je suis une période de bouleversements qui a changé un pays pour toujours.",
+    "J'ai commencé en 1789.",
+    "J'ai mis fin à la monarchie absolue.",
+    "On m'associe aux États généraux, à la prise de la Bastille et à la guillotine.",
+    "J'ai produit la Déclaration des droits de l'homme et du citoyen.",
+    "Ma devise, « Liberté, Égalité, Fraternité », est devenue celle de la France."
+   ],
+   "anecdote": "La Déclaration des droits de l'homme et du citoyen a été adoptée le 26 août 1789. La Première République a été proclamée en septembre 1792."
+  },
+  {
+   "id": "rome",
+   "categorie": "Ville",
+   "reponse": "Rome",
+   "indices": [
+    "Je suis une ville d'Europe.",
+    "Je suis une capitale très ancienne.",
+    "Le Tibre me traverse.",
+    "Mon Colisée et mon Forum rappellent un grand empire.",
+    "On dit que « tous les chemins mènent à moi ».",
+    "Je suis la capitale de l'Italie, et j'abrite le Vatican."
+   ],
+   "anecdote": "Selon la légende, Rome a été fondée en 753 av. J.-C. par Romulus, qui aurait été élevé avec son frère Rémus par une louve."
+  },
+  {
+   "id": "romeo-juliette",
+   "categorie": "Œuvre",
+   "reponse": "Roméo et Juliette",
+   "indices": [
+    "Je suis une pièce de théâtre sur l'amour impossible.",
+    "Mon action se passe en Italie, à Vérone.",
+    "Deux familles ennemies s'opposent dans mon histoire.",
+    "Un balcon est la scène la plus célèbre de mon intrigue.",
+    "Mon dénouement est tragique : mes deux héros meurent.",
+    "William Shakespeare m'a écrite, et on me nomme d'après deux amants."
+   ],
+   "anecdote": "Roméo et Juliette est inspirée d'un poème italien plus ancien. Shakespeare l'aurait écrite vers 1595."
+  },
+  {
+   "id": "roue",
+   "categorie": "Invention",
+   "reponse": "La roue",
+   "indices": [
+    "Je suis l'une des plus anciennes inventions de l'humanité.",
+    "Je suis ronde et je tourne autour d'un axe.",
+    "On pense que je suis née en Mésopotamie il y a plus de 5 000 ans.",
+    "D'abord, on m'a utilisée pour faire de la poterie.",
+    "Puis on m'a mise sous des chariots, et aujourd'hui je suis sous vos voitures.",
+    "Je suis ronde, et le verbe « rouler » vient de mon nom."
+   ],
+   "anecdote": "Les premières roues servaient sans doute aux potiers. Les roues de char les plus anciennes connues datent d'environ 3 500 av. J.-C."
+  },
+  {
+   "id": "rubik",
+   "categorie": "Jeu",
+   "reponse": "Le Rubik's Cube",
+   "indices": [
+    "J'ai été inventé en 1974 par un Hongrois.",
+    "Mon inventeur était professeur d'architecture.",
+    "Je suis devenu un phénomène mondial dans les années 1980.",
+    "J'ai six faces de six couleurs.",
+    "Il y a plus de 43 trillions de façons de me mélanger.",
+    "Je suis un casse-tête cubique qu'il faut remettre en ordre."
+   ],
+   "anecdote": "Ernő Rubik l'a inventé pour aider ses étudiants à comprendre la géométrie en 3D. Le record de résolution est de moins de 4 secondes."
+  },
+  {
+   "id": "sagrada-familia",
+   "categorie": "Monument",
+   "reponse": "La Sagrada Família",
+   "indices": [
+    "Je suis une basilique unique en son genre.",
+    "Ma construction a commencé en 1882, et elle n'est pas finie.",
+    "Mes tours ressemblent à des cônes sculptés et ornés.",
+    "Mon architecte était un Catalan, mort en 1926 renversé par un tramway.",
+    "Ma façade de la Nativité et mes colonnes imitent des arbres.",
+    "Je suis la basilique la plus visitée de Barcelone."
+   ],
+   "anecdote": "Antoni Gaudí a travaillé plus de 40 ans sur la Sagrada Família. Sa tour centrale, dédiée à Jésus, doit en faire la plus haute église du monde."
+  },
+  {
+   "id": "sahara",
+   "categorie": "Lieu",
+   "reponse": "Le Sahara",
+   "indices": [
+    "Je suis une étendue immense où il pleut très rarement.",
+    "Je couvre presque tout le nord d'un continent.",
+    "Mes dunes de sable peuvent atteindre plus de 100 mètres de haut.",
+    "Des caravanes de dromadaires me traversent depuis des siècles.",
+    "Les Touaregs sont l'un des peuples qui m'habitent.",
+    "Je suis le plus grand désert chaud du monde, en Afrique."
+   ],
+   "anecdote": "Le Sahara couvre environ 9 millions de kilomètres carrés, soit à peu près la taille des États-Unis. Il y a quelques milliers d'années, il était verdoyant."
+  },
+  {
+   "id": "saturne",
+   "categorie": "Espace",
+   "reponse": "Saturne",
+   "indices": [
+    "Je suis une planète.",
+    "Je suis une planète géante gazeuse.",
+    "Je suis la sixième planète à partir du Soleil.",
+    "Ma densité est si faible que je flotterais sur l'eau.",
+    "Mon plus gros satellite s'appelle Titan.",
+    "Mes anneaux de glace et de roches me rendent célèbre."
+   ],
+   "anecdote": "Les anneaux de Saturne sont très larges mais extrêmement fins : certains ne mesurent que quelques dizaines de mètres d'épaisseur."
+  },
+  {
+   "id": "saxophone",
+   "categorie": "Musique",
+   "reponse": "Le saxophone",
+   "indices": [
+    "Je suis un instrument de musique.",
+    "Je suis un instrument à vent.",
+    "Je suis fait de métal, mais j'ai un bec en bois ou en plastique.",
+    "J'ai une anche, comme la clarinette.",
+    "Je suis très présent dans le jazz.",
+    "Adolphe Sax m'a inventé au XIXe siècle : mon nom est le sien."
+   ],
+   "anecdote": "Adolphe Sax, un Belge, a déposé le brevet de son instrument à Paris en 1846."
+  },
+  {
+   "id": "simone-veil",
+   "categorie": "Personnage",
+   "reponse": "Simone Veil",
+   "indices": [
+    "Je suis une femme politique française, née à Nice en 1927.",
+    "J'ai survécu à la déportation à Auschwitz quand j'étais adolescente.",
+    "J'ai été ministre de la Santé dans les années 1970.",
+    "En 1975, j'ai défendu la loi sur l'interruption volontaire de grossesse.",
+    "J'ai été la première présidente du Parlement européen élu au suffrage universel, en 1979.",
+    "Je repose au Panthéon depuis 2018, avec mon mari."
+   ],
+   "anecdote": "Simone Veil a été élue à l'Académie française en 2008. Elle est entrée au Panthéon en 2018, aux côtés de son mari Antoine."
+  },
+  {
+   "id": "spacex",
+   "categorie": "Technologie",
+   "reponse": "SpaceX",
+   "indices": [
+    "Je suis une entreprise fondée en 2002.",
+    "Mon but est de réduire le coût des voyages dans l'espace.",
+    "Mes fusées peuvent se poser à la verticale après avoir servi.",
+    "Mes capsules Dragon emmènent des astronautes vers la Station spatiale internationale.",
+    "Mon projet Starship vise la Lune et Mars.",
+    "Elon Musk m'a fondée, et je suis un acteur privé du spatial."
+   ],
+   "anecdote": "En décembre 2015, un premier étage Falcon 9 de SpaceX s'est posé avec succès sur terre : une première pour une fusée orbitale."
+  },
+  {
+   "id": "squelette",
+   "categorie": "Corps humain",
+   "reponse": "Le squelette",
+   "indices": [
+    "Je soutiens ton corps et je lui donne sa forme.",
+    "Je protège des organes importants comme le cœur et le cerveau.",
+    "Je suis formé de plus de 200 os chez un adulte.",
+    "Un bébé naît avec davantage d'os que moi, qui se soudent ensuite.",
+    "Le fémur, dans la cuisse, est mon os le plus long.",
+    "Le plus petit de mes os, l'étrier, se trouve dans l'oreille."
+   ],
+   "anecdote": "Un adulte a 206 os, contre environ 270 à la naissance. Le plus petit os du corps, l'étrier, mesure à peu près 3 millimètres."
+  },
+  {
+   "id": "star-wars",
+   "categorie": "Saga",
+   "reponse": "Star Wars",
+   "indices": [
+    "Je suis une saga de cinéma née en 1977.",
+    "Mon histoire se passe « il y a bien longtemps, dans une galaxie lointaine ».",
+    "Des chevaliers se battent avec des sabres laser.",
+    "La Force y joue un rôle central.",
+    "Dark Vador, Luke Skywalker et Yoda sont de mes personnages.",
+    "George Lucas m'a créée, et mon titre veut dire « guerre des étoiles »."
+   ],
+   "anecdote": "Le premier film a été un succès inattendu en 1977. La célèbre réplique « Luke, je suis ton père » est souvent citée de travers."
+  },
+  {
+   "id": "suisse",
+   "categorie": "Pays",
+   "reponse": "La Suisse",
+   "indices": [
+    "Je suis un pays d'Europe sans accès à la mer.",
+    "Je suis connue pour la qualité de mes montres.",
+    "Je suis traversée par les Alpes, avec le Cervin.",
+    "On y fabrique du chocolat et du fromage à raclette.",
+    "Je ne fais pas partie de l'Union européenne.",
+    "Mon drapeau est rouge avec une croix blanche carrée, et ma capitale est Berne."
+   ],
+   "anecdote": "Le drapeau suisse est l'un des deux seuls drapeaux nationaux de forme carrée, avec celui du Vatican."
+  },
+  {
+   "id": "sushi",
+   "categorie": "Cuisine",
+   "reponse": "Les sushis",
+   "indices": [
+    "Je suis un plat d'origine asiatique.",
+    "Je viens du Japon.",
+    "Je me compose de riz vinaigré.",
+    "On me garnit souvent de poisson cru.",
+    "On me mange avec des baguettes, de la sauce soja et du wasabi.",
+    "On me sert en rouleaux (makis) ou en petites boules (nigiris)."
+   ],
+   "anecdote": "À l'origine, le sushi servait à conserver le poisson dans du riz fermenté : le riz était jeté, et seul le poisson se mangeait."
+  },
+  {
+   "id": "tchernobyl",
+   "categorie": "Histoire",
+   "reponse": "Tchernobyl",
+   "indices": [
+    "Je suis un nom lié à la plus grave catastrophe nucléaire civile du XXe siècle.",
+    "Ma catastrophe date du 26 avril 1986.",
+    "J'étais dans une république soviétique, dans l'actuelle Ukraine.",
+    "Un réacteur a explosé lors d'un test de sécurité.",
+    "Un nuage radioactif a survolé une grande partie de l'Europe.",
+    "La ville de Pripiat, évacuée, est restée désertée à cause de moi."
+   ],
+   "anecdote": "La zone d'exclusion de Tchernobyl couvre environ 2 600 km². La faune y a prospéré en l'absence des humains."
+  },
+  {
+   "id": "telephone",
+   "categorie": "Invention",
+   "reponse": "Le téléphone",
+   "indices": [
+    "Je suis une invention de la fin du XIXe siècle.",
+    "Je transmets la voix à distance grâce à un fil électrique.",
+    "Mon premier appel célèbre a été : « Monsieur Watson, venez ici, j'ai besoin de vous ».",
+    "Graham Bell a déposé un brevet à mon sujet en 1876.",
+    "On m'a ensuite rendu portable, puis intelligent.",
+    "Je sonne quand on m'appelle."
+   ],
+   "anecdote": "Alexander Graham Bell a déposé son brevet le 14 février 1876, quelques heures seulement avant Elisha Gray qui travaillait sur la même idée."
+  },
+  {
+   "id": "thriller",
+   "categorie": "Musique",
+   "reponse": "Thriller",
+   "indices": [
+    "Je suis un album sorti en 1982.",
+    "Je suis l'album le plus vendu de tous les temps.",
+    "Un clip de près de quatorze minutes a fait de moi une légende.",
+    "On y voit des zombies danser.",
+    "Billie Jean et Beat It en sont deux autres titres.",
+    "Michael Jackson m'a enregistré, et mon titre est aussi celui du clip aux morts-vivants."
+   ],
+   "anecdote": "Thriller s'est vendu à plus de 70 millions d'exemplaires. Le clip, réalisé par John Landis, a été le premier à être inscrit au registre du film américain."
+  },
+  {
+   "id": "tigre",
+   "categorie": "Animal",
+   "reponse": "Le tigre",
+   "indices": [
+    "Je suis le plus grand des félins.",
+    "Mon pelage orange est rayé de noir.",
+    "Contrairement à beaucoup de félins, j'aime nager.",
+    "Je vis surtout en Asie, dans les forêts et les mangroves.",
+    "Mes rayures sont uniques, comme des empreintes digitales.",
+    "On me surnomme le roi de la jungle indienne, avec le Bengale pour terre d'élection."
+   ],
+   "anecdote": "Chaque tigre a des rayures uniques, visibles même sur sa peau. Il en reste environ 5 000 à l'état sauvage."
+  },
+  {
+   "id": "tiktok",
+   "categorie": "Internet",
+   "reponse": "TikTok",
+   "indices": [
+    "Je suis une application lancée dans le monde entier en 2017.",
+    "Mon entreprise mère est chinoise et s'appelle ByteDance.",
+    "Je suis fondée sur de courtes vidéos verticales.",
+    "Un algorithme me fait deviner ce qui plaira à chacun.",
+    "Les danses et les défis y deviennent viraux en quelques jours.",
+    "Mon nom évoque le bruit d'une horloge, et mon logo est une note de musique."
+   ],
+   "anecdote": "TikTok est la version internationale de Douyin, lancée en Chine en 2016. L'application a dépassé le milliard d'utilisateurs en 2021."
+  },
+  {
+   "id": "tintin",
+   "categorie": "BD",
+   "reponse": "Tintin",
+   "indices": [
+    "Je suis un jeune reporter né en 1929.",
+    "Je suis accompagné d'un petit chien blanc nommé Milou.",
+    "Je porte une mèche de cheveux sur le front et un pantalon de golf.",
+    "Mon ami, le capitaine Haddock, jure beaucoup.",
+    "Le professeur Tournesol est un savant un peu sourd.",
+    "Hergé m'a dessiné, et je suis un héros belge de bande dessinée."
+   ],
+   "anecdote": "Hergé a dessiné 24 albums de Tintin entre 1929 et 1976. Le dernier, « Tintin et l'Alph-Art », est resté inachevé."
+  },
+  {
+   "id": "tokyo",
+   "categorie": "Ville",
+   "reponse": "Tokyo",
+   "indices": [
+    "Je suis une ville d'Asie.",
+    "Je suis l'une des villes les plus peuplées du monde.",
+    "Je suis située sur l'île de Honshū.",
+    "On y trouve le carrefour de Shibuya et la Tokyo Skytree.",
+    "Mon ancien nom était Edo.",
+    "Je suis la capitale du Japon."
+   ],
+   "anecdote": "Tokyo s'appelait Edo jusqu'en 1868, lorsque l'empereur y a installé sa capitale et lui a donné son nom actuel, qui signifie « capitale de l'Est »."
+  },
+  {
+   "id": "tortue-de-mer",
+   "categorie": "Animal",
+   "reponse": "La tortue marine",
+   "indices": [
+    "Je suis un reptile qui passe presque toute ma vie dans l'eau.",
+    "Mes pattes sont en forme de nageoires.",
+    "Je porte une carapace sur le dos.",
+    "Je dois remonter à la surface pour respirer.",
+    "La femelle revient pondre sur la plage où elle est née.",
+    "Les petits, à peine nés, courent vers la mer."
+   ],
+   "anecdote": "Les tortues marines peuvent vivre plus de 50 ans. Seules quelques-unes des centaines d'œufs d'une ponte deviendront des adultes."
+  },
+  {
+   "id": "tsunami",
+   "categorie": "Nature",
+   "reponse": "Le tsunami",
+   "indices": [
+    "Je suis une série de très grandes vagues.",
+    "Je suis souvent provoqué par un séisme sous la mer.",
+    "En pleine mer, je suis presque invisible, mais je roule à la vitesse d'un avion.",
+    "Près des côtes, ma hauteur augmente et je peux tout dévaster.",
+    "Mon nom vient du japonais et signifie « vague de port ».",
+    "En décembre 2004, j'ai frappé l'océan Indien et fait plus de 200 000 victimes."
+   ],
+   "anecdote": "Le mot « tsunami » est japonais : « tsu » (port) et « nami » (vague). Il est souvent confondu à tort avec une « marée »."
+  },
+  {
+   "id": "tutankhamon",
+   "categorie": "Personnage",
+   "reponse": "Toutânkhamon",
+   "indices": [
+    "Je suis un pharaon de l'Égypte antique.",
+    "Je suis monté sur le trône à neuf ans environ.",
+    "Je suis mort jeune, vers dix-huit ou dix-neuf ans.",
+    "Mon tombeau, dans la Vallée des Rois, a été découvert en 1922.",
+    "Mon cercueil intérieur est en or massif.",
+    "Mon masque funéraire en or est mondialement célèbre."
+   ],
+   "anecdote": "Le tombeau de Toutânkhamon a été découvert par l'archéologue britannique Howard Carter. Il contenait plus de 5 000 objets."
+  },
+  {
+   "id": "vaccin-jenner",
+   "categorie": "Découverte",
+   "reponse": "Le vaccin contre la variole",
+   "indices": [
+    "Je suis né d'une observation faite à la campagne, au XVIIIe siècle.",
+    "Un médecin anglais a remarqué que les trayeuses de vaches étaient protégées d'une grave maladie.",
+    "Il a testé son idée en 1796 sur un jeune garçon.",
+    "Mon nom vient du latin « vacca », la vache.",
+    "Je suis le premier vaccin de l'histoire, mis au point par Edward Jenner.",
+    "Grâce à moi, la variole a été déclarée éradiquée en 1980."
+   ],
+   "anecdote": "La variole est la seule maladie humaine à avoir été totalement éradiquée, officiellement en 1980, grâce à la vaccination."
+  },
+  {
+   "id": "venus-planete",
+   "categorie": "Espace",
+   "reponse": "Vénus",
+   "indices": [
+    "Je suis une planète du Système solaire.",
+    "Je suis la deuxième planète en partant du Soleil.",
+    "Ma taille est presque égale à celle de la Terre.",
+    "Mon atmosphère épaisse piège la chaleur : c'est la planète la plus chaude du système.",
+    "Je tourne sur moi-même dans le sens inverse de la plupart des planètes.",
+    "On m'appelle « l'étoile du Berger », alors que je ne suis pas une étoile."
+   ],
+   "anecdote": "La température à la surface de Vénus atteint environ 465 °C, plus que sur Mercure. Un jour y dure plus longtemps qu'une année."
+  },
+  {
+   "id": "vikings",
+   "categorie": "Histoire",
+   "reponse": "Les Vikings",
+   "indices": [
+    "Nous sommes des peuples venus du nord de l'Europe.",
+    "Nous étions des marins, des explorateurs, des commerçants et des guerriers.",
+    "Nos bateaux, longs et étroits, avaient une proue souvent sculptée.",
+    "Nous avons atteint l'Islande, le Groenland et l'Amérique du Nord.",
+    "Nous avons donné notre nom à la Normandie, « le pays des hommes du Nord ».",
+    "Contrairement à une légende, nous ne portions pas de casques à cornes."
+   ],
+   "anecdote": "L'explorateur viking Leif Erikson a atteint l'Amérique du Nord vers l'an 1000, bien avant Christophe Colomb. Le mot « Normandie » vient de « Northmen », hommes du Nord."
+  },
+  {
+   "id": "vinci",
+   "categorie": "Personnage",
+   "reponse": "Léonard de Vinci",
+   "indices": [
+    "Je suis né en 1452, en Toscane.",
+    "Peintre, mais aussi ingénieur, anatomiste et inventeur : je voulais tout comprendre.",
+    "J'ai rempli des milliers de pages de carnets, écrits en miroir.",
+    "J'ai passé mes dernières années en France, invité par un roi.",
+    "Mon tableau le plus célèbre représente une femme au sourire énigmatique.",
+    "Mon nom vient du village toscan où je suis né."
+   ],
+   "anecdote": "Léonard de Vinci est mort en 1519 au manoir du Clos Lucé, près d'Amboise, invité par François Ier. Il est enterré dans l'enceinte du château d'Amboise."
+  },
+  {
+   "id": "violon",
+   "categorie": "Musique",
+   "reponse": "Le violon",
+   "indices": [
+    "Je suis un instrument de musique.",
+    "Je fais partie de la famille des cordes.",
+    "On me joue en frottant un archet sur mes cordes.",
+    "On me place sous le menton.",
+    "J'ai quatre cordes accordées en sol, ré, la et mi.",
+    "Stradivarius est un célèbre fabricant de mes plus beaux exemplaires."
+   ],
+   "anecdote": "Un violon Stradivarius peut se vendre plusieurs millions d'euros : Antonio Stradivari en a fabriqué plus d'un millier au XVIIe et XVIIIe siècles."
+  },
+  {
+   "id": "voie-lactee",
+   "categorie": "Espace",
+   "reponse": "La Voie lactée",
+   "indices": [
+    "Je suis une structure immense.",
+    "Je contiens plus de cent milliards d'étoiles.",
+    "Le Soleil et la Terre font partie de moi.",
+    "On me voit comme une traînée lumineuse dans le ciel nocturne.",
+    "Mon nom évoque une boisson blanche.",
+    "Je suis la galaxie où se trouve le système solaire."
+   ],
+   "anecdote": "Notre galaxie a la forme d'une spirale : le Soleil se trouve à environ 26 000 années-lumière de son centre."
+  },
+  {
+   "id": "volcan",
+   "categorie": "Nature",
+   "reponse": "Un volcan",
+   "indices": [
+    "Je suis un relief de la Terre.",
+    "Je peux être actif, endormi ou éteint.",
+    "Je peux rester calme pendant des siècles.",
+    "J'ai un cratère à mon sommet.",
+    "Je crache des cendres, des gaz et de la lave.",
+    "Le Vésuve, l'Etna et le Piton de la Fournaise sont de mes exemples."
+   ],
+   "anecdote": "Le Vésuve a détruit Pompéi en l'an 79 en la recouvrant de cendres."
+  },
+  {
+   "id": "walt-disney",
+   "categorie": "Personnage",
+   "reponse": "Walt Disney",
+   "indices": [
+    "Je suis né en 1901 aux États-Unis.",
+    "J'ai commencé par dessiner et fabriquer des films d'animation.",
+    "J'ai créé une souris devenue célèbre dans le monde entier.",
+    "Mon nom est celui d'un grand studio de cinéma.",
+    "J'ai produit « Blanche-Neige et les Sept Nains », le premier long métrage d'animation en couleurs.",
+    "J'ai ouvert un parc d'attractions à Anaheim en 1955 : Disneyland."
+   ],
+   "anecdote": "Mickey Mouse est apparu en 1928 dans « Steamboat Willie », l'un des premiers dessins animés sonores."
+  },
+  {
+   "id": "woodstock",
+   "categorie": "Musique",
+   "reponse": "Woodstock",
+   "indices": [
+    "J'ai eu lieu en août 1969.",
+    "J'ai duré trois jours dans une ferme de l'État de New York.",
+    "Environ 400 000 personnes sont venues alors qu'on en attendait bien moins.",
+    "Jimi Hendrix a joué l'hymne américain à la guitare électrique.",
+    "La pluie et la boue ont marqué mon souvenir.",
+    "Je suis un festival devenu le symbole de la contre-culture hippie."
+   ],
+   "anecdote": "Le festival de Woodstock s'est tenu à Bethel, à une soixantaine de kilomètres de la ville de Woodstock. Il est devenu un symbole de paix et d'amour."
+  },
+  {
+   "id": "zinedine-zidane",
+   "categorie": "Sport",
+   "reponse": "Zinédine Zidane",
+   "indices": [
+    "Je suis né à Marseille en 1972.",
+    "J'ai fait carrière dans le football.",
+    "Je jouais au milieu de terrain et on me surnomme « Zizou ».",
+    "J'ai marqué deux buts de la tête en finale de la Coupe du monde 1998.",
+    "J'ai joué à la Juventus puis au Real Madrid.",
+    "J'ai ensuite entraîné le Real Madrid, qui a gagné trois Ligues des champions de suite."
+   ],
+   "anecdote": "Zidane a reçu le Ballon d'or en 1998 et a été élu meilleur joueur du Mondial 2006, malgré son carton rouge en finale."
+  }
+ ]
+}
