@@ -6,6 +6,7 @@ Les liens des boutiques sont à renseigner ci-dessous dès que l'appli est publi
 """
 import json
 import math
+from datetime import date
 import os
 
 # ── À renseigner à la publication ────────────────────────────────────────────
@@ -109,7 +110,7 @@ TEXTES = {
         p4_t='Des cartes à collectionner', p4_p='Elles récompensent votre progression.',
         fin_h='Prêt à deviner ?', fin_p='Quizzle est disponible sur iPhone et sur Android. Aucun compte n’est nécessaire pour jouer : le pseudo et la sauvegarde avec Google ou Apple sont facultatifs.',
         pied_pub='Quizzle est un jeu édité par Occitan Games.', conf='Confidentialité', ment='Mentions légales', contact='Contact',
-        url_conf='confidentialite.html', url_ment='mentions-legales.html', url_home='',
+        url_conf='confidentialite', url_ment='mentions-legales', url_home='',
         indice='Indice',
     ),
     'en': dict(
@@ -155,7 +156,7 @@ TEXTES = {
         p4_t='Collectible cards', p4_p='They reward your progress.',
         fin_h='Ready to guess?', fin_p='Quizzle is available on iPhone and Android. No account is needed to play: the nickname and the backup with Google or Apple are optional.',
         pied_pub='Quizzle is a game published by Occitan Games.', conf='Privacy', ment='Legal notice', contact='Contact',
-        url_conf='privacy.html', url_ment='legal.html', url_home='',
+        url_conf='privacy', url_ment='legal', url_home='',
         indice='Clue',
     ),
 }
@@ -178,7 +179,11 @@ def ouverture_page(t, titre, description, chemin_autre, canon, noindex=False):
               "publisher": {"@type": "Organization", "name": "Occitan Games", "url": SITE,
                             "sameAs": ["https://www.youtube.com/channel/UCFF7p57Bg7dU0GJUKPoAmIg", "https://www.instagram.com/quizzle.app/",
                                        "https://www.tiktok.com/@quizzle.app", "https://www.facebook.com/1465234773337619"]}}
-        jsonld = '<script type="application/ld+json">' + _j.dumps(ld, ensure_ascii=False) + '</script>\n'
+        site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Quizzle",
+                   "alternateName": ["Quizzle par Occitan Games", "Quizzle quiz 6 indices"], "url": SITE + "/",
+                   "inLanguage": t['lang'], "publisher": {"@type": "Organization", "name": "Occitan Games", "url": SITE}}
+        jsonld = ('<script type="application/ld+json">' + _j.dumps(ld, ensure_ascii=False) + '</script>\n'
+                  '<script type="application/ld+json">' + _j.dumps(site_ld, ensure_ascii=False) + '</script>\n')
     return f'''<!doctype html>
 <html lang="{t['lang']}">
 <head>
@@ -191,6 +196,7 @@ def ouverture_page(t, titre, description, chemin_autre, canon, noindex=False):
 <link rel="canonical" href="{SITE}/{canon}">
 <link rel="alternate" hreflang="fr" href="{SITE}/{canon if t['lang'] == 'fr' else chemin_autre}">
 <link rel="alternate" hreflang="en" href="{SITE}/{canon if t['lang'] == 'en' else chemin_autre}">
+<link rel="alternate" hreflang="x-default" href="{SITE}/{canon if t['lang'] == 'fr' else chemin_autre}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{titre}">
 <meta property="og:description" content="{description}">
@@ -542,7 +548,7 @@ Contact : <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 <p>Le jeu Quizzle, son nom, son logo, sa mascotte et les contenus de ce site sont la propriété d’Occitan Games. Toute reproduction sans autorisation est interdite.</p>
 
 <h2>Données personnelles</h2>
-<p>Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+<p>Voir la <a href="confidentialite">politique de confidentialité</a>.</p>
 '''),
     'en': dict(
         titre='Legal notice — Quizzle', desc='Legal notice for the Quizzle / Occitan Games website.',
@@ -563,7 +569,7 @@ Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 <p>The game Quizzle, its name, logo, mascot and the content of this site are the property of Occitan Games. Reproduction without permission is prohibited.</p>
 
 <h2>Personal data</h2>
-<p>See the <a href="privacy.html">privacy policy</a>.</p>
+<p>See the <a href="privacy">privacy policy</a>.</p>
 '''),
 }
 
@@ -580,11 +586,11 @@ def page_texte(t, contenu, canon, chemin_autre):
 def page_lien():
     """Lien universel /quizzle : envoie chacun vers son store (iPhone, Android) ; sinon, page avec les deux boutons.
     C'est cette adresse que l'appli met dans ses messages de partage : elle ne change jamais, seule cette page évolue."""
-    t = dict(TEXTES['fr'], racine='../', url_conf='../confidentialite.html', url_ment='../mentions-legales.html')
+    t = dict(TEXTES['fr'], racine='../', url_conf='../confidentialite', url_ment='../mentions-legales')
     t_en = TEXTES['en']
     titre = 'Quizzle : téléchargez le jeu des mystères, gratuit'
     desc = 'Six indices, une seule réponse. Quizzle est gratuit, sans pub, et créé en famille. Téléchargez-le sur iPhone et Android.'
-    html = ouverture_page(t, titre, desc, 'en/', 'quizzle', noindex=True)  # lien de partage : doublon de l'accueil, hors Google
+    html = ouverture_page(t, titre, desc, 'en/', 'quizzle/', noindex=True)  # lien de partage : doublon de l'accueil, hors Google
     html += entete(t, '../en/', accueil=False)
     html += f'''<main id="contenu" class="page lien"><div class="conteneur" style="text-align:center">
 {mot_marque()}
@@ -617,7 +623,7 @@ def page_jouer(source=''):
     d'où viennent les visiteurs dans le tableau de bord (qui compte les pages vues par chemin)."""
     prof = 2 if source else 1
     racine = '../' * prof
-    t = dict(TEXTES['fr'], racine=racine, url_conf=racine + 'confidentialite.html', url_ment=racine + 'mentions-legales.html')
+    t = dict(TEXTES['fr'], racine=racine, url_conf=racine + 'confidentialite', url_ment=racine + 'mentions-legales')
     t_en = TEXTES['en']
     chemin = 'jouer/' + (source + '/' if source else '')
     titre = 'Quizzle : téléchargez le jeu des mystères, gratuit'
@@ -688,7 +694,7 @@ SCRIPT_OUVRIR = """<script>
 
 def page_ouvrir(route):
     r = ROUTES_OUVRIR[route]
-    t = dict(TEXTES['fr'], racine='../', url_conf='../confidentialite.html', url_ment='../mentions-legales.html')
+    t = dict(TEXTES['fr'], racine='../', url_conf='../confidentialite', url_ment='../mentions-legales')
     html = ouverture_page(t, 'Quizzle : ' + r['fr'], r['dfr'], 'en/', route + '/', noindex=True)
     html += entete(t, '../en/', accueil=False)
     bloc_code = ''
@@ -732,13 +738,16 @@ if __name__ == '__main__':
         'appIDs': ['SCS33T25YR.com.occitangames.quizzle'],
         'components': [c for _r in ROUTES_OUVRIR for c in ({'/': f'/{_r}'}, {'/': f'/{_r}/*'})],
     }]}}, indent=2) + '\n')
-    ecrire('_headers', '/.well-known/apple-app-site-association\n  Content-Type: application/json\n')
-    ecrire('confidentialite.html', page_texte(fr, PRIVACY['fr'], 'confidentialite.html', 'en/privacy.html'))
-    ecrire('en/privacy.html', page_texte(en, PRIVACY['en'], 'en/privacy.html', 'confidentialite.html'))
-    ecrire('mentions-legales.html', page_texte(fr, LEGAL['fr'], 'mentions-legales.html', 'en/legal.html'))
-    ecrire('en/legal.html', page_texte(en, LEGAL['en'], 'en/legal.html', 'mentions-legales.html'))
+    ecrire('_headers', '/.well-known/apple-app-site-association\n  Content-Type: application/json\n'
+           '/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n'
+           '/img/*\n  Cache-Control: public, max-age=604800\n'
+           '/assets/*\n  Cache-Control: public, max-age=86400\n')
+    ecrire('confidentialite.html', page_texte(fr, PRIVACY['fr'], 'confidentialite', 'en/privacy'))
+    ecrire('en/privacy.html', page_texte(en, PRIVACY['en'], 'en/privacy', 'confidentialite'))
+    ecrire('mentions-legales.html', page_texte(fr, LEGAL['fr'], 'mentions-legales', 'en/legal'))
+    ecrire('en/legal.html', page_texte(en, LEGAL['en'], 'en/legal', 'mentions-legales'))
     # sitemap et robots
-    urls = ['', 'en/', 'confidentialite.html', 'en/privacy.html', 'mentions-legales.html', 'en/legal.html']
-    ecrire('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}/{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+    urls = ['', 'en/', 'confidentialite', 'en/privacy', 'mentions-legales', 'en/legal']
+    ecrire('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}/{u}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     ecrire('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print('Site généré.')
