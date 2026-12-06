@@ -129,6 +129,40 @@ export default function AccessoiresSkin({ skin }: { skin: string }) {
           <Circle cx="36.5" cy="45.5" r="4" fill="#E8453C" stroke="#8E1B22" strokeWidth="1" />
         </G>
       );
+    case 'skieur':
+      // Bonnet de laine rayé bleu et blanc, pompon, et masque de ski relevé sur le front.
+      return (
+        <G>
+          <Path d="M22 52 Q30 14 100 12 Q170 14 178 52 Z" fill="#2F6FD6" stroke="#173F86" strokeWidth="2.4" strokeLinejoin="round" />
+          <Path d="M32 34 Q100 20 168 34" stroke="#FFFFFF" strokeWidth="7" fill="none" strokeLinecap="round" />
+          <Path d="M28 42 Q100 26 172 42" stroke="#E5484D" strokeWidth="5" fill="none" strokeLinecap="round" />
+          <Rect x="14" y="44" width="172" height="18" rx="9" fill="#FFFFFF" stroke="#173F86" strokeWidth="2" />
+          {[30, 46, 62, 78, 94, 110, 126, 142, 158, 172].map((x, i) => (
+            <Path key={i} d={`M${x} 47 L${x} 59`} stroke="#C9D6EE" strokeWidth="2" strokeLinecap="round" />
+          ))}
+          <Circle cx="100" cy="12" r="11" fill="#FFFFFF" stroke="#C9CEDC" strokeWidth="2" />
+          <Circle cx="96" cy="8" r="3.5" fill="#F4F6FB" />
+          <Rect x="58" y="26" width="84" height="20" rx="10" fill="#FFB020" stroke="#7A4A00" strokeWidth="2.2" />
+          <Path d="M66 32 Q80 28 96 32" stroke="#FFFFFF" strokeOpacity="0.6" strokeWidth="3" fill="none" strokeLinecap="round" />
+        </G>
+      );
+    case 'arlequin':
+      // Chapeau de bouffon à deux pointes (rouge et jaune), losange bleu, bandeau à losanges et grelots dorés.
+      return (
+        <G>
+          <Path d="M26 52 Q34 18 14 8 Q62 6 100 38 L100 52 Z" fill="#E5484D" stroke="#8E1B22" strokeWidth="2.4" strokeLinejoin="round" />
+          <Path d="M100 38 Q138 6 186 8 Q166 18 174 52 L100 52 Z" fill="#FFC53D" stroke="#8E1B22" strokeWidth="2.4" strokeLinejoin="round" />
+          <Path d="M100 30 L110 42 L100 54 L90 42 Z" fill="#2F6FD6" stroke="#8E1B22" strokeWidth="1.6" strokeLinejoin="round" />
+          <Rect x="16" y="44" width="168" height="16" rx="8" fill="#FFFFFF" stroke="#8E1B22" strokeWidth="2" />
+          {[36, 64, 92, 120, 148, 170].map((x, i) => (
+            <Path key={i} d={`M${x} 46 L${x + 6} 52 L${x} 58 L${x - 6} 52 Z`} fill={i % 2 ? '#E5484D' : '#2F6FD6'} />
+          ))}
+          <Circle cx="14" cy="10" r="8" fill="#FFD84D" stroke="#9A6A00" strokeWidth="2" />
+          <Circle cx="186" cy="10" r="8" fill="#FFD84D" stroke="#9A6A00" strokeWidth="2" />
+          <Circle cx="12" cy="8" r="2.4" fill="#FFFFFF" />
+          <Circle cx="184" cy="8" r="2.4" fill="#FFFFFF" />
+        </G>
+      );
     default:
       return null;
   }

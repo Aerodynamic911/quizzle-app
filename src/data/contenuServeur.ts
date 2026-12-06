@@ -40,7 +40,7 @@ export interface Paquet {
   images: ImagePaquet[];
   masques: { enigmes: string[]; vraiFaux: string[]; images: string[] };
   calendrier: Record<string, string | Partial<Record<TrancheAge, string>>>;
-  versionMin: { rappel: string; blocage: string };
+  versionMin: { rappel: string; blocage: string; message?: { fr: string; en: string } };
 }
 
 /** Version du format comprise par cette appli. Un paquet d'un format plus récent est ignoré (on garde le précédent). */
