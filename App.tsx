@@ -50,6 +50,10 @@ import { SkinContext } from './src/ui/SkinContext';
 import RecompenseModal, { Recompense } from './src/ui/RecompenseModal';
 import NouveautesModal from './src/ui/NouveautesModal';
 import { chargerContenusLocaux, rafraichirContenus } from './src/game/contenus';
+import { chargerPaquetLocal, rafraichirPaquet, telechargerImagesManquantes } from './src/game/paquet';
+import { paquetActuel } from './src/data/contenuServeur';
+import { etatVersion, noterRappelVu, rappelDejaVuAujourdhui } from './src/game/versionMin';
+import MiseAJourModal from './src/ui/MiseAJourModal';
 import { fermerNouveautes, nouveautesAAfficher } from './src/game/nouveautes';
 import EvenementCarte from './src/screens/EvenementCarte';
 import Game from './src/screens/Game';
@@ -63,7 +67,7 @@ import Home from './src/screens/Home';
 import Quetes from './src/screens/Quetes';
 import Sprint, { piecesSprint } from './src/screens/Sprint';
 import VraiFaux, { piecesVraiFaux } from './src/screens/VraiFaux';
-import { IMAGES, ImageMystere, imagesDisponibles } from './src/data/images';
+import { ImageMystere, imagesDisponibles, imagesJouables } from './src/data/images';
 import {
   EtatQuetes,
   EvenementQuete,
@@ -138,6 +142,8 @@ function Application() {
   const [nouveautes, setNouveautes] = useState(false);
   // Change quand le serveur apporte un nouveau contenu (événement) : l'écran se redessine.
   const [, setVersionContenus] = useState(0);
+  // Demande de mise à jour réglée par le serveur : rappel qu'on peut fermer, ou blocage.
+  const [miseAJour, setMiseAJour] = useState<'rappel' | 'blocage' | null>(null);
   // La langue est appliquée avant chaque affichage : tous les écrans se rafraîchissent avec ce composant.
   definirLangue(prefs.langue);
   const musique = useMusique();
@@ -152,7 +158,8 @@ function Application() {
   /** Lit toutes les données du jeu sur le téléphone (au démarrage, et après une restauration de sauvegarde). */
   const chargerTout = async () => {
       // Les événements téléchargés doivent être connus avant de lire la progression (sinon leurs étapes seraient oubliées).
-      await chargerContenusLocaux();
+      // Le paquet de contenu (énigmes, Vrai ou faux, images, calendrier) aussi : il peut corriger ou masquer une énigme.
+      await Promise.all([chargerContenusLocaux(), chargerPaquetLocal()]);
       const [s0, j, p, pr, col, qu] = await Promise.all([
         chargerStats(),
         chargerJour(),
@@ -227,9 +234,26 @@ function Application() {
   // Contenus du serveur : au démarrage, puis chaque fois que l'appli revient au premier plan.
   useEffect(() => {
     if (!pret) return;
+    const verifierVersion = async () => {
+      const etat = etatVersion();
+      if (etat === 'blocage') setMiseAJour('blocage');
+      else if (etat === 'rappel') {
+        if (!(await rappelDejaVuAujourdhui())) setMiseAJour((m) => m ?? 'rappel');
+      } else setMiseAJour(null);
+    };
     const actualiser = () => {
       rafraichirContenus().then((nouveau) => nouveau && setVersionContenus((v) => v + 1));
+      rafraichirPaquet()
+        .then(async (nouveau) => {
+          if (nouveau) setVersionContenus((v) => v + 1);
+          await verifierVersion();
+          // Les nouvelles images se téléchargent en arrière-plan ; elles ne sont proposées qu'une fois sur le téléphone.
+          if (await telechargerImagesManquantes(paquetActuel().images)) setVersionContenus((v) => v + 1);
+        })
+        .catch(() => {});
     };
+    // Le paquet gardé sur le téléphone suffit pour savoir s'il faut demander une mise à jour, même hors ligne.
+    verifierVersion();
     actualiser();
     const abo = AppState.addEventListener('change', (e) => e === 'active' && actualiser());
     return () => abo.remove();
@@ -499,10 +523,11 @@ function Application() {
 
   /** Mode image : une photo au hasard, en évitant les dernières déjà jouées. */
   function lancerImage(essai: number) {
-    const libres = IMAGES.filter((i) => !imagesVues.current.includes(i.mystere.id));
-    const reserve = libres.length ? libres : IMAGES;
+    const toutes = imagesJouables();
+    const libres = toutes.filter((i) => !imagesVues.current.includes(i.mystere.id));
+    const reserve = libres.length ? libres : toutes;
     const item = reserve[Math.floor(Math.random() * reserve.length)];
-    imagesVues.current = [...imagesVues.current, item.mystere.id].slice(-Math.max(1, Math.min(15, IMAGES.length - 2)));
+    imagesVues.current = [...imagesVues.current, item.mystere.id].slice(-Math.max(1, Math.min(15, toutes.length - 2)));
     setEcran({ nom: 'image', item, essai });
   }
 
@@ -918,7 +943,7 @@ function Application() {
 
 
       <NouveautesModal
-        visible={nouveautes && recompenses.length === 0}
+        visible={nouveautes && recompenses.length === 0 && miseAJour === null}
         onCompris={() => {
           setNouveautes(false);
           fermerNouveautes();
@@ -930,8 +955,16 @@ function Application() {
         }}
       />
 
+      <MiseAJourModal
+        mode={miseAJour}
+        onFermer={() => {
+          setMiseAJour(null);
+          noterRappelVu();
+        }}
+      />
+
       <RecompenseModal
-        recompense={recompenses[0] ?? null}
+        recompense={miseAJour === 'blocage' ? null : recompenses[0] ?? null}
         suivantes={Math.max(0, recompenses.length - 1)}
         onFermer={() => setRecompenses((r) => r.slice(1))}
       />

@@ -9,6 +9,7 @@ import { restaurerCompte, routeComptes } from './comptes';
 import { routeNotifications } from './notifPush';
 import { routeDefis } from './defis';
 import { routeContenus } from './contenus';
+import { routePaquet } from './paquet';
 import { routeGroupes } from './groupes';
 import { routeSociale } from './social';
 import {
@@ -136,6 +137,8 @@ export default {
 
     // Contenus publies par le serveur (evenements) : publics, sans compte.
     if (pathname === '/v1/contenus') return routeContenus(requete, env, jourParis());
+    // Paquet de contenu (1.5.0 et suivantes) : enigmes, Vrai ou faux, images, calendrier, version minimale.
+    if (pathname === '/v1/paquet') return routePaquet(requete, env);
 
     if (methode === 'POST' && pathname === '/v1/joueurs') {
       return creerJoueur(env);

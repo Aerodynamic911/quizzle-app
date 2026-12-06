@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { CREDITS_IMAGES } from '../data/imagesCredits';
-import { IMAGES } from '../data/images';
+import { IMAGES, creditsImagesServeur } from '../data/images';
 import { LIEN_AVIS } from '../config';
 import { Difficulte, Langue, Preferences, TrancheAge } from '../game/preferences';
 import { tr } from '../i18n';
@@ -132,6 +132,14 @@ export default function PreferencesEcran({ prefs, onChange, onRetour, onProfil, 
                 <TouchableOpacity key={c.id} onPress={() => Linking.openURL(c.lien).catch(() => {})} activeOpacity={0.8}>
                   <Text style={styles.note}>
                     {IMAGES.find((i) => i.mystere.id === `img-${c.id}`)?.mystere.reponse ?? c.id} · {c.auteur} · {c.licence}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            {creditsOuverts &&
+              creditsImagesServeur().map((c) => (
+                <TouchableOpacity key={c.id} onPress={() => Linking.openURL(c.lien).catch(() => {})} activeOpacity={0.8}>
+                  <Text style={styles.note}>
+                    {tr(c.reponse, c.reponseEn)} · {c.auteur} · {c.licence}
                   </Text>
                 </TouchableOpacity>
               ))}

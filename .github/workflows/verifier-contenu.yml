@@ -1,0 +1,23 @@
+# Contrôle automatique du paquet de contenu (serveur/contenu/*.json) : 6 indices, traduction anglaise, doublons, calendrier.
+name: Contrôle du contenu
+on:
+  pull_request:
+    paths:
+      - 'serveur/contenu/**'
+      - 'serveur/src/paquet.ts'
+      - 'src/data/**'
+      - 'src/game/engine.ts'
+      - 'scripts/verifier-contenu.ts'
+  push:
+    branches: [v1.3, v1.5]
+    paths:
+      - 'serveur/contenu/**'
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes tsx@4 scripts/verifier-contenu.ts --plan 14

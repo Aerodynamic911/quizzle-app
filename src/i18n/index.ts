@@ -2,6 +2,7 @@ import { Mystere } from '../data/mysteres';
 import { EN_NOUVELLES } from '../data/enigmes';
 import { MYSTERES_EN } from '../data/mysteres_en';
 import { EN_IMAGES } from '../data/images';
+import { traductionDuPaquet } from '../data/contenuServeur';
 
 export type Langue = 'fr' | 'en';
 
@@ -40,7 +41,8 @@ export function localeActive(): string {
 /** Mystère dans la langue active. En anglais, les réponses françaises restent acceptées. */
 export function localiser(m: Mystere): Mystere {
   if (courante !== 'en') return m;
-  const en = MYSTERES_EN[m.id] ?? EN_NOUVELLES[m.id] ?? EN_IMAGES[m.id];
+  // Le paquet du serveur passe en premier : nouvelles énigmes, nouvelles images et corrections.
+  const en = traductionDuPaquet(m.id) ?? MYSTERES_EN[m.id] ?? EN_NOUVELLES[m.id] ?? EN_IMAGES[m.id];
   if (!en) return m;
   return {
     id: m.id,

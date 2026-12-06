@@ -5,29 +5,55 @@ import { MYSTERES, Mystere } from '../data/mysteres';
 import type { TrancheAge } from './preferences';
 import { filtrerPublic } from './public';
 import { tr } from '../i18n';
+import { corrigee, enigmeDuPaquet, enigmeMasquee, enigmesDuPaquet, revisionContenu } from '../data/contenuServeur';
 
-/** Tous les mystères disponibles : la base du jeu, les nouvelles énigmes et celles des événements. */
-const POOL: Mystere[] = (() => {
+/** Les mystères livrés avec l'appli : la base du jeu, les nouvelles énigmes et celles des événements intégrés. */
+const BASE: Mystere[] = (() => {
   const vus = new Set<string>();
   return [...MYSTERES, ...NOUVELLES, ...EVENEMENTS.flatMap((e) => e.etapes)].filter((m) => !vus.has(m.id) && vus.add(m.id));
 })();
+const IDS_BASE = new Set(BASE.map((m) => m.id));
 
-export const TAILLE_POOL = POOL.length;
+let revisionPool = -1;
+let POOL: Mystere[] = BASE;
+const poolsParAge = new Map<TrancheAge, Mystere[]>();
+const cache = new Map<string, Mystere[]>();
 
-/** Tous les mystères du jeu (pour retrouver celui d'un défi d'ami). */
-export function tousLesMysteres(): Mystere[] {
-  // Les événements envoyés par le serveur arrivent après le calcul de POOL : on les ajoute ici (sans doublon).
-  const ids = new Set(POOL.map((m) => m.id));
-  const enPlus = EVENEMENTS.flatMap((e) => e.etapes).filter((m) => !ids.has(m.id) && ids.add(m.id));
-  return enPlus.length ? [...POOL, ...enPlus] : POOL;
+/**
+ * Énigmes jouables : celles de l'appli (corrigées par le serveur s'il le faut) et les nouvelles du paquet, sans les masquées.
+ * Recalculé quand un nouveau paquet arrive.
+ */
+function pool(): Mystere[] {
+  const r = revisionContenu();
+  if (r !== revisionPool) {
+    revisionPool = r;
+    const nouvelles = enigmesDuPaquet().filter((m) => !IDS_BASE.has(m.id));
+    POOL = [...BASE.map(corrigee), ...nouvelles].filter((m) => !enigmeMasquee(m.id));
+    poolsParAge.clear();
+    cache.clear();
+  }
+  return POOL;
 }
 
-const poolsParAge = new Map<TrancheAge, Mystere[]>();
+/** Nombre d'énigmes jouables. */
+export function taillePool(): number {
+  return pool().length;
+}
+
+/** Tous les mystères du jeu, masqués compris (pour retrouver celui d'un défi d'ami ou d'une partie en cours). */
+export function tousLesMysteres(): Mystere[] {
+  // Les événements envoyés par le serveur arrivent après le calcul de BASE : on les ajoute ici (sans doublon).
+  const ids = new Set(BASE.map((m) => m.id));
+  const enPlus = [...enigmesDuPaquet(), ...EVENEMENTS.flatMap((e) => e.etapes)].filter((m) => !ids.has(m.id) && ids.add(m.id));
+  return [...BASE.map(corrigee), ...enPlus];
+}
+
 /** Énigmes de l'aventure pour une tranche d'âge. */
 export function poolPour(age: TrancheAge): Mystere[] {
+  const tous = pool();
   let p = poolsParAge.get(age);
   if (!p) {
-    p = filtrerPublic(POOL, age);
+    p = filtrerPublic(tous, age);
     poolsParAge.set(age, p);
   }
   return p;
@@ -63,7 +89,6 @@ function ordre(tour: number, age: TrancheAge): Mystere[] {
   return liste;
 }
 
-const cache = new Map<string, Mystere[]>();
 function ordreCache(tour: number, age: TrancheAge): Mystere[] {
   const cle = `${age}-${tour}`;
   let o = cache.get(cle);
@@ -86,10 +111,11 @@ export function mystereAventure(niveau: number, reessai = 0, age: TrancheAge = '
   return ordreCache(tour, age)[position];
 }
 
-/** Retrouve un mystère de la liste par son identifiant (pour reprendre un niveau en cours). */
+/** Retrouve un mystère par son identifiant (pour reprendre un niveau en cours ou jouer un défi), même s'il a été masqué depuis. */
 export function mystereParId(id: string): Mystere | null {
   // On cherche aussi dans les événements du serveur (Noël…) : sinon un défi lancé sur une de leurs étapes était refusé.
-  return POOL.find((m) => m.id === id) ?? EVENEMENTS.flatMap((e) => e.etapes).find((m) => m.id === id) ?? null;
+  const m = enigmeDuPaquet(id) ?? BASE.find((x) => x.id === id) ?? EVENEMENTS.flatMap((e) => e.etapes).find((x) => x.id === id);
+  return m ?? null;
 }
 
 /** Combien d'identifiants on garde en mémoire. */
