@@ -14,6 +14,7 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { jouerEffet } from '../audio/effets';
 import { Mystere } from '../data/mysteres';
 import { MAX_ESSAIS, PASSE, estCorrect, normaliser } from '../game/engine';
@@ -132,7 +133,7 @@ export default function Game({
   const [offerts, setOfferts] = useState(0);
   const secousse = useRef(new Animated.Value(0)).current;
   const apparitionResultat = useRef(new Animated.Value(0)).current;
-  const defilement = useRef<ScrollView>(null);
+  const defilement = useRef<ScrollViewInstance>(null);
   const positionsIndices = useRef<Record<number, number>>({});
   // Petit écran avec le clavier ouvert (Android réduit la fenêtre) : on libère la place pour les indices.
   const compact = useEcranCompact();
