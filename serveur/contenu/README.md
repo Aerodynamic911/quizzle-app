@@ -16,7 +16,7 @@ Pas de BackOffice : Claude modifie ces fichiers, lance le contrôle, puis publie
 | `images.json` | Nouvelles images mystères : `{ id: "img-…", url (https, .jpg, Cloudflare R2), fr: { categorie, reponse, alias, anecdote }, en: { … }, credit: { auteur, licence, lien } }` |
 | `masques.json` | Ids retirés du jeu : `{ enigmes: [], vraiFaux: [], images: [] }`. On masque, on ne supprime jamais. |
 | `calendrier.json` | Mystère du jour choisi à la main : `{ "AAAA-MM-JJ": "id" }` ou `{ "AAAA-MM-JJ": { "tous": "id", "ado": "id", … } }`. Les jours absents suivent l'ordre historique, le même dans toutes les versions. |
-| `version-min.json` | `{ "rappel": "1.5.0", "blocage": "0.0.0" }` : en dessous de `rappel`, message « nouvelle version » (fermable, une fois par jour) ; en dessous de `blocage`, écran avec un seul bouton vers le store. |
+| `version-min.json` | `{ "rappel": "1.5.0", "blocage": "0.0.0" }` : en dessous de `rappel`, message « nouvelle version » (fermable, une fois par jour) ; en dessous de `blocage`, écran avec un seul bouton vers le store. Champ facultatif `"message": { "fr": "…", "en": "…" }` (300 caractères au plus) pour remplacer le texte de la fenêtre. Marche pour toutes les versions à partir de la 1.5.0. |
 
 ## Règles
 

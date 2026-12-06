@@ -66,6 +66,8 @@ export interface VersionMin {
   rappel: string;
   /** En dessous : l'appli n'affiche qu'un ecran avec un bouton vers le store. */
   blocage: string;
+  /** Texte facultatif affiché dans la fenêtre (sinon le texte par défaut de l'appli). 300 caractères au plus. */
+  message?: { fr: string; en: string };
 }
 
 export interface Paquet {
@@ -139,6 +141,15 @@ function calendrierPropre(c: unknown): Calendrier {
   return propre;
 }
 
+function messagePropre(m: unknown): { fr: string; en: string } | undefined {
+  const x = m as { fr?: unknown; en?: unknown } | undefined;
+  if (!x || typeof x.fr !== 'string' || typeof x.en !== 'string') return undefined;
+  const fr = x.fr.trim();
+  const en = x.en.trim();
+  if (!fr || !en || fr.length > 300 || en.length > 300) return undefined;
+  return { fr, en };
+}
+
 function versionPropre(v: unknown): string {
   return typeof v === 'string' && FORME_VERSION.test(v) ? v : '0.0.0';
 }
@@ -158,7 +169,7 @@ export function construirePaquet(): Paquet {
       images: liste(m.images) ? m.images : [],
     },
     calendrier: calendrierPropre(calendrierBrut),
-    versionMin: { rappel: versionPropre(vm.rappel), blocage: versionPropre(vm.blocage) },
+    versionMin: { rappel: versionPropre(vm.rappel), blocage: versionPropre(vm.blocage), message: messagePropre(vm.message) },
   };
 }
 

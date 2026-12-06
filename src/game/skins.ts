@@ -42,6 +42,8 @@ export const SKINS: Skin[] = [
   { id: 'explorateur', emoji: '🧭', nomFr: 'Explorateur', nomEn: 'Explorer', origine: 'evenement', prix: 0, evenement: 'merveilles' },
   { id: 'empereur', emoji: '⚔️', nomFr: 'Empereur', nomEn: 'Emperor', origine: 'evenement', prix: 0, evenement: 'histoire' },
   { id: 'pere-noel', emoji: '🎅', nomFr: 'Père Noël', nomEn: 'Santa', origine: 'evenement', prix: 0, evenement: 'noel-2026' },
+  { id: 'skieur', emoji: '⛷️', nomFr: 'Skieur', nomEn: 'Skier', origine: 'evenement', prix: 0, evenement: 'hiver-2027' },
+  { id: 'arlequin', emoji: '🎭', nomFr: 'Arlequin', nomEn: 'Harlequin', origine: 'evenement', prix: 0, evenement: 'carnaval-2027' },
 ];
 
 export function skinParId(id: string): Skin {
@@ -99,6 +101,8 @@ const PALETTES: Record<string, Partial<Palette>> = {
   pirate: { l0: '#555B73', l1: '#2E3347', l2: '#171A28' },
   empereur: { l0: '#5C7CFF', l1: '#2F4FD0', l2: '#17288A' },
   'pere-noel': { l0: '#7BE0A0', l1: '#2FA866', l2: '#1A6B3E' },
+  skieur: { c0: '#F2FAFF', c1: '#BFE6FF', c2: '#7FC0EE', dos: '#3E7FB3', bord: '#4A8CC0', ombre: '#2C5F8A', bras: '#B0DDFA', brasBord: '#4A8CC0', l0: '#8FD3FF', l1: '#3A9BE0', l2: '#1D5E99' },
+  arlequin: { l0: '#FF8FA3', l1: '#E5484D', l2: '#8E1B22' },
 };
 
 export function paletteDe(skin: string): Palette {

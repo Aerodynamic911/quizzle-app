@@ -47,7 +47,7 @@ const vraiFaux = lire<VraiFauxPaquet[]>('vrai-faux.json');
 const images = lire<ImagePaquet[]>('images.json');
 const masques = lire<{ enigmes?: string[]; vraiFaux?: string[]; images?: string[] }>('masques.json');
 const calendrier = lire<Record<string, string | Record<string, string>>>('calendrier.json');
-const versionMin = lire<{ rappel?: string; blocage?: string }>('version-min.json');
+const versionMin = lire<{ rappel?: string; blocage?: string; message?: { fr?: unknown; en?: unknown } }>('version-min.json');
 
 // --- Ce que l'appli contient déjà ---------------------------------------------------------------------------
 const BASE: Mystere[] = [...MYSTERES, ...NOUVELLES];
@@ -192,6 +192,11 @@ if (!FORME_VERSION.test(versionMin.rappel ?? '')) err('version-min : « rappel �
 if (!FORME_VERSION.test(versionMin.blocage ?? '')) err('version-min : « blocage » doit être au format 1.2.3');
 if (FORME_VERSION.test(versionMin.rappel ?? '') && FORME_VERSION.test(versionMin.blocage ?? '') && cmp(versionMin.blocage!, versionMin.rappel!) > 0)
   err('version-min : « blocage » ne peut pas être plus récent que « rappel »');
+if (versionMin.message !== undefined) {
+  const { fr, en } = versionMin.message ?? {};
+  if (typeof fr !== 'string' || typeof en !== 'string' || !fr.trim() || !en.trim()) err('version-min : « message » doit avoir « fr » et « en » non vides');
+  else if (fr.length > 300 || en.length > 300) err('version-min : « message » trop long (300 caractères au plus)');
+}
 
 // --- Paquet tel que l'appli le recevra ---------------------------------------------------------------------------------
 const paquet = construirePaquet();
