@@ -108,6 +108,33 @@
   }
  },
  {
+  "id": "img-cite-interdite",
+  "url": "https://images.occitangames.com/img-cite-interdite.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "La Cité interdite",
+   "alias": [
+    "Cité interdite",
+    "Palais impérial de Pékin"
+   ],
+   "anecdote": "La Cité interdite, à Pékin, a été le palais des empereurs de Chine pendant environ 500 ans. Le peuple n’avait pas le droit d’y entrer, d’où son nom."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "The Forbidden City",
+   "alias": [
+    "Forbidden City",
+    "Imperial Palace Beijing"
+   ],
+   "anecdote": "Beijing’s Forbidden City was home to China’s emperors for about 500 years. Ordinary people were not allowed in, hence its name."
+  },
+  "credit": {
+   "auteur": "CEphoto, Uwe Aranas",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Beijing_China_Forbidden-City-03.jpg"
+  }
+ },
+ {
   "id": "img-neuschwanstein",
   "url": "https://images.occitangames.com/img-neuschwanstein.jpg",
   "fr": {
@@ -960,6 +987,35 @@
   }
  },
  {
+  "id": "img-aurore-boreale",
+  "url": "https://images.occitangames.com/img-aurore-boreale.jpg",
+  "fr": {
+   "categorie": "Lieu",
+   "reponse": "Une aurore boréale",
+   "alias": [
+    "Aurore boréale",
+    "Aurores boréales",
+    "Aurore polaire"
+   ],
+   "anecdote": "Les aurores boréales naissent quand des particules venues du Soleil frappent l’air près des pôles. On les voit surtout en Norvège, en Finlande, en Islande ou au Canada."
+  },
+  "en": {
+   "categorie": "Place",
+   "reponse": "The northern lights",
+   "alias": [
+    "Northern lights",
+    "Aurora borealis",
+    "Aurora"
+   ],
+   "anecdote": "The northern lights appear when particles from the Sun hit the air near the poles. They are mostly seen in Norway, Finland, Iceland or Canada."
+  },
+  "credit": {
+   "auteur": "Russo Francesco F R P I X C O M",
+   "licence": "CC BY 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Aurora_(140959963).jpeg"
+  }
+ },
+ {
   "id": "img-uluru",
   "url": "https://images.occitangames.com/img-uluru.jpg",
   "fr": {
@@ -1172,6 +1228,36 @@
    "auteur": "Kjoonlee",
    "licence": "CC BY 4.0",
    "lien": "https://commons.wikimedia.org/wiki/File:Antique_typewriter_on_shelf.jpg"
+  }
+ },
+ {
+  "id": "img-tourne-disque",
+  "url": "https://images.occitangames.com/img-tourne-disque.jpg",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Le tourne-disque",
+   "alias": [
+    "Tourne-disque",
+    "Électrophone",
+    "Platine vinyle",
+    "Une platine"
+   ],
+   "anecdote": "Le tourne-disque électrique s’est répandu dans les maisons dans les années 1950 et 1960. Les disques vinyles connaissent un grand retour depuis les années 2010."
+  },
+  "en": {
+   "categorie": "Object",
+   "reponse": "The record player",
+   "alias": [
+    "Record player",
+    "Turntable",
+    "Phonograph"
+   ],
+   "anecdote": "Electric record players spread through homes in the 1950s and 1960s. Vinyl records have made a big comeback since the 2010s."
+  },
+  "credit": {
+   "auteur": "Amitbalani",
+   "licence": "CC0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Portable_HMV_LP_-_gramophone-_phonograph-_record_player_encased_in_wooden_box.jpg"
   }
  },
  {
