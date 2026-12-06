@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 import { jouerEffet } from '../audio/effets';
 import { Mystere } from '../data/mysteres';
 import { poolPour } from '../game/aventure';
@@ -88,7 +89,7 @@ export default function Sprint({ age, record, jokersTemps, onJokerTemps, onTermi
   const essayes = useRef<string[]>([]);
   const bilanRef = useRef<LigneBilan[]>([]);
   const [bilan, setBilan] = useState<LigneBilan[]>([]);
-  const champ = useRef<TextInput>(null);
+  const champ = useRef<TextInputInstance>(null);
   // Petit écran avec le clavier ouvert (Android réduit la fenêtre) : on libère la place pour les indices.
   const compact = useEcranCompact();
 

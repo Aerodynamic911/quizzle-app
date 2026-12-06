@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as FileSystem from 'expo-file-system';
+// API « legacy » d'expo-file-system (toujours fournie par Expo 58) : documentDirectory, downloadAsync…
+import * as FileSystem from 'expo-file-system/legacy';
 import { URL_SERVEUR } from '../config';
 import { FORMAT_PAQUET, ImagePaquet, Paquet, appliquerPaquet, imageLocale, marquerImageLocale } from '../data/contenuServeur';
 

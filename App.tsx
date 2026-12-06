@@ -226,7 +226,7 @@ function Application() {
           setEcran({ nom: lien.route });
       }
     };
-    Linking.getInitialURL().then(ouvrir).catch(() => {});
+    Linking.getInitialURL().then((u) => ouvrir(u ?? null)).catch(() => {});
     const abo = Linking.addEventListener('url', (e) => ouvrir(e.url));
     return () => abo.remove();
   }, [pret]);

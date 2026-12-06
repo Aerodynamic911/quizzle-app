@@ -14,7 +14,7 @@ const CLE = 'quizzle.notifications.v1';
 const CLE_JETON = 'quizzle.notifications.jeton.v1';
 
 Notifications.setNotificationHandler({
-  handleNotification: async () => ({ shouldShowAlert: true, shouldPlaySound: false, shouldSetBadge: false, shouldShowBanner: true, shouldShowList: true }),
+  handleNotification: async () => ({ shouldPlaySound: false, shouldSetBadge: false, shouldShowBanner: true, shouldShowList: true }),
 });
 
 export type EtatNotifs = 'actives' | 'coupees' | 'jamais' | 'refusees';
