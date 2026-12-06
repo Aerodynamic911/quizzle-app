@@ -846,4 +846,1539 @@ const NOEL_2026 = {
   ]
 };
 
-export const EVENEMENTS_SERVEUR: EvenementServeur[] = [NOEL_2026 as unknown as EvenementServeur];
+// Le grand froid (janvier 2027) : skin « skieur » à gagner
+const HIVER_2027 = {
+  "id": "hiver-2027",
+  "debut": "2027-01-01",
+  "fin": "2027-01-31",
+  "emoji": "❄️",
+  "couleur": "#4FA3E0",
+  "titre": {
+    "fr": "Le grand froid",
+    "en": "The Big Freeze"
+  },
+  "description": {
+    "fr": "20 animaux, lieux, sports et plats de l’hiver à deviner, de la banquise aux pistes de ski. Termine-les tous pour gagner le skieur !",
+    "en": "20 winter animals, places, sports and dishes to guess, from the sea ice to the ski slopes. Finish them all to win the skier!"
+  },
+  "etapes": [
+    {
+      "fr": {
+        "id": "hiv27-banquise",
+        "categorie": "Nature",
+        "reponse": "La banquise",
+        "alias": [
+          "Banquise",
+          "La glace de mer"
+        ],
+        "indices": [
+          "Je suis faite d’eau salée, et pourtant je suis solide.",
+          "Je flotte, mais je ne suis pas un bateau.",
+          "Je grandis en hiver et je fonds en partie en été.",
+          "Les phoques se reposent sur moi.",
+          "L’ours polaire a besoin de moi pour chasser.",
+          "Je suis la couche de mer gelée qui recouvre l’océan Arctique."
+        ],
+        "anecdote": "Contrairement aux icebergs, qui viennent des glaciers et sont faits d’eau douce, la banquise est de l’eau de mer gelée. Elle rétrécit avec le réchauffement du climat."
+      },
+      "en": {
+        "c": "Nature",
+        "r": "Sea ice",
+        "a": [
+          "Pack ice",
+          "The ice pack"
+        ],
+        "i": [
+          "I’m made of salt water, and yet I’m solid.",
+          "I float, but I’m not a boat.",
+          "I grow in winter and partly melt in summer.",
+          "Seals rest on me.",
+          "Polar bears need me to hunt.",
+          "I’m the layer of frozen sea covering the Arctic Ocean."
+        ],
+        "n": "Unlike icebergs, which break off glaciers and are made of fresh water, sea ice is frozen seawater. It is shrinking as the climate warms."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-igloo",
+        "categorie": "Habitat",
+        "reponse": "L’igloo",
+        "alias": [
+          "Igloo",
+          "Un igloo",
+          "Iglou"
+        ],
+        "indices": [
+          "Mon nom veut simplement dire « maison » dans une langue du Grand Nord.",
+          "On me construit en quelques heures seulement.",
+          "Je suis fait de blocs taillés et posés en spirale.",
+          "Dedans, il fait bien plus chaud que dehors.",
+          "J’abritais les chasseurs inuits pendant leurs voyages.",
+          "Je suis une maison ronde en blocs de neige."
+        ],
+        "anecdote": "Un igloo bien construit peut garder l’intérieur autour de 0 °C, voire plus, alors qu’il fait −40 °C dehors : la neige est un très bon isolant."
+      },
+      "en": {
+        "c": "Home",
+        "r": "The igloo",
+        "a": [
+          "Igloo",
+          "An igloo",
+          "Iglu"
+        ],
+        "i": [
+          "My name simply means “house” in a language of the far North.",
+          "I can be built in just a few hours.",
+          "I’m made of cut blocks laid in a spiral.",
+          "Inside, it’s much warmer than outside.",
+          "I sheltered Inuit hunters on their journeys.",
+          "I’m a round house made of snow blocks."
+        ],
+        "n": "A well-built igloo can stay around 0 °C or warmer inside while it’s −40 °C outside: snow is a very good insulator."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-pole-nord",
+        "categorie": "Lieu",
+        "reponse": "Le pôle Nord",
+        "alias": [
+          "Pôle Nord",
+          "Le pôle Nord géographique"
+        ],
+        "indices": [
+          "Sous moi, il n’y a pas de terre, seulement de l’eau.",
+          "Chez moi, le soleil ne se couche pas pendant des mois en été.",
+          "Puis il ne se lève pas pendant des mois en hiver.",
+          "De chez moi, toutes les directions mènent vers le sud.",
+          "On dit que le Père Noël y a son atelier.",
+          "Je suis le point le plus au nord de la Terre."
+        ],
+        "anecdote": "Le pôle Nord se trouve au milieu de l’océan Arctique, recouvert de glace qui dérive. Le pôle Sud, lui, est posé sur un continent : l’Antarctique."
+      },
+      "en": {
+        "c": "Place",
+        "r": "The North Pole",
+        "a": [
+          "North Pole",
+          "The geographic North Pole"
+        ],
+        "i": [
+          "Under me there’s no land, only water.",
+          "Here, the sun doesn’t set for months in summer.",
+          "Then it doesn’t rise for months in winter.",
+          "From here, every direction leads south.",
+          "Santa Claus is said to have his workshop here.",
+          "I’m the northernmost point on Earth."
+        ],
+        "n": "The North Pole lies in the middle of the Arctic Ocean, covered with drifting ice. The South Pole, by contrast, sits on a continent: Antarctica."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-inuits",
+        "categorie": "Peuple",
+        "reponse": "Les Inuits",
+        "alias": [
+          "Inuits",
+          "Inuit",
+          "Les Inuit"
+        ],
+        "indices": [
+          "Nous vivons au Canada, au Groenland et en Alaska.",
+          "Les mots « kayak » et « anorak » viennent de nos langues.",
+          "Nous chassons le phoque et la baleine depuis des siècles.",
+          "Nos chiens tiraient nos traîneaux sur la glace.",
+          "Nos chasseurs construisaient des igloos pendant leurs voyages.",
+          "Nous sommes le peuple du Grand Nord, de l’Arctique."
+        ],
+        "anecdote": "Notre nom veut dire « les êtres humains » dans notre langue, l’inuktitut. Au Canada, un territoire nous est réservé : le Nunavut, qui veut dire « notre terre »."
+      },
+      "en": {
+        "c": "People",
+        "r": "The Inuit",
+        "a": [
+          "Inuit",
+          "Inuits"
+        ],
+        "i": [
+          "We live in Canada, Greenland and Alaska.",
+          "The words “kayak” and “anorak” come from our languages.",
+          "We’ve hunted seals and whales for centuries.",
+          "Our dogs pulled our sleds across the ice.",
+          "Our hunters built igloos on their journeys.",
+          "We’re the people of the far North, the Arctic."
+        ],
+        "n": "Our name means “the people” in our language, Inuktitut. In Canada we have our own territory, Nunavut, which means “our land”."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-amundsen",
+        "categorie": "Personnage",
+        "reponse": "Roald Amundsen",
+        "alias": [
+          "Amundsen"
+        ],
+        "indices": [
+          "Je suis né en Norvège en 1872.",
+          "J’ai été le premier à traverser le passage du Nord-Ouest en bateau.",
+          "J’ai fait confiance aux chiens de traîneau plutôt qu’aux poneys.",
+          "J’ai gagné une course célèbre contre l’Anglais Robert Scott.",
+          "Le 14 décembre 1911, j’ai planté mon drapeau au bout du monde.",
+          "Je suis l’explorateur arrivé le premier au pôle Sud."
+        ],
+        "anecdote": "Amundsen a disparu en 1928 dans l’Arctique, en avion, alors qu’il partait au secours d’un autre explorateur, l’Italien Umberto Nobile."
+      },
+      "en": {
+        "c": "Person",
+        "r": "Roald Amundsen",
+        "a": [
+          "Amundsen"
+        ],
+        "i": [
+          "I was born in Norway in 1872.",
+          "I was the first to sail through the Northwest Passage.",
+          "I trusted sled dogs rather than ponies.",
+          "I won a famous race against Englishman Robert Scott.",
+          "On 14 December 1911, I planted my flag at the bottom of the world.",
+          "I’m the explorer who first reached the South Pole."
+        ],
+        "n": "Amundsen vanished in the Arctic in 1928, in a plane, while flying to rescue another explorer, the Italian Umberto Nobile."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-renne",
+        "categorie": "Animal",
+        "reponse": "Le renne",
+        "alias": [
+          "Renne",
+          "Les rennes",
+          "Caribou",
+          "Le caribou"
+        ],
+        "indices": [
+          "En Amérique du Nord, on m’appelle caribou.",
+          "Chez moi, même les femelles portent des bois.",
+          "Mes sabots s’écartent pour ne pas m’enfoncer dans la neige.",
+          "Les Samis de Laponie m’élèvent depuis très longtemps.",
+          "Rodolphe, au nez rouge, est le plus célèbre d’entre nous.",
+          "Je tire le traîneau du Père Noël."
+        ],
+        "anecdote": "Le renne est le seul cervidé dont les femelles ont aussi des bois. Ses yeux changent même de couleur avec les saisons : dorés en été, bleus en hiver."
+      },
+      "en": {
+        "c": "Animal",
+        "r": "The reindeer",
+        "a": [
+          "Reindeer",
+          "Caribou",
+          "The caribou"
+        ],
+        "i": [
+          "In North America, I’m called a caribou.",
+          "In my species, even the females have antlers.",
+          "My hooves spread out so I don’t sink into the snow.",
+          "The Sámi of Lapland have herded me for a very long time.",
+          "Rudolph, with his red nose, is the most famous of us.",
+          "I pull Santa’s sleigh."
+        ],
+        "n": "The reindeer is the only deer whose females also grow antlers. Its eyes even change colour with the seasons: golden in summer, blue in winter."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-flocon",
+        "categorie": "Nature",
+        "reponse": "Le flocon de neige",
+        "alias": [
+          "Flocon de neige",
+          "Flocon",
+          "Un flocon"
+        ],
+        "indices": [
+          "Je nais autour d’un minuscule grain de poussière, très haut dans le ciel.",
+          "On dit que deux d’entre nous ne sont jamais tout à fait pareils.",
+          "J’ai presque toujours six branches.",
+          "Je fonds dès que je tombe sur ta main.",
+          "Les enfants essaient de m’attraper avec la langue.",
+          "Je tombe du ciel en hiver, tout blanc et tout léger."
+        ],
+        "anecdote": "Un fermier américain, Wilson Bentley, a été le premier à photographier un flocon au microscope, en 1885. Il en a photographié plus de 5 000 dans sa vie."
+      },
+      "en": {
+        "c": "Nature",
+        "r": "The snowflake",
+        "a": [
+          "Snowflake",
+          "A snowflake"
+        ],
+        "i": [
+          "I form around a tiny speck of dust, high up in the sky.",
+          "They say no two of us are ever exactly alike.",
+          "I almost always have six arms.",
+          "I melt as soon as I land on your hand.",
+          "Children try to catch me on their tongues.",
+          "I fall from the sky in winter, all white and light."
+        ],
+        "n": "An American farmer, Wilson Bentley, was the first to photograph a snowflake under a microscope, in 1885. He photographed over 5,000 in his lifetime."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-husky",
+        "categorie": "Animal",
+        "reponse": "Le husky",
+        "alias": [
+          "Husky",
+          "Le husky sibérien",
+          "Husky sibérien"
+        ],
+        "indices": [
+          "Mes ancêtres vivaient avec un peuple de Sibérie.",
+          "Mes yeux sont souvent bleus, parfois un de chaque couleur.",
+          "Je supporte des froids de −50 °C.",
+          "Je hurle plus souvent que j’aboie.",
+          "En 1925, l’un d’entre nous, Balto, a aidé à apporter un médicament à une ville d’Alaska.",
+          "Je suis un chien qui tire les traîneaux sur la neige."
+        ],
+        "anecdote": "En 1925, des équipes de chiens de traîneau ont parcouru plus de 1 000 kilomètres en cinq jours pour apporter un sérum à la ville de Nome, en Alaska, frappée par la diphtérie."
+      },
+      "en": {
+        "c": "Animal",
+        "r": "The husky",
+        "a": [
+          "Husky",
+          "The Siberian husky",
+          "Siberian husky"
+        ],
+        "i": [
+          "My ancestors lived with a people in Siberia.",
+          "My eyes are often blue, sometimes one of each colour.",
+          "I can bear temperatures of −50 °C.",
+          "I howl more often than I bark.",
+          "In 1925, one of us, Balto, helped bring medicine to a town in Alaska.",
+          "I’m a dog that pulls sleds over the snow."
+        ],
+        "n": "In 1925, sled dog teams covered over 1,000 kilometres in five days to bring serum to the town of Nome, Alaska, hit by diphtheria."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-yeti",
+        "categorie": "Légende",
+        "reponse": "Le yéti",
+        "alias": [
+          "Yéti",
+          "Yeti",
+          "L’abominable homme des neiges"
+        ],
+        "indices": [
+          "Personne n’a jamais pu prouver que j’existe.",
+          "Des alpinistes ont photographié d’énormes empreintes qu’on m’a attribuées.",
+          "Je vivrais dans les montagnes de l’Himalaya.",
+          "Tintin part à ma recherche au Tibet.",
+          "On m’imagine grand, poilu et tout blanc.",
+          "On m’appelle aussi « l’abominable homme des neiges »."
+        ],
+        "anecdote": "Des scientifiques ont analysé des poils et des os présentés comme venant du yéti : ils appartenaient surtout à des ours de l’Himalaya."
+      },
+      "en": {
+        "c": "Legend",
+        "r": "The yeti",
+        "a": [
+          "Yeti",
+          "The Abominable Snowman"
+        ],
+        "i": [
+          "No one has ever proved I exist.",
+          "Climbers have photographed huge footprints said to be mine.",
+          "I’m said to live in the Himalayas.",
+          "Tintin goes looking for me in Tibet.",
+          "People imagine me tall, hairy and all white.",
+          "I’m also called “the Abominable Snowman”."
+        ],
+        "n": "Scientists have analysed hair and bones said to come from the yeti: they mostly belonged to Himalayan bears."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-harfang",
+        "categorie": "Animal",
+        "reponse": "Le harfang des neiges",
+        "alias": [
+          "Harfang des neiges",
+          "Harfang",
+          "La chouette des neiges"
+        ],
+        "indices": [
+          "Je suis l’oiseau emblème du Québec.",
+          "Je chasse aussi bien le jour que la nuit.",
+          "Je me nourris surtout de lemmings.",
+          "Mes plumes couvrent même mes pattes, comme des chaussons.",
+          "Dans Harry Potter, je m’appelle Hedwige.",
+          "Je suis une grande chouette blanche de l’Arctique."
+        ],
+        "anecdote": "L’été, dans l’Arctique, il fait jour presque tout le temps : le harfang a donc appris à chasser en plein jour, contrairement à la plupart des chouettes."
+      },
+      "en": {
+        "c": "Animal",
+        "r": "The snowy owl",
+        "a": [
+          "Snowy owl"
+        ],
+        "i": [
+          "I’m the official bird of Quebec.",
+          "I hunt by day as well as by night.",
+          "I feed mainly on lemmings.",
+          "Feathers cover even my feet, like slippers.",
+          "In Harry Potter, my name is Hedwig.",
+          "I’m a big white owl from the Arctic."
+        ],
+        "n": "In the Arctic summer, it’s light almost all the time, so the snowy owl learned to hunt in broad daylight, unlike most owls."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-bonhomme-neige",
+        "categorie": "Tradition",
+        "reponse": "Le bonhomme de neige",
+        "alias": [
+          "Bonhomme de neige",
+          "Un bonhomme de neige"
+        ],
+        "indices": [
+          "Je ne vis que quelques jours, parfois quelques heures.",
+          "On me fabrique en roulant des boules de plus en plus grosses.",
+          "Mes yeux et mes boutons sont souvent des cailloux ou du charbon.",
+          "Mon nez est une carotte.",
+          "Dans « La Reine des neiges », je m’appelle Olaf.",
+          "On me construit dans le jardin quand il a neigé."
+        ],
+        "anecdote": "Le record est une « bonne femme » de neige de plus de 37 mètres de haut, construite en 2008 dans le Maine, aux États-Unis."
+      },
+      "en": {
+        "c": "Tradition",
+        "r": "The snowman",
+        "a": [
+          "Snowman",
+          "A snowman"
+        ],
+        "i": [
+          "I only live a few days, sometimes a few hours.",
+          "I’m made by rolling bigger and bigger balls.",
+          "My eyes and buttons are often pebbles or coal.",
+          "My nose is a carrot.",
+          "In “Frozen”, my name is Olaf.",
+          "People build me in the garden after it snows."
+        ],
+        "n": "The record is a snow-woman over 37 metres high, built in 2008 in Maine, in the United States."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-luge",
+        "categorie": "Sport",
+        "reponse": "La luge",
+        "alias": [
+          "Luge",
+          "Une luge"
+        ],
+        "indices": [
+          "Je suis un sport olympique où l’on dépasse les 130 km/h.",
+          "Dans ce sport, on descend couché sur le dos, les pieds en avant.",
+          "On me dirige avec les jambes et les épaules.",
+          "Je n’ai ni moteur ni pédales.",
+          "Les enfants me tirent en haut de la pente avant de redescendre.",
+          "Je suis un petit traîneau pour glisser sur la neige."
+        ],
+        "anecdote": "En compétition, les lugeurs descendent un couloir de glace en virages. Les meilleurs se départagent au millième de seconde."
+      },
+      "en": {
+        "c": "Sport",
+        "r": "The sledge",
+        "a": [
+          "Sled",
+          "Sledge",
+          "Luge",
+          "Toboggan"
+        ],
+        "i": [
+          "I’m an Olympic sport where riders top 130 km/h.",
+          "In that sport, you go down lying on your back, feet first.",
+          "I’m steered with the legs and shoulders.",
+          "I have no engine and no pedals.",
+          "Children drag me up the slope before sliding back down.",
+          "I’m a small sled for sliding on snow."
+        ],
+        "n": "In competition, lugers race down an icy track full of bends. The best are separated by thousandths of a second."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-raquettes",
+        "categorie": "Objet",
+        "reponse": "Les raquettes à neige",
+        "alias": [
+          "Raquettes à neige",
+          "Raquettes",
+          "Les raquettes"
+        ],
+        "indices": [
+          "Les peuples amérindiens m’utilisaient bien avant le ski.",
+          "Autrefois, j’étais faite de bois et de lanières tressées.",
+          "Je répartis ton poids sur une grande surface.",
+          "Grâce à moi, tu ne t’enfonces pas dans la neige fraîche.",
+          "On m’attache sous les chaussures pour randonner en hiver.",
+          "Je porte le même nom qu’un objet de tennis."
+        ],
+        "anecdote": "Plus la surface est grande, moins on s’enfonce : c’est le même principe que les larges pattes du lynx ou du lièvre variable."
+      },
+      "en": {
+        "c": "Object",
+        "r": "Snowshoes",
+        "a": [
+          "Snowshoe",
+          "Snow shoes"
+        ],
+        "i": [
+          "Native American peoples used me long before skis.",
+          "In the past, I was made of wood and woven strips.",
+          "I spread your weight over a large surface.",
+          "Thanks to me, you don’t sink into fresh snow.",
+          "I’m strapped under your boots for winter hikes.",
+          "My shape looks a bit like a tennis racket."
+        ],
+        "n": "The bigger the surface, the less you sink: it’s the same idea as the wide paws of the lynx or the mountain hare."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-biathlon",
+        "categorie": "Sport",
+        "reponse": "Le biathlon",
+        "alias": [
+          "Biathlon"
+        ],
+        "indices": [
+          "Mon nom veut dire « deux épreuves ».",
+          "Je viens de l’entraînement des soldats en Scandinavie.",
+          "Il faut calmer son cœur très vite pour viser juste.",
+          "Chaque cible ratée oblige à faire un tour de pénalité.",
+          "Le Français Martin Fourcade en est une légende.",
+          "Je mélange ski de fond et tir à la carabine."
+        ],
+        "anecdote": "Les biathlètes tirent sur des cibles à 50 mètres, couchés ou debout. Celles du tir couché ne font que 4,5 centimètres de diamètre."
+      },
+      "en": {
+        "c": "Sport",
+        "r": "Biathlon",
+        "a": [
+          "The biathlon"
+        ],
+        "i": [
+          "My name means “two contests”.",
+          "I come from soldiers’ training in Scandinavia.",
+          "You have to calm your heart quickly to aim well.",
+          "Every missed target means a penalty loop.",
+          "Frenchman Martin Fourcade is one of my legends.",
+          "I combine cross-country skiing and rifle shooting."
+        ],
+        "n": "Biathletes shoot at targets 50 metres away, lying down or standing. The prone targets are only 4.5 centimetres across."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-patinage-artistique",
+        "categorie": "Sport",
+        "reponse": "Le patinage artistique",
+        "alias": [
+          "Patinage artistique",
+          "Le patinage"
+        ],
+        "indices": [
+          "Mes figures s’appellent axel, salchow ou lutz.",
+          "Les juges notent la technique et la beauté.",
+          "On s’y entraîne souvent dès l’âge de quatre ou cinq ans.",
+          "Surya Bonaly y a fait un salto arrière aux Jeux de 1998.",
+          "On le pratique seul, en couple ou en danse.",
+          "On y danse et on y saute sur la glace, avec des patins."
+        ],
+        "anecdote": "Le salto arrière est interdit en compétition depuis 1976. Surya Bonaly l’a quand même fait aux Jeux olympiques de 1998, en le réussissant sur une seule lame."
+      },
+      "en": {
+        "c": "Sport",
+        "r": "Figure skating",
+        "a": [
+          "Figure skating",
+          "Skating"
+        ],
+        "i": [
+          "My moves are called axel, salchow or lutz.",
+          "Judges score both technique and beauty.",
+          "Many start training at four or five years old.",
+          "Surya Bonaly did a backflip at the 1998 Games.",
+          "It’s done solo, in pairs or as ice dance.",
+          "You dance and jump on the ice, wearing skates."
+        ],
+        "n": "The backflip has been banned in competition since 1976. Surya Bonaly did one anyway at the 1998 Olympics, landing it on a single blade."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-siberie",
+        "categorie": "Lieu",
+        "reponse": "La Sibérie",
+        "alias": [
+          "Sibérie"
+        ],
+        "indices": [
+          "Je couvre une immense partie de la Russie, en Asie.",
+          "Le lac Baïkal se trouve chez moi.",
+          "Le train Transsibérien me traverse sur des milliers de kilomètres.",
+          "Mon village d’Oïmiakon est l’un des plus froids du monde habité.",
+          "On envoyait autrefois les prisonniers chez moi.",
+          "Je suis la grande région glacée de la Russie, à l’est de l’Oural."
+        ],
+        "anecdote": "À Oïmiakon, on a mesuré environ −68 °C. Les élèves n’y restent chez eux que lorsqu’il fait moins de −52 °C."
+      },
+      "en": {
+        "c": "Place",
+        "r": "Siberia",
+        "a": [
+          "Siberia"
+        ],
+        "i": [
+          "I cover a huge part of Russia, in Asia.",
+          "Lake Baikal is here.",
+          "The Trans-Siberian train crosses me for thousands of kilometres.",
+          "My village of Oymyakon is one of the coldest inhabited places on Earth.",
+          "Prisoners used to be sent here.",
+          "I’m Russia’s great frozen region, east of the Urals."
+        ],
+        "n": "In Oymyakon, about −68 °C has been recorded. Pupils there only stay home when it drops below −52 °C."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-chamonix",
+        "categorie": "Lieu",
+        "reponse": "Chamonix",
+        "alias": [
+          "Chamonix-Mont-Blanc"
+        ],
+        "indices": [
+          "Je suis une ville de Haute-Savoie.",
+          "Un téléphérique me relie à l’Aiguille du Midi.",
+          "La Mer de Glace est tout près de chez moi.",
+          "J’ai accueilli les tout premiers Jeux olympiques d’hiver, en 1924.",
+          "Je suis au pied du plus haut sommet des Alpes.",
+          "On me surnomme la capitale mondiale de l’alpinisme."
+        ],
+        "anecdote": "Les Jeux de 1924 ont d’abord été appelés « Semaine internationale des sports d’hiver ». C’est seulement après qu’ils ont été reconnus comme les premiers Jeux d’hiver."
+      },
+      "en": {
+        "c": "Place",
+        "r": "Chamonix",
+        "a": [
+          "Chamonix-Mont-Blanc"
+        ],
+        "i": [
+          "I’m a town in the French Alps, in Haute-Savoie.",
+          "A cable car links me to the Aiguille du Midi.",
+          "The Mer de Glace glacier is close by.",
+          "I hosted the very first Winter Olympics, in 1924.",
+          "I’m at the foot of the highest peak in the Alps.",
+          "I’m nicknamed the world capital of mountaineering."
+        ],
+        "n": "The 1924 Games were first called “International Winter Sports Week”. Only later were they recognised as the first Winter Olympics."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-avalanche",
+        "categorie": "Nature",
+        "reponse": "L’avalanche",
+        "alias": [
+          "Avalanche",
+          "Une avalanche"
+        ],
+        "indices": [
+          "Un simple skieur peut suffire à me déclencher.",
+          "On me provoque parfois exprès, avec des explosifs, pour éviter un accident.",
+          "Un drapeau à damier jaune et noir prévient du danger que je représente.",
+          "Un appareil, le DVA, aide à retrouver les personnes que j’ai ensevelies.",
+          "Je peux dévaler une pente à plus de 100 km/h.",
+          "Je suis une énorme masse de neige qui glisse de la montagne."
+        ],
+        "anecdote": "Sur les pistes, un risque d’avalanche est noté de 1 à 5. Les pisteurs déclenchent souvent de petites avalanches tôt le matin pour sécuriser le domaine."
+      },
+      "en": {
+        "c": "Nature",
+        "r": "The avalanche",
+        "a": [
+          "Avalanche",
+          "An avalanche"
+        ],
+        "i": [
+          "A single skier can be enough to set me off.",
+          "I’m sometimes triggered on purpose, with explosives, to prevent accidents.",
+          "A yellow and black chequered flag warns of my danger.",
+          "A transceiver helps find the people I’ve buried.",
+          "I can race down a slope at over 100 km/h.",
+          "I’m a huge mass of snow sliding down a mountain."
+        ],
+        "n": "Avalanche risk is rated from 1 to 5. Ski patrollers often set off small avalanches early in the morning to make the slopes safe."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-tartiflette",
+        "categorie": "Cuisine",
+        "reponse": "La tartiflette",
+        "alias": [
+          "Tartiflette"
+        ],
+        "indices": [
+          "Mon nom vient d’un mot savoyard qui veut dire pomme de terre.",
+          "Je suis une recette assez récente, inventée dans les années 1980.",
+          "On m’a créée pour faire vendre plus de fromage.",
+          "On me cuit au four dans un grand plat.",
+          "Je contiens des pommes de terre, des lardons et des oignons.",
+          "Je suis gratinée avec un reblochon entier."
+        ],
+        "anecdote": "La « tartifla » veut dire pomme de terre en savoyard. Le plat a été popularisé dans les années 1980 par les fabricants de reblochon."
+      },
+      "en": {
+        "c": "Food",
+        "r": "Tartiflette",
+        "a": [
+          "Tartiflette"
+        ],
+        "i": [
+          "My name comes from a Savoyard word for potato.",
+          "I’m a fairly recent recipe, created in the 1980s.",
+          "I was invented to help sell more cheese.",
+          "I’m baked in a big dish in the oven.",
+          "I contain potatoes, bacon and onions.",
+          "I’m topped with a whole Reblochon cheese."
+        ],
+        "n": "“Tartifla” means potato in the Savoyard dialect. The dish was popularised in the 1980s by Reblochon cheese makers."
+      }
+    },
+    {
+      "fr": {
+        "id": "hiv27-vin-chaud",
+        "categorie": "Boisson",
+        "reponse": "Le vin chaud",
+        "alias": [
+          "Vin chaud"
+        ],
+        "indices": [
+          "Les Romains me préparaient déjà avec des épices.",
+          "En Allemagne, on m’appelle Glühwein.",
+          "On me sert dans des tasses sur les marchés de Noël.",
+          "Je contiens de la cannelle, de l’orange et de l’anis étoilé.",
+          "Je suis une boisson pour adultes qui réchauffe en hiver.",
+          "Je suis du vin rouge chauffé avec des épices."
+        ],
+        "anecdote": "En Suède, on boit le « glögg » avec des raisins secs et des amandes. En Alsace, il existe aussi une version au vin blanc."
+      },
+      "en": {
+        "c": "Drink",
+        "r": "Mulled wine",
+        "a": [
+          "Mulled wine",
+          "Hot wine",
+          "Glühwein"
+        ],
+        "i": [
+          "The Romans already made me with spices.",
+          "In Germany I’m called Glühwein.",
+          "I’m served in mugs at Christmas markets.",
+          "I contain cinnamon, orange and star anise.",
+          "I’m a grown-up drink that warms you up in winter.",
+          "I’m red wine heated with spices."
+        ],
+        "n": "In Sweden, people drink “glögg” with raisins and almonds. In Alsace, there’s also a white-wine version."
+      }
+    }
+  ]
+};
+
+// Carnavals du monde (février 2027) : skin « arlequin » à gagner
+const CARNAVAL_2027 = {
+  "id": "carnaval-2027",
+  "debut": "2027-02-01",
+  "fin": "2027-02-28",
+  "emoji": "🎭",
+  "couleur": "#9B5DE5",
+  "titre": {
+    "fr": "Carnavals du monde",
+    "en": "Carnivals of the World"
+  },
+  "description": {
+    "fr": "20 carnavals, personnages et traditions à deviner, de Rio à Dunkerque. Termine-les tous pour gagner l’arlequin !",
+    "en": "20 carnivals, characters and traditions to guess, from Rio to Dunkirk. Finish them all to win the harlequin!"
+  },
+  "etapes": [
+    {
+      "fr": {
+        "id": "carn27-rio",
+        "categorie": "Fête",
+        "reponse": "Le carnaval de Rio",
+        "alias": [
+          "Carnaval de Rio",
+          "Rio",
+          "Le carnaval de Rio de Janeiro"
+        ],
+        "indices": [
+          "Je suis souvent présenté comme le plus grand carnaval du monde.",
+          "Mon grand défilé se tient dans le Sambodrome, dessiné par l’architecte Oscar Niemeyer.",
+          "Des écoles de danse s’y affrontent pour gagner un titre.",
+          "Les danseurs portent des costumes à plumes et à paillettes.",
+          "On y danse la samba pendant des nuits entières.",
+          "Je suis la grande fête du Brésil, au pied du Pain de Sucre."
+        ],
+        "anecdote": "Pendant le carnaval, plusieurs millions de personnes font la fête dans les rues de Rio. Les écoles de samba préparent leur défilé pendant toute l’année."
+      },
+      "en": {
+        "c": "Festival",
+        "r": "The Rio Carnival",
+        "a": [
+          "Rio Carnival",
+          "Rio",
+          "The Rio de Janeiro Carnival"
+        ],
+        "i": [
+          "I’m often called the biggest carnival in the world.",
+          "My grand parade takes place in the Sambadrome, designed by architect Oscar Niemeyer.",
+          "Dance schools compete there for a title.",
+          "The dancers wear costumes with feathers and sequins.",
+          "People dance the samba for whole nights.",
+          "I’m Brazil’s great festival, below Sugarloaf Mountain."
+        ],
+        "n": "During Carnival, several million people party in Rio’s streets. The samba schools prepare their parade all year long."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-venise",
+        "categorie": "Fête",
+        "reponse": "Le carnaval de Venise",
+        "alias": [
+          "Carnaval de Venise"
+        ],
+        "indices": [
+          "Napoléon a fait cesser mes fêtes à la fin du XVIIIe siècle.",
+          "Je n’ai vraiment repris vie qu’en 1979.",
+          "Mon « vol de l’ange » descend du clocher de la place Saint-Marc.",
+          "On se promène chez moi en costumes du XVIIIe siècle.",
+          "Mes masques blancs ou dorés cachent tout le visage.",
+          "Je suis le carnaval masqué d’une ville sur l’eau, en Italie."
+        ],
+        "anecdote": "Autrefois, le masque permettait aux Vénitiens de cacher leur rang : un noble et un domestique pouvaient se croiser sans se reconnaître."
+      },
+      "en": {
+        "c": "Festival",
+        "r": "The Venice Carnival",
+        "a": [
+          "Venice Carnival",
+          "Carnival of Venice"
+        ],
+        "i": [
+          "Napoleon put a stop to my festivities in the late 18th century.",
+          "I only truly came back to life in 1979.",
+          "My “Flight of the Angel” descends from the bell tower in St Mark’s Square.",
+          "People stroll here in 18th-century costumes.",
+          "My white or golden masks hide the whole face.",
+          "I’m the masked carnival of an Italian city built on water."
+        ],
+        "n": "In the past, masks let Venetians hide their rank: a noble and a servant could pass each other without being recognised."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-nice",
+        "categorie": "Fête",
+        "reponse": "Le carnaval de Nice",
+        "alias": [
+          "Carnaval de Nice"
+        ],
+        "indices": [
+          "On fête chez moi depuis le Moyen Âge.",
+          "Mes chars sont décorés de « grosses têtes » en papier mâché.",
+          "À la fin, le roi du carnaval est brûlé sur la plage.",
+          "Mes batailles de fleurs ont lieu sur la promenade des Anglais.",
+          "Je suis l’un des plus grands carnavals de France.",
+          "Je suis la grande fête de février de la Côte d’Azur."
+        ],
+        "anecdote": "Chaque année, le carnaval de Nice a un thème différent. Les chars sont fabriqués pendant des mois par des familles de « carnavaliers »."
+      },
+      "en": {
+        "c": "Festival",
+        "r": "The Nice Carnival",
+        "a": [
+          "Nice Carnival",
+          "Carnival of Nice"
+        ],
+        "i": [
+          "People have celebrated here since the Middle Ages.",
+          "My floats are decorated with papier-mâché “big heads”.",
+          "At the end, the carnival king is burned on the beach.",
+          "My flower battles take place on the Promenade des Anglais.",
+          "I’m one of the biggest carnivals in France.",
+          "I’m the great February festival of the French Riviera."
+        ],
+        "n": "Every year the Nice Carnival has a different theme. The floats are built over months by families of float-makers."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-dunkerque",
+        "categorie": "Fête",
+        "reponse": "Le carnaval de Dunkerque",
+        "alias": [
+          "Carnaval de Dunkerque"
+        ],
+        "indices": [
+          "Je suis né d’une fête offerte aux pêcheurs avant leur départ pour l’Islande.",
+          "Mes fêtards s’appellent les « carnavaleux ».",
+          "Ils se serrent en foule pour un « chahut » joyeux.",
+          "Les hommes s’y déguisent souvent en femmes, avec des parapluies.",
+          "Le maire jette des harengs fumés du balcon de l’hôtel de ville.",
+          "Je suis le grand carnaval du port le plus au nord de la France."
+        ],
+        "anecdote": "Les harengs lancés au carnaval sont emballés dans du plastique. Les attraper porte bonheur, et la foule se bouscule pour en avoir un."
+      },
+      "en": {
+        "c": "Festival",
+        "r": "The Dunkirk Carnival",
+        "a": [
+          "Dunkirk Carnival",
+          "Dunkerque Carnival"
+        ],
+        "i": [
+          "I began as a party for fishermen before they sailed for Iceland.",
+          "My revellers are called “carnavaleux”.",
+          "They squeeze together in a joyful crowd crush.",
+          "Men often dress up as women, carrying umbrellas.",
+          "The mayor throws smoked herrings from the town hall balcony.",
+          "I’m the great carnival of France’s northernmost port."
+        ],
+        "n": "The herrings thrown at the carnival are wrapped in plastic. Catching one brings good luck, and the crowd jostles to get one."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-binche",
+        "categorie": "Fête",
+        "reponse": "Le carnaval de Binche",
+        "alias": [
+          "Carnaval de Binche"
+        ],
+        "indices": [
+          "Je suis une petite ville de Belgique, dans le Hainaut.",
+          "L’UNESCO a reconnu mon carnaval comme patrimoine culturel immatériel.",
+          "Mes personnages s’appellent les Gilles.",
+          "Ils portent des sabots et une ceinture de grelots.",
+          "Ils dansent avec d’immenses chapeaux en plumes d’autruche.",
+          "Ils lancent des oranges à la foule."
+        ],
+        "anecdote": "Il ne faut jamais renvoyer une orange lancée par un Gille : c’est un cadeau. Les Gilles portent aussi un masque de cire le matin du Mardi gras."
+      },
+      "en": {
+        "c": "Festival",
+        "r": "The Carnival of Binche",
+        "a": [
+          "Binche Carnival",
+          "Carnival of Binche"
+        ],
+        "i": [
+          "I’m a small town in Belgium, in Hainaut.",
+          "UNESCO has recognised my carnival as intangible cultural heritage.",
+          "My characters are called the Gilles.",
+          "They wear clogs and a belt of bells.",
+          "They dance in huge ostrich-feather hats.",
+          "They throw oranges to the crowd."
+        ],
+        "n": "You must never throw back an orange given by a Gille: it’s a gift. The Gilles also wear wax masks on the morning of Shrove Tuesday."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-cologne",
+        "categorie": "Fête",
+        "reponse": "Le carnaval de Cologne",
+        "alias": [
+          "Carnaval de Cologne"
+        ],
+        "indices": [
+          "Ma saison commence le 11 novembre à 11 h 11.",
+          "Mon cri de fête est « Kölle Alaaf ! ».",
+          "Un jour, les femmes y coupent les cravates des hommes.",
+          "Des tonnes de bonbons sont lancées depuis mes chars.",
+          "Mon grand défilé a lieu le lundi avant Mardi gras.",
+          "Je suis le plus célèbre carnaval d’Allemagne, au bord du Rhin."
+        ],
+        "anecdote": "Le jeudi avant le carnaval, la « Weiberfastnacht », les femmes prennent le pouvoir : elles coupent les cravates des hommes qu’elles croisent."
+      },
+      "en": {
+        "c": "Festival",
+        "r": "The Cologne Carnival",
+        "a": [
+          "Cologne Carnival",
+          "Carnival of Cologne"
+        ],
+        "i": [
+          "My season starts on 11 November at 11:11.",
+          "My party cry is “Kölle Alaaf!”.",
+          "One day, women cut off men’s ties.",
+          "Tons of sweets are thrown from my floats.",
+          "My big parade is on the Monday before Shrove Tuesday.",
+          "I’m Germany’s most famous carnival, on the Rhine."
+        ],
+        "n": "On the Thursday before Carnival, “Weiberfastnacht”, women take over: they cut off the ties of any men they meet."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-nouvelle-orleans",
+        "categorie": "Fête",
+        "reponse": "Le Mardi gras de La Nouvelle-Orléans",
+        "alias": [
+          "Mardi gras de La Nouvelle-Orléans",
+          "La Nouvelle-Orléans",
+          "Mardi gras à La Nouvelle-Orléans"
+        ],
+        "indices": [
+          "Je me fête dans une ville fondée par des Français, aux États-Unis.",
+          "Mes couleurs sont le violet, le vert et l’or.",
+          "On y lance des colliers de perles depuis les chars.",
+          "On y mange un « king cake », cousin de la galette des rois.",
+          "Ma devise : « Laissez les bons temps rouler ».",
+          "Je suis le grand carnaval de Louisiane, la ville du jazz."
+        ],
+        "anecdote": "Les défilés sont organisés par des clubs appelés « krewes ». Le violet représente la justice, le vert la foi et l’or le pouvoir."
+      },
+      "en": {
+        "c": "Festival",
+        "r": "New Orleans Mardi Gras",
+        "a": [
+          "Mardi Gras in New Orleans",
+          "New Orleans"
+        ],
+        "i": [
+          "I’m celebrated in a US city founded by the French.",
+          "My colours are purple, green and gold.",
+          "Bead necklaces are thrown from the floats.",
+          "People eat “king cake”, a cousin of the French galette des rois.",
+          "My motto: “Laissez les bons temps rouler”.",
+          "I’m the great carnival of Louisiana, the city of jazz."
+        ],
+        "n": "The parades are run by clubs called “krewes”. Purple stands for justice, green for faith and gold for power."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-notting-hill",
+        "categorie": "Fête",
+        "reponse": "Le carnaval de Notting Hill",
+        "alias": [
+          "Carnaval de Notting Hill",
+          "Notting Hill"
+        ],
+        "indices": [
+          "Je suis né dans les années 1960.",
+          "J’ai été créé par la communauté venue des Caraïbes.",
+          "On y entend des steel drums, des tambours en métal.",
+          "D’énormes sound systems font danser la foule.",
+          "Je n’ai pas lieu en hiver, mais fin août.",
+          "Je suis le grand carnaval des rues de Londres."
+        ],
+        "anecdote": "C’est l’une des plus grandes fêtes de rue d’Europe : plus d’un million de personnes y viennent certaines années."
+      },
+      "en": {
+        "c": "Festival",
+        "r": "The Notting Hill Carnival",
+        "a": [
+          "Notting Hill Carnival",
+          "Notting Hill"
+        ],
+        "i": [
+          "I was born in the 1960s.",
+          "I was created by the Caribbean community.",
+          "You can hear steel drums there.",
+          "Huge sound systems get the crowd dancing.",
+          "I don’t take place in winter, but at the end of August.",
+          "I’m the great street carnival of London."
+        ],
+        "n": "It’s one of Europe’s biggest street festivals: over a million people attend in some years."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-quebec",
+        "categorie": "Fête",
+        "reponse": "Le carnaval de Québec",
+        "alias": [
+          "Carnaval de Québec",
+          "Le Carnaval de Québec"
+        ],
+        "indices": [
+          "Je suis l’un des plus grands carnavals d’hiver du monde.",
+          "On y fait des courses en canot sur un fleuve couvert de glace.",
+          "On y construit un palais de glace.",
+          "Les plus courageux y prennent des bains de neige.",
+          "Ma mascotte est un bonhomme de neige avec une ceinture fléchée.",
+          "Je suis la grande fête d’hiver d’une ville francophone du Canada."
+        ],
+        "anecdote": "Ma mascotte, Bonhomme Carnaval, existe depuis 1955. Il habite pendant la fête dans son palais de glace."
+      },
+      "en": {
+        "c": "Festival",
+        "r": "The Quebec Winter Carnival",
+        "a": [
+          "Quebec Winter Carnival",
+          "Quebec Carnival",
+          "Carnaval de Québec"
+        ],
+        "i": [
+          "I’m one of the biggest winter carnivals in the world.",
+          "There are canoe races on a river covered in ice.",
+          "An ice palace is built here.",
+          "The bravest take snow baths.",
+          "My mascot is a snowman with a colourful sash.",
+          "I’m the great winter festival of a French-speaking city in Canada."
+        ],
+        "n": "The mascot, Bonhomme Carnaval, has existed since 1955. During the festival, he lives in his ice palace."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-arlequin",
+        "categorie": "Personnage",
+        "reponse": "Arlequin",
+        "alias": [
+          "Arlequin",
+          "L’Arlequin"
+        ],
+        "indices": [
+          "Je viens de la commedia dell’arte italienne.",
+          "On dit que mes ancêtres venaient de Bergame.",
+          "Je suis un valet malin, farceur et toujours affamé.",
+          "Je porte un petit masque noir et une batte.",
+          "Mon costume est fait de losanges de toutes les couleurs.",
+          "Mon nom sert aussi à dire qu’un habit est très bariolé."
+        ],
+        "anecdote": "Une légende raconte que son costume était fait de bouts de tissu donnés par ses amis, car il était trop pauvre pour s’en acheter un."
+      },
+      "en": {
+        "c": "Character",
+        "r": "Harlequin",
+        "a": [
+          "Harlequin",
+          "Arlecchino"
+        ],
+        "i": [
+          "I come from Italian commedia dell’arte.",
+          "My ancestors are said to come from Bergamo.",
+          "I’m a clever, playful servant who’s always hungry.",
+          "I wear a small black mask and carry a slapstick.",
+          "My costume is made of diamonds of every colour.",
+          "My name now describes anything brightly patchworked."
+        ],
+        "n": "A legend says his costume was made from scraps of fabric given by his friends, because he was too poor to buy one."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-pierrot",
+        "categorie": "Personnage",
+        "reponse": "Pierrot",
+        "alias": [
+          "Pierrot",
+          "Le Pierrot"
+        ],
+        "indices": [
+          "Je suis né en Italie, mais je suis devenu très français.",
+          "Mon visage est blanc comme de la farine.",
+          "Une larme est souvent dessinée sous mon œil.",
+          "Je suis toujours amoureux, et toujours triste.",
+          "Mon costume est blanc avec de gros boutons noirs.",
+          "Dans une chanson, on m’emprunte une plume au clair de la lune."
+        ],
+        "anecdote": "Le mime Deburau a rendu Pierrot célèbre à Paris au XIXe siècle. Le film « Les Enfants du paradis » raconte son histoire."
+      },
+      "en": {
+        "c": "Character",
+        "r": "Pierrot",
+        "a": [
+          "Pierrot"
+        ],
+        "i": [
+          "I was born in Italy but became very French.",
+          "My face is white as flour.",
+          "A tear is often painted under my eye.",
+          "I’m always in love, and always sad.",
+          "My costume is white with big black buttons.",
+          "In an old French song, someone borrows my pen by the light of the moon."
+        ],
+        "n": "The mime Deburau made Pierrot famous in Paris in the 19th century. The film “Children of Paradise” tells his story."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-colombine",
+        "categorie": "Personnage",
+        "reponse": "Colombine",
+        "alias": [
+          "Colombine",
+          "Columbine"
+        ],
+        "indices": [
+          "Je viens de la commedia dell’arte.",
+          "Je suis une servante vive et rusée.",
+          "Mon nom veut dire « petite colombe ».",
+          "Je porte souvent un tablier et un petit masque.",
+          "Pierrot est amoureux de moi.",
+          "Mais c’est souvent Arlequin que je préfère."
+        ],
+        "anecdote": "Colombine est l’un des rares personnages féminins de la commedia dell’arte qui joue sans masque sur scène. Elle se moque volontiers des hommes qui la courtisent."
+      },
+      "en": {
+        "c": "Character",
+        "r": "Columbine",
+        "a": [
+          "Columbine",
+          "Colombina"
+        ],
+        "i": [
+          "I come from commedia dell’arte.",
+          "I’m a lively, cunning maid.",
+          "My name means “little dove”.",
+          "I often wear an apron and a small mask.",
+          "Pierrot is in love with me.",
+          "But Harlequin is often the one I prefer."
+        ],
+        "n": "Columbine is one of the few female commedia dell’arte characters who usually performed without a mask. She loves to tease the men who court her."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-confettis",
+        "categorie": "Objet",
+        "reponse": "Les confettis",
+        "alias": [
+          "Confettis",
+          "Confetti",
+          "Des confettis"
+        ],
+        "indices": [
+          "En italien, mon nom désignait d’abord des dragées.",
+          "Autrefois, on lançait des bonbons au lieu de papier.",
+          "Je suis fait de petits ronds de papier.",
+          "On me retrouve partout, même des semaines après la fête.",
+          "Je tombe en pluie sur les mariés et les vainqueurs.",
+          "On me lance en poignées pendant le carnaval."
+        ],
+        "anecdote": "À Nice, au XIXe siècle, on lançait encore des boulettes de plâtre ou des dragées. Les petits ronds de papier les ont remplacées car ils faisaient moins mal."
+      },
+      "en": {
+        "c": "Object",
+        "r": "Confetti",
+        "a": [
+          "Confetti"
+        ],
+        "i": [
+          "In Italian, my name first meant sugared almonds.",
+          "In the past, people threw sweets instead of paper.",
+          "I’m made of small paper circles.",
+          "I turn up everywhere, even weeks after the party.",
+          "I rain down on newlyweds and winners.",
+          "I’m thrown by the handful at carnival."
+        ],
+        "n": "In 19th-century Nice, people still threw plaster pellets or sugared almonds. Paper circles replaced them because they hurt less."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-samba",
+        "categorie": "Danse",
+        "reponse": "La samba",
+        "alias": [
+          "Samba"
+        ],
+        "indices": [
+          "Mes racines viennent d’Afrique.",
+          "Je suis née au Brésil, à la fin du XIXe siècle.",
+          "Mes instruments s’appellent surdo, pandeiro ou cuíca.",
+          "Mes « écoles » répètent toute l’année.",
+          "Je fais bouger les hanches très vite.",
+          "Je suis la danse du carnaval de Rio."
+        ],
+        "anecdote": "Les écoles de samba de Rio comptent plusieurs milliers de membres. Chacune défile sur un thème avec ses chars, ses danseurs et ses musiciens."
+      },
+      "en": {
+        "c": "Dance",
+        "r": "Samba",
+        "a": [
+          "The samba"
+        ],
+        "i": [
+          "My roots come from Africa.",
+          "I was born in Brazil in the late 19th century.",
+          "My instruments are called surdo, pandeiro or cuíca.",
+          "My “schools” rehearse all year round.",
+          "I make your hips move very fast.",
+          "I’m the dance of the Rio Carnival."
+        ],
+        "n": "Rio’s samba schools have several thousand members. Each parades on a theme with its floats, dancers and musicians."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-bal-masque",
+        "categorie": "Fête",
+        "reponse": "Le bal masqué",
+        "alias": [
+          "Bal masqué",
+          "Un bal masqué"
+        ],
+        "indices": [
+          "Verdi a écrit un opéra qui porte mon nom.",
+          "À Venise, j’avais lieu dans de grands palais.",
+          "Chez moi, on ne sait pas toujours avec qui on danse.",
+          "On y porte un loup sur les yeux.",
+          "À minuit, on enlève parfois son déguisement.",
+          "Je suis une soirée dansante où tout le monde cache son visage."
+        ],
+        "anecdote": "Le « loup » est un petit masque qui ne cache que les yeux. Son nom viendrait du fait qu’il faisait peur aux enfants."
+      },
+      "en": {
+        "c": "Party",
+        "r": "The masked ball",
+        "a": [
+          "Masked ball",
+          "Masquerade ball",
+          "Masquerade"
+        ],
+        "i": [
+          "Verdi wrote an opera named after me.",
+          "In Venice, I took place in grand palaces.",
+          "Here, you don’t always know who you’re dancing with.",
+          "People wear eye masks.",
+          "At midnight, the disguises sometimes come off.",
+          "I’m a dance party where everyone hides their face."
+        ],
+        "n": "In French, a small eye mask is called a “loup” (wolf). It may have got that name because it frightened children."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-char",
+        "categorie": "Objet",
+        "reponse": "Le char de carnaval",
+        "alias": [
+          "Char de carnaval",
+          "Char",
+          "Les chars"
+        ],
+        "indices": [
+          "Je suis parfois plus haut qu’une maison.",
+          "Je suis fabriqué pendant des mois en papier mâché.",
+          "Autrefois, des chevaux me tiraient.",
+          "Je porte des personnages géants et des danseurs.",
+          "J’avance très lentement au milieu de la foule.",
+          "Je suis un véhicule décoré qui défile pendant le carnaval."
+        ],
+        "anecdote": "Les plus grands chars de Rio mesurent plus de 10 mètres de haut. Certains bougent grâce à des moteurs cachés et des acrobates."
+      },
+      "en": {
+        "c": "Object",
+        "r": "The carnival float",
+        "a": [
+          "Carnival float",
+          "Float",
+          "Parade float"
+        ],
+        "i": [
+          "I’m sometimes taller than a house.",
+          "I’m built over months out of papier-mâché.",
+          "In the past, horses pulled me.",
+          "I carry giant figures and dancers.",
+          "I move very slowly through the crowd.",
+          "I’m a decorated vehicle in the carnival parade."
+        ],
+        "n": "The biggest floats in Rio are over 10 metres tall. Some move thanks to hidden motors and acrobats."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-bataille-fleurs",
+        "categorie": "Tradition",
+        "reponse": "La bataille de fleurs",
+        "alias": [
+          "Bataille de fleurs",
+          "Les batailles de fleurs"
+        ],
+        "indices": [
+          "Je suis née à Nice à la fin du XIXe siècle.",
+          "Je suis une bataille où personne n’est blessé.",
+          "Mes munitions poussent dans les champs de la Côte d’Azur.",
+          "On utilise du mimosa, des œillets ou des gerberas.",
+          "Des personnes sur des chars lancent leurs munitions au public.",
+          "Je suis un combat où l’on se lance des fleurs."
+        ],
+        "anecdote": "Pour une seule bataille de fleurs à Nice, on utilise plusieurs dizaines de milliers de fleurs, dont une grande partie est cultivée dans la région."
+      },
+      "en": {
+        "c": "Tradition",
+        "r": "The battle of flowers",
+        "a": [
+          "Battle of flowers",
+          "Flower battle"
+        ],
+        "i": [
+          "I was born in Nice in the late 19th century.",
+          "I’m a battle where nobody gets hurt.",
+          "My ammunition grows in the fields of the French Riviera.",
+          "Mimosa, carnations or gerberas are used.",
+          "People on floats throw their ammunition to the crowd.",
+          "I’m a fight where people throw flowers at each other."
+        ],
+        "n": "A single battle of flowers in Nice uses tens of thousands of flowers, many of them grown in the region."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-beignets",
+        "categorie": "Cuisine",
+        "reponse": "Les beignets de carnaval",
+        "alias": [
+          "Beignets de carnaval",
+          "Bugnes",
+          "Merveilles",
+          "Oreillettes",
+          "Les bugnes",
+          "Les merveilles",
+          "Les oreillettes"
+        ],
+        "indices": [
+          "On me mangeait pour finir les réserves de gras avant le carême.",
+          "À Lyon, on m’appelle bugne.",
+          "Dans le Sud-Ouest, je suis une merveille.",
+          "En Languedoc et en Provence, on m’appelle oreillette.",
+          "Je suis frit dans l’huile, puis saupoudré de sucre glace.",
+          "Je suis une pâtisserie dorée et croustillante de Mardi gras."
+        ],
+        "anecdote": "Pendant le carême, on évitait autrefois le gras, les œufs et le beurre. Mardi gras était le dernier jour pour en profiter, d’où ces beignets."
+      },
+      "en": {
+        "c": "Food",
+        "r": "Carnival fritters",
+        "a": [
+          "Fritters",
+          "Bugnes",
+          "Oreillettes",
+          "Merveilles"
+        ],
+        "i": [
+          "People ate me to use up fat before Lent.",
+          "In Lyon I’m called a bugne.",
+          "In south-west France I’m a merveille.",
+          "In Languedoc and Provence I’m called an oreillette.",
+          "I’m fried in oil, then dusted with icing sugar.",
+          "I’m a golden, crispy Shrove Tuesday pastry."
+        ],
+        "n": "During Lent, people used to avoid fat, eggs and butter. Shrove Tuesday was the last day to enjoy them, hence these fritters."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-roi-carnaval",
+        "categorie": "Tradition",
+        "reponse": "Le roi Carnaval",
+        "alias": [
+          "Roi Carnaval",
+          "Caramantran",
+          "Sa Majesté Carnaval",
+          "Le bonhomme Carnaval"
+        ],
+        "indices": [
+          "En Provence, on m’appelle Caramantran.",
+          "Je suis un grand pantin de paille ou de carton.",
+          "On m’accuse de tous les malheurs de l’année.",
+          "On me fait un faux procès à la fin de la fête.",
+          "Puis on me brûle ou on me jette à l’eau.",
+          "Je suis le roi de la fête, qui règne jusqu’au Mardi gras."
+        ],
+        "anecdote": "Brûler le roi Carnaval, c’est chasser l’hiver et les soucis de l’année passée. À Nice, il brûle sur un bûcher au bord de la mer."
+      },
+      "en": {
+        "c": "Tradition",
+        "r": "King Carnival",
+        "a": [
+          "King Carnival",
+          "Caramantran"
+        ],
+        "i": [
+          "In Provence, I’m called Caramantran.",
+          "I’m a big puppet made of straw or cardboard.",
+          "I’m blamed for all the year’s misfortunes.",
+          "I’m put on mock trial at the end of the festival.",
+          "Then I’m burned or thrown into the water.",
+          "I’m the king of the festival, reigning until Shrove Tuesday."
+        ],
+        "n": "Burning King Carnival means chasing away winter and the past year’s troubles. In Nice, he burns on a pyre by the sea."
+      }
+    },
+    {
+      "fr": {
+        "id": "carn27-serpentins",
+        "categorie": "Objet",
+        "reponse": "Les serpentins",
+        "alias": [
+          "Serpentins",
+          "Serpentin",
+          "Un serpentin"
+        ],
+        "indices": [
+          "Je suis une longue bande de papier enroulée.",
+          "Tu me lances d’un coup, et je me déroule en l’air.",
+          "Je finis souvent accroché aux cheveux et aux épaules.",
+          "Je suis souvent de toutes les couleurs.",
+          "On me lance aux fêtes, au carnaval et au Nouvel An.",
+          "Mon nom fait penser à un petit serpent."
+        ],
+        "anecdote": "On lance aussi des serpentins depuis les paquebots au moment du départ : les passagers et ceux restés sur le quai tiennent chacun un bout."
+      },
+      "en": {
+        "c": "Object",
+        "r": "Paper streamers",
+        "a": [
+          "Streamers",
+          "Streamer",
+          "Paper streamer"
+        ],
+        "i": [
+          "I’m a long strip of rolled-up paper.",
+          "You throw me, and I unroll in the air.",
+          "I often end up tangled in hair and on shoulders.",
+          "I often come in every colour.",
+          "I’m thrown at parties, carnivals and on New Year’s Eve.",
+          "My French name sounds like a little snake."
+        ],
+        "n": "Streamers are also thrown from ocean liners as they leave: passengers and people on the quay each hold one end."
+      }
+    }
+  ]
+};
+
+export const EVENEMENTS_SERVEUR: EvenementServeur[] = [
+  NOEL_2026 as unknown as EvenementServeur,
+  HIVER_2027 as unknown as EvenementServeur,
+  CARNAVAL_2027 as unknown as EvenementServeur,
+];
