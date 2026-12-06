@@ -3,6 +3,7 @@ import type { Mystere } from './mysteres';
 import type { MystereEn } from './mysteres_en';
 import { FICHIERS } from './imagesFichiers';
 import { NOUVELLES_DEFINITIONS } from './imagesNouvelles';
+import { imageLocale, imageMasquee, paquetActuel, revisionContenu } from './contenuServeur';
 
 /** [identifiant du fichier, catégorie FR, catégorie EN, [réponse, autres écritures, anecdote] en français, idem en anglais] */
 export type Definition = [string, string, string, [string, string[], string], [string, string[], string]];
@@ -153,11 +154,44 @@ export const EN_IMAGES: Record<string, MystereEn> = Object.fromEntries(
   [...DEFINITIONS, ...NOUVELLES_DEFINITIONS].map((d) => [`img-${d[0]}`, { c: d[2], r: d[4][0], a: d[4][1], i: SANS_INDICE, n: d[4][2] } as MystereEn]),
 );
 
-/** Le mode image n'apparaît que s'il y a assez d'images pour varier les parties. */
-export function imagesDisponibles(): boolean {
-  return IMAGES.length >= 5;
+let revisionImages = -1;
+let JOUABLES: ImageMystere[] = IMAGES;
+
+/**
+ * Images proposées au joueur : celles de l'appli et celles du serveur DÉJÀ téléchargées sur le téléphone, sans les masquées.
+ * Une image du serveur pas encore téléchargée n'est jamais proposée (le jeu marche hors ligne).
+ */
+export function imagesJouables(): ImageMystere[] {
+  if (revisionImages !== revisionContenu()) {
+    revisionImages = revisionContenu();
+    const ids = new Set(IMAGES.map((i) => i.mystere.id));
+    const duServeur: ImageMystere[] = [];
+    for (const i of paquetActuel().images) {
+      const uri = imageLocale(i.id);
+      if (!uri || ids.has(i.id)) continue;
+      duServeur.push({
+        mystere: { id: i.id, categorie: i.fr.categorie, reponse: i.fr.reponse, alias: i.fr.alias, indices: SANS_INDICE, anecdote: i.fr.anecdote },
+        source: { uri },
+      });
+    }
+    JOUABLES = [...IMAGES, ...duServeur].filter((i) => !imageMasquee(i.mystere.id));
+  }
+  return JOUABLES;
 }
 
+/** Le mode image n'apparaît que s'il y a assez d'images pour varier les parties. */
+export function imagesDisponibles(): boolean {
+  return imagesJouables().length >= 5;
+}
+
+/** Image par id, masquée comprise (partie en cours). */
 export function imageParId(id: string): ImageMystere | null {
-  return IMAGES.find((i) => i.mystere.id === id) ?? null;
+  return imagesJouables().find((i) => i.mystere.id === id) ?? IMAGES.find((i) => i.mystere.id === id) ?? null;
+}
+
+/** Crédits des photos venues du serveur (les autres sont dans imagesCredits.ts). */
+export function creditsImagesServeur(): { id: string; reponse: string; reponseEn: string; auteur: string; licence: string; lien: string }[] {
+  return paquetActuel()
+    .images.filter((i) => imageLocale(i.id))
+    .map((i) => ({ id: i.id, reponse: i.fr.reponse, reponseEn: i.en.reponse, ...i.credit }));
 }

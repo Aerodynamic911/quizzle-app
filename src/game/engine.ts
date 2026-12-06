@@ -1,5 +1,6 @@
 import { NOUVELLES } from '../data/enigmes';
 import { Mystere, MYSTERES } from '../data/mysteres';
+import { choixDuCalendrier, corrigee, enigmeDuPaquet, enigmeMasquee } from '../data/contenuServeur';
 import { filtrerPublic } from './public';
 import type { TrancheAge } from './preferences';
 
@@ -105,10 +106,47 @@ function melanger<T>(liste: T[], tour: number): T[] {
   return copie;
 }
 
-/** Mystère du jour : un par jour, choisi parmi les énigmes de la tranche d'âge, sans répétition avant d'avoir fait le tour. */
-export function mystereDuJour(cle: string, age: TrancheAge = 'tous'): Mystere {
-  const pool = filtrerPublic([...MYSTERES, ...NOUVELLES], age);
+/**
+ * Énigmes de l'ordre historique du mystère du jour : celles livrées avec l'appli, figées.
+ * Ne jamais y ajouter le contenu du serveur : l'ordre changerait et les joueurs des anciennes versions
+ * n'auraient plus le même mystère que les autres. Les nouveautés passent par le calendrier du serveur.
+ */
+const BASE_DU_JOUR: Mystere[] = [...MYSTERES, ...NOUVELLES];
+const basesParAge = new Map<TrancheAge, Mystere[]>();
+function baseDuJour(age: TrancheAge): Mystere[] {
+  let b = basesParAge.get(age);
+  if (!b) {
+    b = filtrerPublic(BASE_DU_JOUR, age);
+    basesParAge.set(age, b);
+  }
+  return b;
+}
+
+/** Ordre historique (celui des versions 1.0 à 1.4) : un par jour, parmi les énigmes de la tranche d'âge, sans répétition avant d'avoir fait le tour. */
+export function mystereHistorique(cle: string, age: TrancheAge = 'tous', decalage = 0): Mystere {
+  const pool = baseDuJour(age);
   const n = pool.length;
   const rang = Math.max(0, numeroDuJour(cle) - 1);
-  return melanger(pool, Math.floor(rang / n))[rang % n];
+  return melanger(pool, Math.floor(rang / n))[(rang + decalage) % n];
+}
+
+function enigmeConnue(id: string): Mystere | undefined {
+  return enigmeDuPaquet(id) ?? BASE_DU_JOUR.find((m) => m.id === id);
+}
+
+/**
+ * Mystère du jour. Le calendrier du serveur choisit l'énigme de certains jours ; les autres jours suivent l'ordre historique,
+ * identique pour toutes les versions de l'appli. Une énigme masquée n'est jamais proposée : une autre la remplace.
+ */
+export function mystereDuJour(cle: string, age: TrancheAge = 'tous'): Mystere {
+  const choix = choixDuCalendrier(cle, age);
+  const m = choix ? enigmeConnue(choix) : undefined;
+  if (m && !enigmeMasquee(m.id)) return corrigee(m);
+  // Masquée : on la remplace par une énigme du même tour, prise à mi-chemin, pour ne pas la revoir de sitôt.
+  const n = baseDuJour(age).length;
+  for (let k = 0; k < n; k++) {
+    const h = mystereHistorique(cle, age, k === 0 ? 0 : Math.floor(n / 2) + k - 1);
+    if (!enigmeMasquee(h.id)) return corrigee(h);
+  }
+  return corrigee(mystereHistorique(cle, age));
 }
