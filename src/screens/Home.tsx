@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { MAX_ESSAIS } from '../game/engine';
 import { PALIERS_JOURS, PALIERS_VICTOIRES, prochainPalier } from '../game/bonus';
@@ -93,13 +93,22 @@ export default function Home({
   const { height: hauteurEcran } = useWindowDimensions();
   const afficherAvis = avisVisible && hauteurEcran >= 800;
   // Petit écran : le bloc « Jouez entre amis » perd son titre et ses lignes d'état pour laisser de la place à la mascotte.
-  const compact = hauteurEcran < 760;
+  // Il passe aussi en compact si la mascotte n'a plus la place (Android avec grande police ou barres système hautes) :
+  // une fois activé, il le reste pour ne pas osciller (le compact libère de la place, qui le désactiverait).
+  const [manquePlace, setManquePlace] = useState(false);
+  const compact = hauteurEcran < 760 || manquePlace;
   const [statsOuvertes, setStatsOuvertes] = useState(false);
   // Infobulle ouverte en touchant la série ou les jokers.
   const [info, setInfo] = useState<'serie' | 'jokers' | null>(null);
   const [hauteurScene, setHauteurScene] = useState(0);
-  // La place restante après les puces (≈ 100 px avec leur libellé et les marges) revient à la mascotte.
-  const tailleMascotte = hauteurScene ? Math.max(48, Math.min(190, hauteurScene - 100)) : 190;
+  // Hauteur réelle des puces (elle varie avec la taille de police du téléphone).
+  const [hauteurPuces, setHauteurPuces] = useState(0);
+  // La place restante après les puces (leur hauteur mesurée + marges) revient à la mascotte.
+  const placeMascotte = hauteurScene && hauteurPuces ? hauteurScene - hauteurPuces - 30 : 190;
+  const tailleMascotte = Math.max(0, Math.min(190, placeMascotte));
+  useEffect(() => {
+    if (hauteurScene && hauteurPuces && placeMascotte < 90 && !manquePlace) setManquePlace(true);
+  }, [hauteurScene, hauteurPuces, placeMascotte, manquePlace]);
   const tauxVictoire = stats.parties > 0 ? Math.round((stats.victoires / stats.parties) * 100) : 0;
   const maxRep = Math.max(1, ...stats.repartition);
 
@@ -156,8 +165,9 @@ export default function Home({
 
       {/* Zone fixe (non défilante) : la mascotte rétrécit sur un petit écran pour que « Mystère du jour » et les stats restent visibles. */}
       <View style={styles.scene} onLayout={(e) => setHauteurScene(e.nativeEvent.layout.height)}>
-        <Mascotte taille={tailleMascotte} />
-        <View style={styles.puces}>
+        {/* Trop peu de place : on cache la mascotte plutôt que de laisser les puces passer sous les cartes. */}
+        {tailleMascotte >= 40 && <Mascotte taille={tailleMascotte} />}
+        <View style={styles.puces} onLayout={(e) => setHauteurPuces(e.nativeEvent.layout.height)}>
           <Puce icone="🔥" valeur={serieVictoires} libelle={tr('Série', 'Streak')} onPress={() => setInfo('serie')} />
           <Puce icone="✨" valeur={jokers} libelle={tr('Jokers', 'Jokers')} onPress={() => setInfo('jokers')} />
           <Puce icone="🃏" valeur={nbCartes} libelle={tr('Cartes', 'Cards')} onPress={onCollection} />
@@ -429,11 +439,13 @@ export default function Home({
 function Puce({ icone, valeur, libelle, onPress }: { icone: string; valeur: number | string; libelle: string; onPress: () => void }) {
   return (
     <TouchableOpacity style={styles.puce} onPress={onPress} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel={`${libelle} ${valeur}`}>
-      <Text style={styles.puceTexte}>
+      <Text style={styles.puceTexte} maxFontSizeMultiplier={1.3}>
         {icone}
         {valeur !== '' ? ` ${valeur}` : ''}
       </Text>
-      <Text style={styles.puceLibelle}>{libelle}</Text>
+      <Text style={styles.puceLibelle} maxFontSizeMultiplier={1.3}>
+        {libelle}
+      </Text>
     </TouchableOpacity>
   );
 }
@@ -530,7 +542,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(181,140,255,0.6)',
   },
   rubanTexte: { color: '#E4D9FF', fontSize: 12, fontWeight: '800', letterSpacing: 3 },
-  scene: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 8 },
+  scene: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 8, overflow: 'hidden' },
   puces: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 14 },
   puce: {
     backgroundColor: 'rgba(26,31,58,0.82)',
