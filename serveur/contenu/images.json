@@ -1,1 +1,1263 @@
-[]
+[
+ {
+  "id": "img-atomium",
+  "url": "https://images.occitangames.com/img-atomium.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "L’Atomium",
+   "alias": [
+    "Atomium"
+   ],
+   "anecdote": "L’Atomium a été construit à Bruxelles pour l’Exposition universelle de 1958. Il représente un cristal de fer agrandi 165 milliards de fois."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "The Atomium",
+   "alias": [
+    "Atomium"
+   ],
+   "anecdote": "The Atomium was built in Brussels for the 1958 World’s Fair. It shows an iron crystal magnified 165 billion times."
+  },
+  "credit": {
+   "auteur": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Atomium,_Bruselas,_B%C3%A9lgica,_2021-12-15,_DD_148-150_HDR.jpg"
+  }
+ },
+ {
+  "id": "img-tower-bridge",
+  "url": "https://images.occitangames.com/img-tower-bridge.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "Le Tower Bridge",
+   "alias": [
+    "Tower Bridge",
+    "Pont de la Tour"
+   ],
+   "anecdote": "Le Tower Bridge enjambe la Tamise à Londres depuis 1894. Son tablier central se lève pour laisser passer les grands bateaux."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "Tower Bridge",
+   "alias": [
+    "Tower Bridge"
+   ],
+   "anecdote": "Tower Bridge has crossed the Thames in London since 1894. Its central deck lifts to let tall ships through."
+  },
+  "credit": {
+   "auteur": "Diliff",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Dusk_Feb_2006.jpg"
+  }
+ },
+ {
+  "id": "img-arc-de-triomphe",
+  "url": "https://images.occitangames.com/img-arc-de-triomphe.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "L’Arc de triomphe",
+   "alias": [
+    "Arc de triomphe",
+    "Arc de Triomphe de l’Étoile",
+    "L’Arc de Triomphe"
+   ],
+   "anecdote": "Napoléon a commandé l’Arc de triomphe en 1806 pour honorer ses armées. La tombe du Soldat inconnu se trouve sous l’arche depuis 1921."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "The Arc de Triomphe",
+   "alias": [
+    "Arc de Triomphe",
+    "Triumphal Arch"
+   ],
+   "anecdote": "Napoleon ordered the Arc de Triomphe in 1806 to honour his armies. The Tomb of the Unknown Soldier has lain beneath it since 1921."
+  },
+  "credit": {
+   "auteur": "Wilfredo Rodríguez (Wilfredor)",
+   "licence": "CC0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_de_l%27%C3%89toile_at_night_vertical_fix.jpg"
+  }
+ },
+ {
+  "id": "img-notre-dame-paris",
+  "url": "https://images.occitangames.com/img-notre-dame-paris.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "Notre-Dame de Paris",
+   "alias": [
+    "Notre-Dame",
+    "Cathédrale Notre-Dame",
+    "Notre Dame de Paris"
+   ],
+   "anecdote": "La construction de Notre-Dame a commencé en 1163. Après l’incendie de 2019, la cathédrale a rouvert ses portes en décembre 2024."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "Notre-Dame de Paris",
+   "alias": [
+    "Notre-Dame",
+    "Notre Dame",
+    "Notre-Dame Cathedral"
+   ],
+   "anecdote": "Building work on Notre-Dame began in 1163. After the 2019 fire, the cathedral reopened in December 2024."
+  },
+  "credit": {
+   "auteur": "Benh LIEU SONG",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Notre_Dame_Paris_front_facade_lower.jpg"
+  }
+ },
+ {
+  "id": "img-neuschwanstein",
+  "url": "https://images.occitangames.com/img-neuschwanstein.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "Le château de Neuschwanstein",
+   "alias": [
+    "Neuschwanstein",
+    "Château de Neuschwanstein"
+   ],
+   "anecdote": "Le roi Louis II de Bavière a fait construire ce château de conte de fées au XIXe siècle. Il aurait inspiré le château de La Belle au bois dormant de Disney."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "Neuschwanstein Castle",
+   "alias": [
+    "Neuschwanstein"
+   ],
+   "anecdote": "King Ludwig II of Bavaria built this fairy-tale castle in the 19th century. It is said to have inspired Disney’s Sleeping Beauty castle."
+  },
+  "credit": {
+   "auteur": "Wilfredo Rodríguez (Wilfredor)",
+   "licence": "CC0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_2024-02.jpg"
+  }
+ },
+ {
+  "id": "img-saint-basile",
+  "url": "https://images.occitangames.com/img-saint-basile.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "La cathédrale Saint-Basile",
+   "alias": [
+    "Saint-Basile",
+    "Cathédrale Saint-Basile-le-Bienheureux",
+    "Basilique Saint-Basile"
+   ],
+   "anecdote": "La cathédrale Saint-Basile se dresse sur la place Rouge, à Moscou, depuis le XVIe siècle. Ses bulbes colorés en font l’un des monuments les plus reconnaissables de Russie."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "St Basil’s Cathedral",
+   "alias": [
+    "Saint Basil’s Cathedral",
+    "St. Basil's Cathedral",
+    "St Basil's"
+   ],
+   "anecdote": "St Basil’s Cathedral has stood on Red Square in Moscow since the 16th century. Its colourful onion domes make it one of Russia’s best-known sights."
+  },
+  "credit": {
+   "auteur": "Юрий Д.К.",
+   "licence": "CC BY 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Moscow_-_2025_-_Daytime_view_of_St._Basil%27s_Cathedral_from_Vasilyevsky_Spusk.jpg"
+  }
+ },
+ {
+  "id": "img-pont-du-gard",
+  "url": "https://images.occitangames.com/img-pont-du-gard.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "Le pont du Gard",
+   "alias": [
+    "Pont du Gard"
+   ],
+   "anecdote": "Le pont du Gard est un aqueduc romain construit au Ier siècle, en Occitanie. Avec près de 49 mètres de haut, c’est le plus haut pont-aqueduc romain connu."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "The Pont du Gard",
+   "alias": [
+    "Pont du Gard"
+   ],
+   "anecdote": "The Pont du Gard is a 1st-century Roman aqueduct in southern France. Almost 49 metres high, it is the tallest known Roman aqueduct bridge."
+  },
+  "credit": {
+   "auteur": "Benh LIEU SONG (Flickr)",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg"
+  }
+ },
+ {
+  "id": "img-chambord",
+  "url": "https://images.occitangames.com/img-chambord.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "Le château de Chambord",
+   "alias": [
+    "Chambord",
+    "Château de Chambord"
+   ],
+   "anecdote": "François Ier a fait construire Chambord à partir de 1519. Son célèbre escalier à double révolution permet à deux personnes de monter sans jamais se croiser."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "The Château de Chambord",
+   "alias": [
+    "Chambord",
+    "Chambord Castle"
+   ],
+   "anecdote": "Francis I began building Chambord in 1519. Its famous double-helix staircase lets two people climb without ever meeting."
+  },
+  "credit": {
+   "auteur": "Benh LIEU SONG",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Chambord_Castle_Northwest_facade.jpg"
+  }
+ },
+ {
+  "id": "img-mont-rushmore",
+  "url": "https://images.occitangames.com/img-mont-rushmore.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "Le mont Rushmore",
+   "alias": [
+    "Mont Rushmore",
+    "Mount Rushmore"
+   ],
+   "anecdote": "Les visages de quatre présidents américains sont sculptés dans la roche du mont Rushmore : Washington, Jefferson, Theodore Roosevelt et Lincoln. Chaque tête mesure environ 18 mètres."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "Mount Rushmore",
+   "alias": [
+    "Mount Rushmore",
+    "Rushmore"
+   ],
+   "anecdote": "The faces of four US presidents are carved into Mount Rushmore: Washington, Jefferson, Theodore Roosevelt and Lincoln. Each head is about 18 metres tall."
+  },
+  "credit": {
+   "auteur": "Thomas Wolf, www.foto-tw.de",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view.jpg"
+  }
+ },
+ {
+  "id": "img-burj-khalifa",
+  "url": "https://images.occitangames.com/img-burj-khalifa.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "La Burj Khalifa",
+   "alias": [
+    "Burj Khalifa",
+    "Le Burj Khalifa"
+   ],
+   "anecdote": "Inaugurée en 2010 à Dubaï, la Burj Khalifa mesure 828 mètres. C’est la plus haute tour du monde."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "The Burj Khalifa",
+   "alias": [
+    "Burj Khalifa"
+   ],
+   "anecdote": "Opened in Dubai in 2010, the Burj Khalifa stands 828 metres tall. It is the world’s tallest building."
+  },
+  "credit": {
+   "auteur": "Aheilner",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Burj_dubai_3.11.08.jpg"
+  }
+ },
+ {
+  "id": "img-empire-state-building",
+  "url": "https://images.occitangames.com/img-empire-state-building.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "L’Empire State Building",
+   "alias": [
+    "Empire State Building"
+   ],
+   "anecdote": "L’Empire State Building, à New York, a été construit en à peine plus d’un an et inauguré en 1931. Dans le film « King Kong », le gorille géant grimpe à son sommet."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "The Empire State Building",
+   "alias": [
+    "Empire State Building",
+    "Empire State"
+   ],
+   "anecdote": "New York’s Empire State Building was built in just over a year and opened in 1931. In “King Kong”, the giant ape climbs to its top."
+  },
+  "credit": {
+   "auteur": "Dllu",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu.jpg"
+  }
+ },
+ {
+  "id": "img-fontaine-trevi",
+  "url": "https://images.occitangames.com/img-fontaine-trevi.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "La fontaine de Trevi",
+   "alias": [
+    "Fontaine de Trevi",
+    "Trevi"
+   ],
+   "anecdote": "La fontaine de Trevi est la plus célèbre de Rome. La tradition veut qu’on y lance une pièce par-dessus l’épaule pour être sûr de revenir dans la ville."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "The Trevi Fountain",
+   "alias": [
+    "Trevi Fountain",
+    "Trevi"
+   ],
+   "anecdote": "The Trevi Fountain is Rome’s most famous fountain. Tradition says that throwing a coin over your shoulder into it ensures you will return to the city."
+  },
+  "credit": {
+   "auteur": "Wilfredo Rodríguez (Wilfredor)",
+   "licence": "CC0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome.jpg"
+  }
+ },
+ {
+  "id": "img-moulin-rouge",
+  "url": "https://images.occitangames.com/img-moulin-rouge.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "Le Moulin-Rouge",
+   "alias": [
+    "Moulin Rouge",
+    "Moulin-Rouge"
+   ],
+   "anecdote": "Le Moulin-Rouge a ouvert en 1889 à Paris, au pied de Montmartre. C’est le cabaret qui a rendu célèbre le french cancan."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "The Moulin Rouge",
+   "alias": [
+    "Moulin Rouge"
+   ],
+   "anecdote": "The Moulin Rouge opened in Paris in 1889, at the foot of Montmartre. It is the cabaret that made the French cancan famous."
+  },
+  "credit": {
+   "auteur": "Willem van de Poll",
+   "licence": "CC0",
+   "lien": "https://commons.wikimedia.org/wiki/File:De_Moulin_Rouge_in_Parijs_bij_avond,_Bestanddeelnr_254-5695.jpg"
+  }
+ },
+ {
+  "id": "img-ponte-vecchio",
+  "url": "https://images.occitangames.com/img-ponte-vecchio.jpg",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "Le Ponte Vecchio",
+   "alias": [
+    "Ponte Vecchio",
+    "Pont Vieux de Florence"
+   ],
+   "anecdote": "Le Ponte Vecchio, à Florence, est couvert de boutiques depuis le Moyen Âge. Aujourd’hui, ce sont surtout des bijoutiers."
+  },
+  "en": {
+   "categorie": "Landmark",
+   "reponse": "The Ponte Vecchio",
+   "alias": [
+    "Ponte Vecchio",
+    "Old Bridge Florence"
+   ],
+   "anecdote": "Florence’s Ponte Vecchio has been lined with shops since the Middle Ages. Today they are mostly jewellers."
+  },
+  "credit": {
+   "auteur": "Martin Falbisoner",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_at_dusk_1.JPG"
+  }
+ },
+ {
+  "id": "img-toucan",
+  "url": "https://images.occitangames.com/img-toucan.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le toucan",
+   "alias": [
+    "Toucan",
+    "Toucan toco"
+   ],
+   "anecdote": "Le bec du toucan est énorme mais très léger, car il est creux à l’intérieur. Il l’aide aussi à évacuer la chaleur de son corps."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The toucan",
+   "alias": [
+    "Toucan",
+    "Toco toucan"
+   ],
+   "anecdote": "A toucan’s bill is huge but very light, because it is hollow inside. It also helps the bird release body heat."
+  },
+  "credit": {
+   "auteur": "Giles Laurent",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg"
+  }
+ },
+ {
+  "id": "img-ara",
+  "url": "https://images.occitangames.com/img-ara.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "L’ara",
+   "alias": [
+    "Ara",
+    "Ara rouge",
+    "Perroquet",
+    "Le perroquet"
+   ],
+   "anecdote": "Les aras sont de grands perroquets d’Amérique du Sud. Ils peuvent vivre plus de 50 ans et restent souvent avec le même partenaire toute leur vie."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The macaw",
+   "alias": [
+    "Macaw",
+    "Scarlet macaw",
+    "Parrot"
+   ],
+   "anecdote": "Macaws are large South American parrots. They can live over 50 years and often stay with the same partner for life."
+  },
+  "credit": {
+   "auteur": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_cyanopterus)_Copan.jpg"
+  }
+ },
+ {
+  "id": "img-hippopotame",
+  "url": "https://images.occitangames.com/img-hippopotame.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "L’hippopotame",
+   "alias": [
+    "Hippopotame",
+    "Hippo"
+   ],
+   "anecdote": "Malgré son poids, l’hippopotame peut courir à plus de 30 km/h sur une courte distance. Il passe ses journées dans l’eau pour se protéger du soleil."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The hippopotamus",
+   "alias": [
+    "Hippopotamus",
+    "Hippo"
+   ],
+   "anecdote": "Despite its weight, a hippo can run at over 30 km/h over short distances. It spends its days in the water to protect itself from the sun."
+  },
+  "credit": {
+   "auteur": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Hipop%C3%B3tamo_(Hippopotamus_amphibius),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_82.jpg"
+  }
+ },
+ {
+  "id": "img-gorille",
+  "url": "https://images.occitangames.com/img-gorille.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le gorille",
+   "alias": [
+    "Gorille",
+    "Gorille des montagnes"
+   ],
+   "anecdote": "Le gorille est le plus grand des singes. Il est surtout végétarien et partage environ 98 % de ses gènes avec l’être humain."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The gorilla",
+   "alias": [
+    "Gorilla",
+    "Mountain gorilla"
+   ],
+   "anecdote": "The gorilla is the largest of the apes. It is mostly vegetarian and shares about 98% of its genes with humans."
+  },
+  "credit": {
+   "auteur": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Mountain_gorilla_(Gorilla_beringei_beringei)_yawn.jpg"
+  }
+ },
+ {
+  "id": "img-crocodile",
+  "url": "https://images.occitangames.com/img-crocodile.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le crocodile",
+   "alias": [
+    "Crocodile",
+    "Crocodile du Nil"
+   ],
+   "anecdote": "Le crocodile existe depuis l’époque des dinosaures. Il peut rester plus d’une heure sous l’eau sans respirer."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The crocodile",
+   "alias": [
+    "Crocodile",
+    "Nile crocodile"
+   ],
+   "anecdote": "Crocodiles have been around since the age of the dinosaurs. They can stay underwater for over an hour without breathing."
+  },
+  "credit": {
+   "auteur": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Cocodrilo_del_Nilo_(Crocodylus_niloticus),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_86.jpg"
+  }
+ },
+ {
+  "id": "img-ecureuil-roux",
+  "url": "https://images.occitangames.com/img-ecureuil-roux.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "L’écureuil roux",
+   "alias": [
+    "Écureuil roux",
+    "Écureuil",
+    "Ecureuil"
+   ],
+   "anecdote": "L’écureuil roux cache des réserves de graines pour l’hiver et en oublie une partie. Il aide ainsi les forêts à repousser."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The red squirrel",
+   "alias": [
+    "Red squirrel",
+    "Squirrel"
+   ],
+   "anecdote": "The red squirrel hides stores of seeds for winter and forgets some of them. In doing so, it helps forests regrow."
+  },
+  "credit": {
+   "auteur": "Peter Trimming",
+   "licence": "CC BY 2.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg"
+  }
+ },
+ {
+  "id": "img-herisson",
+  "url": "https://images.occitangames.com/img-herisson.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le hérisson",
+   "alias": [
+    "Hérisson",
+    "Herisson"
+   ],
+   "anecdote": "Un hérisson porte entre 5 000 et 7 000 piquants. Il se roule en boule pour se protéger et hiberne tout l’hiver."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The hedgehog",
+   "alias": [
+    "Hedgehog"
+   ],
+   "anecdote": "A hedgehog has between 5,000 and 7,000 spines. It curls into a ball to protect itself and hibernates all winter."
+  },
+  "credit": {
+   "auteur": "Hrald",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:West_European_Hedgehog_(Erinaceus_europaeus)1.jpg"
+  }
+ },
+ {
+  "id": "img-renard-roux",
+  "url": "https://images.occitangames.com/img-renard-roux.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le renard roux",
+   "alias": [
+    "Renard roux",
+    "Renard"
+   ],
+   "anecdote": "Le renard roux entend un mulot gratter sous la neige. Il bondit alors en l’air et retombe tête la première pour l’attraper."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The red fox",
+   "alias": [
+    "Red fox",
+    "Fox"
+   ],
+   "anecdote": "A red fox can hear a vole scratching under the snow. It then leaps into the air and dives head first to catch it."
+  },
+  "credit": {
+   "auteur": "Gregory \"Slobirdr\" Smith",
+   "licence": "CC BY-SA 2.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Alaska_Red_Fox_(Vulpes_vulpes).jpg"
+  }
+ },
+ {
+  "id": "img-chameau",
+  "url": "https://images.occitangames.com/img-chameau.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le chameau",
+   "alias": [
+    "Chameau",
+    "Chameau de Bactriane"
+   ],
+   "anecdote": "Le chameau a deux bosses, le dromadaire une seule. Ces bosses contiennent de la graisse, pas de l’eau."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The camel",
+   "alias": [
+    "Camel",
+    "Bactrian camel"
+   ],
+   "anecdote": "Camels have two humps, dromedaries just one. The humps hold fat, not water."
+  },
+  "credit": {
+   "auteur": "Alexandr frolov",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Camelus_bactrianus_in_western_Mongolia_06.jpg"
+  }
+ },
+ {
+  "id": "img-paresseux",
+  "url": "https://images.occitangames.com/img-paresseux.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le paresseux",
+   "alias": [
+    "Paresseux",
+    "Paresseux à trois doigts"
+   ],
+   "anecdote": "Le paresseux bouge si lentement que des algues poussent dans son pelage. Il ne descend de son arbre qu’environ une fois par semaine."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The sloth",
+   "alias": [
+    "Sloth",
+    "Three-toed sloth"
+   ],
+   "anecdote": "The sloth moves so slowly that algae grow in its fur. It only climbs down from its tree about once a week."
+  },
+  "credit": {
+   "auteur": "Charles J. Sharp",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Brown-throated_three-toed_sloth_female.JPG"
+  }
+ },
+ {
+  "id": "img-axolotl",
+  "url": "https://images.occitangames.com/img-axolotl.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "L’axolotl",
+   "alias": [
+    "Axolotl"
+   ],
+   "anecdote": "L’axolotl est une salamandre du Mexique qui garde toute sa vie l’apparence d’un bébé. Il peut faire repousser une patte perdue."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The axolotl",
+   "alias": [
+    "Axolotl"
+   ],
+   "anecdote": "The axolotl is a Mexican salamander that keeps a baby-like look all its life. It can regrow a lost leg."
+  },
+  "credit": {
+   "auteur": "Kristof Magnusson",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Axolotl_Ambystoma_mexicanum_Aquarium_Zoo_Berlin,_2007.jpg"
+  }
+ },
+ {
+  "id": "img-morse",
+  "url": "https://images.occitangames.com/img-morse.jpg",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le morse",
+   "alias": [
+    "Morse"
+   ],
+   "anecdote": "Le morse utilise ses longues défenses pour se hisser sur la glace. Elles peuvent mesurer près d’un mètre chez les mâles."
+  },
+  "en": {
+   "categorie": "Animal",
+   "reponse": "The walrus",
+   "alias": [
+    "Walrus"
+   ],
+   "anecdote": "The walrus uses its long tusks to haul itself onto the ice. In males they can be nearly a metre long."
+  },
+  "credit": {
+   "auteur": "AWeith",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Walrus_(Odobenus_rosmarus)_on_Svalbard.jpg"
+  }
+ },
+ {
+  "id": "img-la-cene",
+  "url": "https://images.occitangames.com/img-la-cene.jpg",
+  "fr": {
+   "categorie": "Œuvre",
+   "reponse": "La Cène",
+   "alias": [
+    "Cène",
+    "La Cène de Léonard de Vinci",
+    "Le Dernier Repas"
+   ],
+   "anecdote": "Léonard de Vinci a peint La Cène sur un mur de Milan à la fin du XVe siècle. Il a utilisé une technique expérimentale qui a fait vite s’abîmer la peinture."
+  },
+  "en": {
+   "categorie": "Artwork",
+   "reponse": "The Last Supper",
+   "alias": [
+    "Last Supper"
+   ],
+   "anecdote": "Leonardo da Vinci painted The Last Supper on a wall in Milan in the late 15th century. His experimental technique made the paint deteriorate quickly."
+  },
+  "credit": {
+   "auteur": "Leonardo da Vinci",
+   "licence": "Public domain",
+   "lien": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg"
+  }
+ },
+ {
+  "id": "img-glaneuses",
+  "url": "https://images.occitangames.com/img-glaneuses.jpg",
+  "fr": {
+   "categorie": "Œuvre",
+   "reponse": "Des glaneuses",
+   "alias": [
+    "Les Glaneuses",
+    "Glaneuses"
+   ],
+   "anecdote": "Jean-François Millet a peint « Des glaneuses » en 1857. On y voit trois paysannes qui ramassent les épis oubliés après la moisson. Le tableau est au musée d’Orsay."
+  },
+  "en": {
+   "categorie": "Artwork",
+   "reponse": "The Gleaners",
+   "alias": [
+    "Gleaners",
+    "Des glaneuses"
+   ],
+   "anecdote": "Jean-François Millet painted “The Gleaners” in 1857. It shows three peasant women picking up ears of wheat left after the harvest. It hangs in the Musée d’Orsay."
+  },
+  "credit": {
+   "auteur": "Jean-François Millet",
+   "licence": "Public domain",
+   "lien": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg"
+  }
+ },
+ {
+  "id": "img-dejeuner-herbe",
+  "url": "https://images.occitangames.com/img-dejeuner-herbe.jpg",
+  "fr": {
+   "categorie": "Œuvre",
+   "reponse": "Le Déjeuner sur l’herbe",
+   "alias": [
+    "Déjeuner sur l’herbe",
+    "Le Déjeuner sur l'herbe"
+   ],
+   "anecdote": "Édouard Manet a fait scandale en 1863 avec ce tableau, refusé au Salon officiel. Le public était choqué de voir une femme nue pique-niquer avec des hommes habillés."
+  },
+  "en": {
+   "categorie": "Artwork",
+   "reponse": "The Luncheon on the Grass",
+   "alias": [
+    "Luncheon on the Grass",
+    "Le Déjeuner sur l'herbe"
+   ],
+   "anecdote": "Édouard Manet caused a scandal in 1863 with this painting, rejected by the official Salon. The public was shocked by a nude woman picnicking with clothed men."
+  },
+  "credit": {
+   "auteur": "Édouard Manet",
+   "licence": "Public domain",
+   "lien": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg"
+  }
+ },
+ {
+  "id": "img-creation-adam",
+  "url": "https://images.occitangames.com/img-creation-adam.jpg",
+  "fr": {
+   "categorie": "Œuvre",
+   "reponse": "La Création d’Adam",
+   "alias": [
+    "Création d’Adam",
+    "La Création d'Adam"
+   ],
+   "anecdote": "Michel-Ange a peint cette scène au plafond de la chapelle Sixtine, au Vatican, vers 1511. Les doigts de Dieu et d’Adam qui se frôlent sont devenus une image célèbre dans le monde entier."
+  },
+  "en": {
+   "categorie": "Artwork",
+   "reponse": "The Creation of Adam",
+   "alias": [
+    "Creation of Adam"
+   ],
+   "anecdote": "Michelangelo painted this scene on the Sistine Chapel ceiling in the Vatican around 1511. The almost-touching fingers of God and Adam have become famous worldwide."
+  },
+  "credit": {
+   "auteur": "Michelangelo",
+   "licence": "Public domain",
+   "lien": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg"
+  }
+ },
+ {
+  "id": "img-american-gothic",
+  "url": "https://images.occitangames.com/img-american-gothic.jpg",
+  "fr": {
+   "categorie": "Œuvre",
+   "reponse": "American Gothic",
+   "alias": [
+    "American gothic"
+   ],
+   "anecdote": "Grant Wood a peint ce tableau en 1930. Les deux modèles étaient sa sœur et son dentiste. Il est souvent parodié."
+  },
+  "en": {
+   "categorie": "Artwork",
+   "reponse": "American Gothic",
+   "alias": [
+    "American gothic"
+   ],
+   "anecdote": "Grant Wood painted this in 1930. The two models were his sister and his dentist. It is one of the most parodied paintings."
+  },
+  "credit": {
+   "auteur": "Grant Wood",
+   "licence": "Public domain",
+   "lien": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg"
+  }
+ },
+ {
+  "id": "img-bal-moulin-galette",
+  "url": "https://images.occitangames.com/img-bal-moulin-galette.jpg",
+  "fr": {
+   "categorie": "Œuvre",
+   "reponse": "Bal du moulin de la Galette",
+   "alias": [
+    "Le Bal du moulin de la Galette",
+    "Moulin de la Galette"
+   ],
+   "anecdote": "Auguste Renoir a peint ce bal populaire de Montmartre en 1876. Il a transporté sa grande toile sur place pour peindre en plein air."
+  },
+  "en": {
+   "categorie": "Artwork",
+   "reponse": "Dance at Le Moulin de la Galette",
+   "alias": [
+    "Bal du moulin de la Galette",
+    "Moulin de la Galette"
+   ],
+   "anecdote": "Auguste Renoir painted this popular Montmartre dance in 1876. He carried his large canvas to the spot to paint outdoors."
+  },
+  "credit": {
+   "auteur": "Pierre-Auguste Renoir",
+   "licence": "Public domain",
+   "lien": "https://commons.wikimedia.org/wiki/File:Renoir,_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette,_1876.jpg"
+  }
+ },
+ {
+  "id": "img-impression-soleil-levant",
+  "url": "https://images.occitangames.com/img-impression-soleil-levant.jpg",
+  "fr": {
+   "categorie": "Œuvre",
+   "reponse": "Impression, soleil levant",
+   "alias": [
+    "Impression soleil levant",
+    "Impression"
+   ],
+   "anecdote": "Claude Monet a peint le port du Havre en 1872. Le titre de ce tableau a donné son nom à tout un mouvement : l’impressionnisme."
+  },
+  "en": {
+   "categorie": "Artwork",
+   "reponse": "Impression, Sunrise",
+   "alias": [
+    "Impression Sunrise",
+    "Impression"
+   ],
+   "anecdote": "Claude Monet painted the port of Le Havre in 1872. The painting’s title gave its name to a whole movement: Impressionism."
+  },
+  "credit": {
+   "auteur": "Claude Monet",
+   "licence": "Public domain",
+   "lien": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg"
+  }
+ },
+ {
+  "id": "img-tour-de-babel",
+  "url": "https://images.occitangames.com/img-tour-de-babel.jpg",
+  "fr": {
+   "categorie": "Œuvre",
+   "reponse": "La Tour de Babel",
+   "alias": [
+    "Tour de Babel"
+   ],
+   "anecdote": "Pieter Bruegel l’Ancien a peint cette tour géante en 1563. Elle illustre l’histoire biblique des hommes qui voulaient construire une tour jusqu’au ciel."
+  },
+  "en": {
+   "categorie": "Artwork",
+   "reponse": "The Tower of Babel",
+   "alias": [
+    "Tower of Babel"
+   ],
+   "anecdote": "Pieter Bruegel the Elder painted this giant tower in 1563. It shows the Bible story of people trying to build a tower up to heaven."
+  },
+  "credit": {
+   "auteur": "Pieter Bruegel the Elder",
+   "licence": "Public domain",
+   "lien": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg"
+  }
+ },
+ {
+  "id": "img-sacre-napoleon",
+  "url": "https://images.occitangames.com/img-sacre-napoleon.jpg",
+  "fr": {
+   "categorie": "Œuvre",
+   "reponse": "Le Sacre de Napoléon",
+   "alias": [
+    "Sacre de Napoléon",
+    "Le Sacre de Napoléon Ier"
+   ],
+   "anecdote": "Jacques-Louis David a peint le sacre de 1804 sur une toile de près de 10 mètres de large. On y voit Napoléon couronner lui-même Joséphine."
+  },
+  "en": {
+   "categorie": "Artwork",
+   "reponse": "The Coronation of Napoleon",
+   "alias": [
+    "Coronation of Napoleon"
+   ],
+   "anecdote": "Jacques-Louis David painted the 1804 coronation on a canvas almost 10 metres wide. It shows Napoleon crowning Joséphine himself."
+  },
+  "credit": {
+   "auteur": "Jacques-Louis David / Georges Rouget",
+   "licence": "Public domain",
+   "lien": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Coronation_of_Napoleon_(1805-1807).jpg"
+  }
+ },
+ {
+  "id": "img-dame-licorne",
+  "url": "https://images.occitangames.com/img-dame-licorne.jpg",
+  "fr": {
+   "categorie": "Œuvre",
+   "reponse": "La Dame à la licorne",
+   "alias": [
+    "Dame à la licorne",
+    "Tapisserie de la Dame à la licorne"
+   ],
+   "anecdote": "Cette série de six tapisseries de la fin du Moyen Âge est exposée au musée de Cluny, à Paris. Cinq d’entre elles représentent les cinq sens."
+  },
+  "en": {
+   "categorie": "Artwork",
+   "reponse": "The Lady and the Unicorn",
+   "alias": [
+    "Lady and the Unicorn"
+   ],
+   "anecdote": "This set of six late-medieval tapestries is in the Musée de Cluny in Paris. Five of them represent the five senses."
+  },
+  "credit": {
+   "auteur": "anonymous",
+   "licence": "Public domain",
+   "lien": "https://commons.wikimedia.org/wiki/File:(Toulouse)_Mon_seul_d%C3%A9sir_(La_Dame_%C3%A0_la_licorne)_-_Mus%C3%A9e_de_Cluny_Paris.jpg"
+  }
+ },
+ {
+  "id": "img-uluru",
+  "url": "https://images.occitangames.com/img-uluru.jpg",
+  "fr": {
+   "categorie": "Lieu",
+   "reponse": "Uluru",
+   "alias": [
+    "Ayers Rock",
+    "Uluru (Ayers Rock)"
+   ],
+   "anecdote": "Uluru est un immense rocher rouge au centre de l’Australie, sacré pour les Aborigènes Anangu. Son ascension est interdite depuis 2019."
+  },
+  "en": {
+   "categorie": "Place",
+   "reponse": "Uluru",
+   "alias": [
+    "Ayers Rock"
+   ],
+   "anecdote": "Uluru is a huge red rock in central Australia, sacred to the Anangu Aboriginal people. Climbing it has been banned since 2019."
+  },
+  "credit": {
+   "auteur": "Corey Leopold",
+   "licence": "CC BY 2.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Uluru,_helicopter_view,_cropped.jpg"
+  }
+ },
+ {
+  "id": "img-chutes-victoria",
+  "url": "https://images.occitangames.com/img-chutes-victoria.jpg",
+  "fr": {
+   "categorie": "Lieu",
+   "reponse": "Les chutes Victoria",
+   "alias": [
+    "Chutes Victoria",
+    "Victoria Falls"
+   ],
+   "anecdote": "Les chutes Victoria sont à la frontière entre la Zambie et le Zimbabwe. Sur place, on les appelle « la fumée qui gronde »."
+  },
+  "en": {
+   "categorie": "Place",
+   "reponse": "Victoria Falls",
+   "alias": [
+    "Victoria Falls"
+   ],
+   "anecdote": "Victoria Falls lie on the border between Zambia and Zimbabwe. Locally they are called “the smoke that thunders”."
+  },
+  "credit": {
+   "auteur": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_30-34_PAN.jpg"
+  }
+ },
+ {
+  "id": "img-baie-halong",
+  "url": "https://images.occitangames.com/img-baie-halong.jpg",
+  "fr": {
+   "categorie": "Lieu",
+   "reponse": "La baie d’Along",
+   "alias": [
+    "Baie d’Along",
+    "Baie d’Halong",
+    "Ha Long",
+    "Halong"
+   ],
+   "anecdote": "La baie d’Along, au Vietnam, compte près de 2 000 îles et îlots de calcaire. Son nom veut dire « là où le dragon descend dans la mer »."
+  },
+  "en": {
+   "categorie": "Place",
+   "reponse": "Ha Long Bay",
+   "alias": [
+    "Halong Bay",
+    "Ha Long"
+   ],
+   "anecdote": "Vietnam’s Ha Long Bay has nearly 2,000 limestone islands and islets. Its name means “where the dragon descends into the sea”."
+  },
+  "credit": {
+   "auteur": "Jakub Hałun",
+   "licence": "CC BY 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:View_of_sea_from_Titov_Island,_Ha_Long_Bay,_Vietnam,_20240128_1337_3732.jpg"
+  }
+ },
+ {
+  "id": "img-chutes-iguazu",
+  "url": "https://images.occitangames.com/img-chutes-iguazu.jpg",
+  "fr": {
+   "categorie": "Lieu",
+   "reponse": "Les chutes d’Iguazú",
+   "alias": [
+    "Chutes d’Iguazú",
+    "Chutes d’Iguaçu",
+    "Iguazu"
+   ],
+   "anecdote": "Les chutes d’Iguazú, entre l’Argentine et le Brésil, comptent plus de 250 cascades. Leur nom veut dire « grandes eaux » en guarani."
+  },
+  "en": {
+   "categorie": "Place",
+   "reponse": "Iguazu Falls",
+   "alias": [
+    "Iguazu",
+    "Iguaçu Falls"
+   ],
+   "anecdote": "Iguazu Falls, between Argentina and Brazil, have over 250 waterfalls. Their name means “big water” in Guarani."
+  },
+  "credit": {
+   "auteur": "Bernard Gagnon",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Iguaz%C3%BA_Falls_01.jpg"
+  }
+ },
+ {
+  "id": "img-salar-uyuni",
+  "url": "https://images.occitangames.com/img-salar-uyuni.jpg",
+  "fr": {
+   "categorie": "Lieu",
+   "reponse": "Le salar d’Uyuni",
+   "alias": [
+    "Salar d’Uyuni",
+    "Uyuni"
+   ],
+   "anecdote": "Le salar d’Uyuni, en Bolivie, est le plus grand désert de sel du monde. Quand il est recouvert d’une fine couche d’eau, il reflète le ciel comme un miroir géant."
+  },
+  "en": {
+   "categorie": "Place",
+   "reponse": "The Salar de Uyuni",
+   "alias": [
+    "Salar de Uyuni",
+    "Uyuni salt flat",
+    "Uyuni"
+   ],
+   "anecdote": "Bolivia’s Salar de Uyuni is the world’s largest salt flat. When covered by a thin layer of water, it reflects the sky like a giant mirror."
+  },
+  "credit": {
+   "auteur": "Luca Galuzzi (Lucag), edit by Trialsanderrors",
+   "licence": "CC BY-SA 2.5",
+   "lien": "https://commons.wikimedia.org/wiki/File:Piles_of_Salt_Salar_de_Uyuni_Bolivia_Luca_Galuzzi_2006_a.jpg"
+  }
+ },
+ {
+  "id": "img-kilimandjaro",
+  "url": "https://images.occitangames.com/img-kilimandjaro.jpg",
+  "fr": {
+   "categorie": "Lieu",
+   "reponse": "Le Kilimandjaro",
+   "alias": [
+    "Kilimandjaro",
+    "Mont Kilimandjaro"
+   ],
+   "anecdote": "Le Kilimandjaro, en Tanzanie, culmine à 5 895 mètres. C’est le plus haut sommet d’Afrique, et ses neiges fondent peu à peu."
+  },
+  "en": {
+   "categorie": "Place",
+   "reponse": "Mount Kilimanjaro",
+   "alias": [
+    "Kilimanjaro"
+   ],
+   "anecdote": "Tanzania’s Kilimanjaro rises to 5,895 metres. It is Africa’s highest peak, and its snows are slowly melting."
+  },
+  "credit": {
+   "auteur": "Sergey Pesterev",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg"
+  }
+ },
+ {
+  "id": "img-cervin",
+  "url": "https://images.occitangames.com/img-cervin.jpg",
+  "fr": {
+   "categorie": "Lieu",
+   "reponse": "Le Cervin",
+   "alias": [
+    "Cervin",
+    "Matterhorn"
+   ],
+   "anecdote": "Le Cervin, entre la Suisse et l’Italie, culmine à 4 478 mètres. Sa forme de pyramide aurait inspiré le logo du chocolat Toblerone."
+  },
+  "en": {
+   "categorie": "Place",
+   "reponse": "The Matterhorn",
+   "alias": [
+    "Matterhorn",
+    "Cervino"
+   ],
+   "anecdote": "The Matterhorn, between Switzerland and Italy, rises to 4,478 metres. Its pyramid shape is said to have inspired the Toblerone logo."
+  },
+  "credit": {
+   "auteur": "Roy Egloff",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg"
+  }
+ },
+ {
+  "id": "img-machine-a-ecrire",
+  "url": "https://images.occitangames.com/img-machine-a-ecrire.jpg",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "La machine à écrire",
+   "alias": [
+    "Machine à écrire"
+   ],
+   "anecdote": "Les premières machines à écrire vendues en grand nombre sont apparues dans les années 1870. Le clavier QWERTY, ancêtre de notre AZERTY, vient de ces machines."
+  },
+  "en": {
+   "categorie": "Object",
+   "reponse": "The typewriter",
+   "alias": [
+    "Typewriter"
+   ],
+   "anecdote": "The first typewriters sold in large numbers appeared in the 1870s. The QWERTY keyboard comes from these machines."
+  },
+  "credit": {
+   "auteur": "Kjoonlee",
+   "licence": "CC BY 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Antique_typewriter_on_shelf.jpg"
+  }
+ },
+ {
+  "id": "img-montgolfiere",
+  "url": "https://images.occitangames.com/img-montgolfiere.jpg",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "La montgolfière",
+   "alias": [
+    "Montgolfière",
+    "Ballon à air chaud"
+   ],
+   "anecdote": "Les frères Montgolfier ont fait voler le premier ballon à air chaud en 1783. Les premiers passagers étaient un mouton, un canard et un coq."
+  },
+  "en": {
+   "categorie": "Object",
+   "reponse": "The hot-air balloon",
+   "alias": [
+    "Hot-air balloon",
+    "Hot air balloon",
+    "Balloon"
+   ],
+   "anecdote": "The Montgolfier brothers flew the first hot-air balloon in 1783. The first passengers were a sheep, a duck and a rooster."
+  },
+  "credit": {
+   "auteur": "Benh LIEU SONG (Flickr)",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Cappadocia_Balloon_Inflating_Wikimedia_Commons.JPG"
+  }
+ },
+ {
+  "id": "img-locomotive-vapeur",
+  "url": "https://images.occitangames.com/img-locomotive-vapeur.jpg",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "La locomotive à vapeur",
+   "alias": [
+    "Locomotive à vapeur",
+    "Locomotive",
+    "Train à vapeur"
+   ],
+   "anecdote": "Les locomotives à vapeur fonctionnent grâce à de l’eau chauffée par du charbon. La première ligne de chemin de fer à vapeur pour passagers a ouvert en Angleterre en 1825."
+  },
+  "en": {
+   "categorie": "Object",
+   "reponse": "The steam locomotive",
+   "alias": [
+    "Steam locomotive",
+    "Steam engine",
+    "Steam train"
+   ],
+   "anecdote": "Steam locomotives run on water heated by burning coal. The first steam railway carrying passengers opened in England in 1825."
+  },
+  "credit": {
+   "auteur": "Petar Milošević",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Steam_locomotive_gear_(J%C5%BD_06-018;_Slovenia).jpg"
+  }
+ },
+ {
+  "id": "img-telephone-cadran",
+  "url": "https://images.occitangames.com/img-telephone-cadran.jpg",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Le téléphone à cadran",
+   "alias": [
+    "Téléphone à cadran",
+    "Téléphone",
+    "Vieux téléphone"
+   ],
+   "anecdote": "Pour appeler avec un téléphone à cadran, il fallait tourner un disque pour chaque chiffre. Les numéros avec beaucoup de 9 et de 0 prenaient plus de temps à composer."
+  },
+  "en": {
+   "categorie": "Object",
+   "reponse": "The rotary phone",
+   "alias": [
+    "Rotary phone",
+    "Rotary dial telephone",
+    "Telephone"
+   ],
+   "anecdote": "To call on a rotary phone, you turned a dial for each digit. Numbers with lots of 9s and 0s took longer to dial."
+  },
+  "credit": {
+   "auteur": "Wilfredo Rodríguez (Wilfredor)",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://commons.wikimedia.org/wiki/File:Grey_rotary_dial_telephone.jpg"
+  }
+ }
+]
