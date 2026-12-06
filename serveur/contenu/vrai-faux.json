@@ -1,1 +1,1402 @@
-[]
+[
+ {
+  "id": "vf-s-flamants-couleur",
+  "vrai": true,
+  "fr": {
+   "categorie": "Animaux",
+   "texte": "Les flamants roses doivent leur couleur à ce qu’ils mangent.",
+   "explication": "Les petites crevettes et les algues qu’ils avalent contiennent des pigments roses. Sans elles, leurs plumes pâlissent."
+  },
+  "en": {
+   "categorie": "Animals",
+   "texte": "Flamingos get their pink colour from what they eat.",
+   "explication": "The tiny shrimp and algae they eat contain pink pigments. Without them, their feathers fade."
+  }
+ },
+ {
+  "id": "vf-s-moustiques-males",
+  "vrai": false,
+  "fr": {
+   "categorie": "Animaux",
+   "texte": "Les moustiques mâles piquent les humains.",
+   "explication": "Seules les femelles piquent : elles ont besoin de sang pour fabriquer leurs œufs. Les mâles se nourrissent de nectar."
+  },
+  "en": {
+   "categorie": "Animals",
+   "texte": "Male mosquitoes bite humans.",
+   "explication": "Only females bite: they need blood to make their eggs. Males feed on nectar."
+  }
+ },
+ {
+  "id": "vf-s-cameleon-yeux",
+  "vrai": true,
+  "fr": {
+   "categorie": "Animaux",
+   "texte": "Le caméléon peut bouger ses deux yeux dans deux directions différentes.",
+   "explication": "Chaque œil tourne seul, ce qui lui permet de surveiller deux endroits en même temps."
+  },
+  "en": {
+   "categorie": "Animals",
+   "texte": "A chameleon can move its two eyes in two different directions.",
+   "explication": "Each eye turns on its own, so it can watch two places at once."
+  }
+ },
+ {
+  "id": "vf-s-loutres-mains",
+  "vrai": true,
+  "fr": {
+   "categorie": "Animaux",
+   "texte": "Les loutres de mer se tiennent parfois par la patte en dormant.",
+   "explication": "Elles dorment sur le dos, à la surface, et se tiennent ainsi pour ne pas être emportées par le courant."
+  },
+  "en": {
+   "categorie": "Animals",
+   "texte": "Sea otters sometimes hold paws while sleeping.",
+   "explication": "They sleep on their backs at the surface and hold on to each other so the current does not carry them apart."
+  }
+ },
+ {
+  "id": "vf-s-herisson-rongeur",
+  "vrai": false,
+  "fr": {
+   "categorie": "Animaux",
+   "texte": "Le hérisson est un rongeur.",
+   "explication": "Ce n’est pas un rongeur : il mange surtout des insectes, des vers et des escargots."
+  },
+  "en": {
+   "categorie": "Animals",
+   "texte": "The hedgehog is a rodent.",
+   "explication": "It is not a rodent: it mostly eats insects, worms and snails."
+  }
+ },
+ {
+  "id": "vf-s-vache-estomac",
+  "vrai": true,
+  "fr": {
+   "categorie": "Animaux",
+   "texte": "L’estomac de la vache est divisé en quatre parties.",
+   "explication": "On parle souvent de « quatre estomacs » : ce sont en fait quatre poches qui digèrent l’herbe en plusieurs étapes."
+  },
+  "en": {
+   "categorie": "Animals",
+   "texte": "A cow’s stomach is divided into four parts.",
+   "explication": "People often say “four stomachs”: they are really four chambers that digest grass in several steps."
+  }
+ },
+ {
+  "id": "vf-s-manchots-pole-nord",
+  "vrai": false,
+  "fr": {
+   "categorie": "Animaux",
+   "texte": "Les manchots vivent au pôle Nord.",
+   "explication": "Ils vivent dans l’hémisphère Sud, surtout autour de l’Antarctique. Il n’y en a aucun à l’état sauvage au pôle Nord."
+  },
+  "en": {
+   "categorie": "Animals",
+   "texte": "Penguins live at the North Pole.",
+   "explication": "They live in the Southern Hemisphere, mostly around Antarctica. None live in the wild at the North Pole."
+  }
+ },
+ {
+  "id": "vf-s-hippocampe-male",
+  "vrai": true,
+  "fr": {
+   "categorie": "Animaux",
+   "texte": "Chez l’hippocampe, c’est le mâle qui porte les petits.",
+   "explication": "La femelle dépose ses œufs dans une poche sur le ventre du mâle, qui les garde jusqu’à la naissance."
+  },
+  "en": {
+   "categorie": "Animals",
+   "texte": "In seahorses, it is the male that carries the young.",
+   "explication": "The female lays her eggs in a pouch on the male’s belly, and he keeps them until they hatch."
+  }
+ },
+ {
+  "id": "vf-s-lion-plus-grand",
+  "vrai": false,
+  "fr": {
+   "categorie": "Animaux",
+   "texte": "Le lion est le plus grand félin du monde.",
+   "explication": "C’est le tigre : un grand tigre de Sibérie peut dépasser 3 mètres de long, queue comprise."
+  },
+  "en": {
+   "categorie": "Animals",
+   "texte": "The lion is the largest cat in the world.",
+   "explication": "It is the tiger: a large Siberian tiger can be over 3 metres long, tail included."
+  }
+ },
+ {
+  "id": "vf-s-fourmis-poumons",
+  "vrai": true,
+  "fr": {
+   "categorie": "Animaux",
+   "texte": "Les fourmis n’ont pas de poumons.",
+   "explication": "L’air entre par de petits trous sur les côtés de leur corps et circule dans des tubes très fins."
+  },
+  "en": {
+   "categorie": "Animals",
+   "texte": "Ants have no lungs.",
+   "explication": "Air enters through tiny holes along the sides of their body and travels through very thin tubes."
+  }
+ },
+ {
+  "id": "vf-s-cactus-afrique",
+  "vrai": false,
+  "fr": {
+   "categorie": "Nature",
+   "texte": "Les cactus sont originaires d’Afrique.",
+   "explication": "Presque tous les cactus viennent du continent américain. Ceux que l’on voit en Afrique y ont surtout été apportés."
+  },
+  "en": {
+   "categorie": "Nature",
+   "texte": "Cacti come from Africa.",
+   "explication": "Almost all cacti come from the Americas. Those seen in Africa were mostly brought there."
+  }
+ },
+ {
+  "id": "vf-s-cacahuete-noix",
+  "vrai": true,
+  "fr": {
+   "categorie": "Nature",
+   "texte": "La cacahuète n’est pas une vraie noix.",
+   "explication": "C’est une légumineuse, de la même famille que les pois et les haricots. Elle mûrit sous la terre."
+  },
+  "en": {
+   "categorie": "Nature",
+   "texte": "The peanut is not a true nut.",
+   "explication": "It is a legume, in the same family as peas and beans. It ripens underground."
+  }
+ },
+ {
+  "id": "vf-s-champignons-plantes",
+  "vrai": false,
+  "fr": {
+   "categorie": "Nature",
+   "texte": "Les champignons sont des plantes.",
+   "explication": "Ils forment un groupe à part. Ils ne font pas de photosynthèse et sont même plus proches des animaux que des plantes."
+  },
+  "en": {
+   "categorie": "Nature",
+   "texte": "Mushrooms are plants.",
+   "explication": "Fungi are a group of their own. They do not photosynthesise and are even closer to animals than to plants."
+  }
+ },
+ {
+  "id": "vf-s-saisons-distance",
+  "vrai": false,
+  "fr": {
+   "categorie": "Espace",
+   "texte": "Il fait plus chaud en été parce que la Terre est plus proche du Soleil.",
+   "explication": "Les saisons viennent de l’inclinaison de la Terre. La Terre est même au plus près du Soleil début janvier."
+  },
+  "en": {
+   "categorie": "Space",
+   "texte": "It is warmer in summer because the Earth is closer to the Sun.",
+   "explication": "Seasons come from the Earth’s tilt. The Earth is actually closest to the Sun in early January."
+  }
+ },
+ {
+  "id": "vf-s-verre-liquide",
+  "vrai": false,
+  "fr": {
+   "categorie": "Sciences",
+   "texte": "Le verre est un liquide qui coule très lentement.",
+   "explication": "C’est une légende. Les vieux vitraux plus épais en bas ont été fabriqués comme ça, et souvent posés le côté épais en bas."
+  },
+  "en": {
+   "categorie": "Science",
+   "texte": "Glass is a liquid that flows very slowly.",
+   "explication": "That is a myth. Old windows thicker at the bottom were made that way, and often fitted thick side down."
+  }
+ },
+ {
+  "id": "vf-s-or-rouille",
+  "vrai": true,
+  "fr": {
+   "categorie": "Sciences",
+   "texte": "L’or ne rouille pas.",
+   "explication": "L’or ne réagit presque pas avec l’air ni avec l’eau. C’est pour ça que les bijoux et les pièces anciennes restent brillants."
+  },
+  "en": {
+   "categorie": "Science",
+   "texte": "Gold does not rust.",
+   "explication": "Gold hardly reacts with air or water. That is why ancient jewellery and coins still shine."
+  }
+ },
+ {
+  "id": "vf-s-chute-vide",
+  "vrai": false,
+  "fr": {
+   "categorie": "Sciences",
+   "texte": "Dans le vide, un objet lourd tombe plus vite qu’un objet léger.",
+   "explication": "Dans le vide, tout tombe à la même vitesse. Un astronaute l’a montré sur la Lune avec un marteau et une plume."
+  },
+  "en": {
+   "categorie": "Science",
+   "texte": "In a vacuum, a heavy object falls faster than a light one.",
+   "explication": "In a vacuum, everything falls at the same speed. An astronaut showed it on the Moon with a hammer and a feather."
+  }
+ },
+ {
+  "id": "vf-s-symbole-fer",
+  "vrai": true,
+  "fr": {
+   "categorie": "Sciences",
+   "texte": "Le symbole chimique du fer est Fe.",
+   "explication": "Il vient du latin « ferrum », qui veut dire fer."
+  },
+  "en": {
+   "categorie": "Science",
+   "texte": "The chemical symbol for iron is Fe.",
+   "explication": "It comes from the Latin “ferrum”, meaning iron."
+  }
+ },
+ {
+  "id": "vf-s-bebes-os",
+  "vrai": true,
+  "fr": {
+   "categorie": "Corps humain",
+   "texte": "Les bébés ont plus d’os que les adultes.",
+   "explication": "Un bébé en a environ 300. Beaucoup se soudent en grandissant."
+  },
+  "en": {
+   "categorie": "Human body",
+   "texte": "Babies have more bones than adults.",
+   "explication": "A baby has about 300. Many of them fuse together as the child grows."
+  }
+ },
+ {
+  "id": "vf-s-chaleur-tete",
+  "vrai": false,
+  "fr": {
+   "categorie": "Corps humain",
+   "texte": "On perd la plus grande partie de sa chaleur par la tête.",
+   "explication": "La tête ne perd pas plus de chaleur que le reste du corps. Elle est juste souvent la seule partie qui n’est pas couverte."
+  },
+  "en": {
+   "categorie": "Human body",
+   "texte": "We lose most of our body heat through our head.",
+   "explication": "The head does not lose more heat than the rest of the body. It is just often the only part left uncovered."
+  }
+ },
+ {
+  "id": "vf-s-foie-regenere",
+  "vrai": true,
+  "fr": {
+   "categorie": "Corps humain",
+   "texte": "Le foie peut repousser en partie.",
+   "explication": "Après l’ablation d’une partie du foie, ce qui reste peut grossir à nouveau. C’est ce qui permet les greffes avec un donneur vivant."
+  },
+  "en": {
+   "categorie": "Human body",
+   "texte": "The liver can partly grow back.",
+   "explication": "After part of the liver is removed, the rest can grow again. That is what makes transplants from living donors possible."
+  }
+ },
+ {
+  "id": "vf-s-sucre-enfants",
+  "vrai": false,
+  "fr": {
+   "categorie": "Corps humain",
+   "texte": "Le sucre rend les enfants surexcités.",
+   "explication": "Les études n’ont pas trouvé de lien. L’excitation vient plutôt des fêtes où l’on mange des bonbons."
+  },
+  "en": {
+   "categorie": "Human body",
+   "texte": "Sugar makes children hyperactive.",
+   "explication": "Studies have found no link. The excitement comes from the parties where sweets are eaten."
+  }
+ },
+ {
+  "id": "vf-s-soleil-etoile",
+  "vrai": true,
+  "fr": {
+   "categorie": "Espace",
+   "texte": "Le Soleil est une étoile.",
+   "explication": "C’est une étoile comme celles que l’on voit la nuit, mais beaucoup plus proche de nous."
+  },
+  "en": {
+   "categorie": "Space",
+   "texte": "The Sun is a star.",
+   "explication": "It is a star like the ones we see at night, only much closer to us."
+  }
+ },
+ {
+  "id": "vf-s-face-cachee-lune",
+  "vrai": false,
+  "fr": {
+   "categorie": "Espace",
+   "texte": "La face cachée de la Lune est toujours dans le noir.",
+   "explication": "Elle reçoit autant de soleil que l’autre face. On ne la voit simplement jamais depuis la Terre."
+  },
+  "en": {
+   "categorie": "Space",
+   "texte": "The far side of the Moon is always dark.",
+   "explication": "It gets as much sunlight as the near side. We just never see it from Earth."
+  }
+ },
+ {
+  "id": "vf-s-saturne-flotte",
+  "vrai": true,
+  "fr": {
+   "categorie": "Espace",
+   "texte": "Saturne est moins dense que l’eau.",
+   "explication": "Elle est faite surtout de gaz légers. Dans une baignoire géante, elle pourrait flotter."
+  },
+  "en": {
+   "categorie": "Space",
+   "texte": "Saturn is less dense than water.",
+   "explication": "It is made mostly of light gases. In a giant bathtub, it could float."
+  }
+ },
+ {
+  "id": "vf-s-chine-fuseau",
+  "vrai": true,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "La Chine n’a qu’un seul fuseau horaire officiel.",
+   "explication": "Tout le pays vit à l’heure de Pékin, même si la Chine est presque aussi large que cinq fuseaux horaires."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "China has only one official time zone.",
+   "explication": "The whole country runs on Beijing time, even though China spans almost five time zones."
+  }
+ },
+ {
+  "id": "vf-s-capitale-bresil",
+  "vrai": false,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "Rio de Janeiro est la capitale du Brésil.",
+   "explication": "La capitale est Brasília depuis 1960. Rio l’était avant."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "Rio de Janeiro is the capital of Brazil.",
+   "explication": "The capital has been Brasília since 1960. Rio was the capital before that."
+  }
+ },
+ {
+  "id": "vf-s-baikal-profond",
+  "vrai": true,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "Le lac Baïkal, en Russie, est le lac le plus profond du monde.",
+   "explication": "Il descend à plus de 1 600 mètres. Il contient aussi une énorme partie de l’eau douce des lacs de la planète."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "Lake Baikal, in Russia, is the deepest lake in the world.",
+   "explication": "It goes down more than 1,600 metres. It also holds a huge share of the world’s fresh lake water."
+  }
+ },
+ {
+  "id": "vf-s-mer-morte-nom",
+  "vrai": false,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "La mer Morte doit son nom à ses eaux glacées.",
+   "explication": "Elle doit son nom à son eau si salée que presque rien n’y vit. On y flotte sans effort."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "The Dead Sea is named after its icy water.",
+   "explication": "It is named after its water, so salty that almost nothing lives in it. You float without effort."
+  }
+ },
+ {
+  "id": "vf-s-canada-littoral",
+  "vrai": true,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "Le Canada a le plus long littoral du monde.",
+   "explication": "Avec ses milliers d’îles, ses côtes mesurent plus de 200 000 kilomètres."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "Canada has the longest coastline in the world.",
+   "explication": "With its thousands of islands, its coasts are over 200,000 kilometres long."
+  }
+ },
+ {
+  "id": "vf-s-egypte-asie",
+  "vrai": false,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "L’Égypte se trouve en Asie.",
+   "explication": "L’Égypte est en Afrique. Seule la péninsule du Sinaï, à l’est, est en Asie."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "Egypt is in Asia.",
+   "explication": "Egypt is in Africa. Only the Sinai Peninsula, in the east, is in Asia."
+  }
+ },
+ {
+  "id": "vf-s-suisse-langues",
+  "vrai": true,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "La Suisse a quatre langues nationales.",
+   "explication": "L’allemand, le français, l’italien et le romanche."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "Switzerland has four national languages.",
+   "explication": "German, French, Italian and Romansh."
+  }
+ },
+ {
+  "id": "vf-s-mont-saint-michel",
+  "vrai": false,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "Le Mont-Saint-Michel est en Bretagne.",
+   "explication": "Il est en Normandie, tout près de la frontière avec la Bretagne."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "Mont-Saint-Michel is in Brittany.",
+   "explication": "It is in Normandy, very close to the border with Brittany."
+  }
+ },
+ {
+  "id": "vf-s-chili-long",
+  "vrai": true,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "Le Chili mesure plus de 4 000 kilomètres du nord au sud.",
+   "explication": "Il s’étire sur environ 4 300 kilomètres, mais il est très étroit : moins de 200 kilomètres en moyenne."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "Chile is more than 4,000 kilometres long from north to south.",
+   "explication": "It stretches about 4,300 kilometres but is very narrow: under 200 kilometres wide on average."
+  }
+ },
+ {
+  "id": "vf-s-capitale-canada",
+  "vrai": false,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "Toronto est la capitale du Canada.",
+   "explication": "Toronto est la plus grande ville, mais la capitale est Ottawa."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "Toronto is the capital of Canada.",
+   "explication": "Toronto is the largest city, but the capital is Ottawa."
+  }
+ },
+ {
+  "id": "vf-s-rhone-suisse",
+  "vrai": true,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "Le Rhône prend sa source en Suisse.",
+   "explication": "Il naît du glacier du Rhône, dans les Alpes suisses, puis traverse le lac Léman avant d’entrer en France."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "The Rhône rises in Switzerland.",
+   "explication": "It starts at the Rhône Glacier in the Swiss Alps, then flows through Lake Geneva before entering France."
+  }
+ },
+ {
+  "id": "vf-s-japon-frontiere",
+  "vrai": false,
+  "fr": {
+   "categorie": "Géographie",
+   "texte": "Le Japon a une frontière terrestre avec la Chine.",
+   "explication": "Le Japon est un archipel : il n’a aucune frontière terrestre avec un autre pays."
+  },
+  "en": {
+   "categorie": "Geography",
+   "texte": "Japan shares a land border with China.",
+   "explication": "Japan is an archipelago: it has no land border with any country."
+  }
+ },
+ {
+  "id": "vf-s-versailles-chasse",
+  "vrai": true,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Le château de Versailles a d’abord été un pavillon de chasse.",
+   "explication": "Louis XIII y fait construire un petit pavillon de chasse. Louis XIV le transforme ensuite en immense palais."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "The Palace of Versailles started out as a hunting lodge.",
+   "explication": "Louis XIII built a small hunting lodge there. Louis XIV later turned it into a huge palace."
+  }
+ },
+ {
+  "id": "vf-s-brioche-antoinette",
+  "vrai": false,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Marie-Antoinette a dit : « Qu’ils mangent de la brioche ! »",
+   "explication": "Rien ne prouve qu’elle l’ait dit. Une phrase proche apparaît chez Rousseau, écrite quand elle était encore enfant en Autriche."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "Marie Antoinette said: “Let them eat cake!”",
+   "explication": "There is no proof she ever said it. A similar line appears in Rousseau, written when she was still a child in Austria."
+  }
+ },
+ {
+  "id": "vf-s-eiffel-demontee",
+  "vrai": true,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "La tour Eiffel devait être démontée au bout de 20 ans.",
+   "explication": "Elle a été sauvée notamment grâce à ses antennes de radio, très utiles à l’armée."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "The Eiffel Tower was supposed to be taken down after 20 years.",
+   "explication": "It was saved largely thanks to its radio antennas, which were very useful to the army."
+  }
+ },
+ {
+  "id": "vf-s-prehistoire-dinosaures",
+  "vrai": false,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Les hommes préhistoriques ont vécu à l’époque des dinosaures.",
+   "explication": "Les grands dinosaures ont disparu il y a 66 millions d’années, bien avant l’apparition des humains."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "Prehistoric humans lived alongside the dinosaurs.",
+   "explication": "The great dinosaurs died out 66 million years ago, long before humans appeared."
+  }
+ },
+ {
+  "id": "vf-s-charlemagne-800",
+  "vrai": true,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Charlemagne a été couronné empereur en l’an 800.",
+   "explication": "Il a été couronné par le pape à Rome, le jour de Noël."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "Charlemagne was crowned emperor in the year 800.",
+   "explication": "He was crowned by the Pope in Rome, on Christmas Day."
+  }
+ },
+ {
+  "id": "vf-s-moyen-age-duree",
+  "vrai": false,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Le Moyen Âge a duré environ cent ans.",
+   "explication": "Il a duré environ mille ans, de la fin de l’Empire romain d’Occident (476) à la fin du XVe siècle."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "The Middle Ages lasted about a hundred years.",
+   "explication": "They lasted about a thousand years, from the fall of the Western Roman Empire (476) to the late 15th century."
+  }
+ },
+ {
+  "id": "vf-s-vikings-amerique",
+  "vrai": true,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Des Vikings ont atteint l’Amérique avant Christophe Colomb.",
+   "explication": "Vers l’an 1000, Leif Erikson et ses compagnons se sont installés un temps à Terre-Neuve, au Canada."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "Vikings reached America before Christopher Columbus.",
+   "explication": "Around the year 1000, Leif Erikson and his crew settled for a while in Newfoundland, Canada."
+  }
+ },
+ {
+  "id": "vf-s-bastille-prisonniers",
+  "vrai": false,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "La Bastille était pleine de prisonniers quand elle a été prise en 1789.",
+   "explication": "Il n’y avait que sept prisonniers ce jour-là."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "The Bastille was full of prisoners when it was stormed in 1789.",
+   "explication": "There were only seven prisoners there that day."
+  }
+ },
+ {
+  "id": "vf-s-francais-angleterre",
+  "vrai": true,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Pendant des siècles, la cour d’Angleterre a parlé français.",
+   "explication": "Après la conquête de 1066 par Guillaume le Conquérant, le français est resté la langue des rois et des nobles anglais pendant environ trois siècles."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "For centuries, the English royal court spoke French.",
+   "explication": "After William the Conqueror’s invasion in 1066, French remained the language of English kings and nobles for about three centuries."
+  }
+ },
+ {
+  "id": "vf-s-einstein-maths",
+  "vrai": false,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Albert Einstein était mauvais en mathématiques à l’école.",
+   "explication": "C’est une légende : il était excellent en maths dès l’adolescence."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "Albert Einstein was bad at maths at school.",
+   "explication": "That is a myth: he excelled at maths from his teenage years."
+  }
+ },
+ {
+  "id": "vf-s-wright-12-secondes",
+  "vrai": true,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Le premier vol des frères Wright, en 1903, a duré environ 12 secondes.",
+   "explication": "L’avion a parcouru environ 37 mètres. Ils ont fait des vols plus longs le même jour."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "The Wright brothers’ first flight, in 1903, lasted about 12 seconds.",
+   "explication": "The plane covered about 37 metres. They made longer flights the same day."
+  }
+ },
+ {
+  "id": "vf-s-chevaliers-armure",
+  "vrai": false,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Un chevalier en armure tombé à terre ne pouvait pas se relever seul.",
+   "explication": "Une armure de combat pesait environ 20 à 25 kilos, bien répartis sur le corps. Un chevalier pouvait courir, sauter et se relever."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "A knight in armour who fell over could not get up on his own.",
+   "explication": "Battle armour weighed about 20 to 25 kilos, spread over the body. A knight could run, jump and get back up."
+  }
+ },
+ {
+  "id": "vf-s-euro-2002",
+  "vrai": true,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Les pièces et billets en euros sont arrivés dans les porte-monnaie en 2002.",
+   "explication": "L’euro existait depuis 1999 pour les banques, mais on a pu le toucher le 1er janvier 2002."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "Euro coins and notes arrived in people’s wallets in 2002.",
+   "explication": "The euro had existed since 1999 for banks, but people could hold it from 1 January 2002."
+  }
+ },
+ {
+  "id": "vf-s-verne-vingt-mille",
+  "vrai": true,
+  "fr": {
+   "categorie": "Littérature",
+   "texte": "Jules Verne a écrit « Vingt Mille Lieues sous les mers ».",
+   "explication": "Le roman paraît en 1869-1870 et raconte les voyages du capitaine Nemo à bord du Nautilus."
+  },
+  "en": {
+   "categorie": "Literature",
+   "texte": "Jules Verne wrote “Twenty Thousand Leagues Under the Seas”.",
+   "explication": "The novel came out in 1869–1870 and follows Captain Nemo aboard the Nautilus."
+  }
+ },
+ {
+  "id": "vf-s-frankenstein-nom",
+  "vrai": false,
+  "fr": {
+   "categorie": "Littérature",
+   "texte": "Dans le roman de Mary Shelley, Frankenstein est le nom du monstre.",
+   "explication": "Frankenstein est le nom du savant, Victor Frankenstein. Le monstre n’a pas de nom."
+  },
+  "en": {
+   "categorie": "Literature",
+   "texte": "In Mary Shelley’s novel, Frankenstein is the name of the monster.",
+   "explication": "Frankenstein is the scientist, Victor Frankenstein. The creature has no name."
+  }
+ },
+ {
+  "id": "vf-s-la-fontaine-esope",
+  "vrai": true,
+  "fr": {
+   "categorie": "Littérature",
+   "texte": "Beaucoup de fables de La Fontaine reprennent des histoires d’Ésope.",
+   "explication": "Ésope était un conteur grec de l’Antiquité. La Fontaine a repris et réécrit en vers plusieurs de ses fables, comme « La Cigale et la Fourmi »."
+  },
+  "en": {
+   "categorie": "Literature",
+   "texte": "Many of La Fontaine’s fables retell stories by Aesop.",
+   "explication": "Aesop was an ancient Greek storyteller. La Fontaine rewrote several of his fables in verse, such as “The Ant and the Grasshopper”."
+  }
+ },
+ {
+  "id": "vf-s-moliere-scene",
+  "vrai": false,
+  "fr": {
+   "categorie": "Littérature",
+   "texte": "Molière est mort sur scène.",
+   "explication": "Il a eu un malaise sur scène pendant « Le Malade imaginaire », puis il est mort quelques heures plus tard chez lui."
+  },
+  "en": {
+   "categorie": "Literature",
+   "texte": "Molière died on stage.",
+   "explication": "He collapsed on stage during “The Imaginary Invalid”, then died a few hours later at home."
+  }
+ },
+ {
+  "id": "vf-s-penseur-porte",
+  "vrai": true,
+  "fr": {
+   "categorie": "Arts",
+   "texte": "« Le Penseur » de Rodin faisait d’abord partie d’une grande porte sculptée.",
+   "explication": "Il devait se trouver en haut de « La Porte de l’Enfer », inspirée de Dante, avant de devenir une statue à part."
+  },
+  "en": {
+   "categorie": "Art",
+   "texte": "Rodin’s “The Thinker” was first part of a large sculpted door.",
+   "explication": "It was meant to sit on top of “The Gates of Hell”, inspired by Dante, before becoming a statue of its own."
+  }
+ },
+ {
+  "id": "vf-s-van-gogh-ventes",
+  "vrai": false,
+  "fr": {
+   "categorie": "Arts",
+   "texte": "Van Gogh a vendu des centaines de tableaux de son vivant.",
+   "explication": "Il en a vendu très peu : un seul est connu avec certitude, « La Vigne rouge »."
+  },
+  "en": {
+   "categorie": "Art",
+   "texte": "Van Gogh sold hundreds of paintings during his lifetime.",
+   "explication": "He sold very few: only one is known for sure, “The Red Vineyard”."
+  }
+ },
+ {
+  "id": "vf-s-venus-milo-ile",
+  "vrai": true,
+  "fr": {
+   "categorie": "Arts",
+   "texte": "La Vénus de Milo a été trouvée sur une île grecque.",
+   "explication": "Un paysan l’a découverte en 1820 sur l’île de Milos. Elle est aujourd’hui au Louvre."
+  },
+  "en": {
+   "categorie": "Art",
+   "texte": "The Venus de Milo was found on a Greek island.",
+   "explication": "A farmer found it in 1820 on the island of Milos. It is now in the Louvre."
+  }
+ },
+ {
+  "id": "vf-s-marseillaise-ecrite",
+  "vrai": false,
+  "fr": {
+   "categorie": "Musique",
+   "texte": "« La Marseillaise » a été écrite à Marseille.",
+   "explication": "Rouget de Lisle l’a écrite à Strasbourg en 1792. Elle doit son nom aux soldats marseillais qui la chantaient en arrivant à Paris."
+  },
+  "en": {
+   "categorie": "Music",
+   "texte": "“La Marseillaise” was written in Marseille.",
+   "explication": "Rouget de Lisle wrote it in Strasbourg in 1792. It is named after the soldiers from Marseille who sang it on their way into Paris."
+  }
+ },
+ {
+  "id": "vf-s-piano-88",
+  "vrai": true,
+  "fr": {
+   "categorie": "Musique",
+   "texte": "Un piano classique a 88 touches.",
+   "explication": "52 touches blanches et 36 touches noires."
+  },
+  "en": {
+   "categorie": "Music",
+   "texte": "A standard piano has 88 keys.",
+   "explication": "52 white keys and 36 black keys."
+  }
+ },
+ {
+  "id": "vf-s-chopin-russe",
+  "vrai": false,
+  "fr": {
+   "categorie": "Musique",
+   "texte": "Frédéric Chopin était russe.",
+   "explication": "Il est né en Pologne, d’un père français. Il a passé la seconde moitié de sa vie à Paris."
+  },
+  "en": {
+   "categorie": "Music",
+   "texte": "Frédéric Chopin was Russian.",
+   "explication": "He was born in Poland to a French father, and spent the second half of his life in Paris."
+  }
+ },
+ {
+  "id": "vf-s-mickey-1928",
+  "vrai": true,
+  "fr": {
+   "categorie": "Cinéma",
+   "texte": "Mickey Mouse est apparu en 1928.",
+   "explication": "Il devient célèbre avec le dessin animé sonore « Steamboat Willie », sorti en novembre 1928."
+  },
+  "en": {
+   "categorie": "Cinema",
+   "texte": "Mickey Mouse first appeared in 1928.",
+   "explication": "He became famous with the sound cartoon “Steamboat Willie”, released in November 1928."
+  }
+ },
+ {
+  "id": "vf-s-oscars-cannes",
+  "vrai": false,
+  "fr": {
+   "categorie": "Cinéma",
+   "texte": "Les Oscars sont remis à Cannes.",
+   "explication": "Ils sont remis à Los Angeles. À Cannes, le grand prix s’appelle la Palme d’or."
+  },
+  "en": {
+   "categorie": "Cinema",
+   "texte": "The Oscars are awarded in Cannes.",
+   "explication": "They are awarded in Los Angeles. In Cannes, the top prize is the Palme d’Or."
+  }
+ },
+ {
+  "id": "vf-s-palme-or",
+  "vrai": true,
+  "fr": {
+   "categorie": "Cinéma",
+   "texte": "La Palme d’or récompense le meilleur film du festival de Cannes.",
+   "explication": "C’est la plus haute récompense du festival, remise chaque année en mai."
+  },
+  "en": {
+   "categorie": "Cinema",
+   "texte": "The Palme d’Or rewards the best film at the Cannes Film Festival.",
+   "explication": "It is the festival’s top award, given every year in May."
+  }
+ },
+ {
+  "id": "vf-s-rugby-france",
+  "vrai": false,
+  "fr": {
+   "categorie": "Sport",
+   "texte": "Le rugby a été inventé en France.",
+   "explication": "Il est né en Angleterre, dans l’école de la ville de Rugby, au XIXe siècle."
+  },
+  "en": {
+   "categorie": "Sport",
+   "texte": "Rugby was invented in France.",
+   "explication": "It was born in England, at the school in the town of Rugby, in the 19th century."
+  }
+ },
+ {
+  "id": "vf-s-golf-coups",
+  "vrai": true,
+  "fr": {
+   "categorie": "Sport",
+   "texte": "Au golf, le gagnant est celui qui fait le moins de coups.",
+   "explication": "On compte les coups pour mettre la balle dans chaque trou. Le plus petit total gagne."
+  },
+  "en": {
+   "categorie": "Sport",
+   "texte": "In golf, the winner is the player who takes the fewest strokes.",
+   "explication": "Strokes are counted to get the ball into each hole. The lowest total wins."
+  }
+ },
+ {
+  "id": "vf-s-maillot-jaune",
+  "vrai": false,
+  "fr": {
+   "categorie": "Sport",
+   "texte": "Au Tour de France, le maillot jaune récompense le meilleur grimpeur.",
+   "explication": "Le maillot jaune est porté par le premier du classement général. Le meilleur grimpeur porte le maillot à pois."
+  },
+  "en": {
+   "categorie": "Sport",
+   "texte": "In the Tour de France, the yellow jersey goes to the best climber.",
+   "explication": "The yellow jersey is worn by the overall leader. The best climber wears the polka-dot jersey."
+  }
+ },
+ {
+  "id": "vf-s-judo-japon",
+  "vrai": true,
+  "fr": {
+   "categorie": "Sport",
+   "texte": "Le judo est né au Japon.",
+   "explication": "Il a été créé à la fin du XIXe siècle par Jigoro Kano. Son nom veut dire « la voie de la souplesse »."
+  },
+  "en": {
+   "categorie": "Sport",
+   "texte": "Judo was born in Japan.",
+   "explication": "It was created in the late 19th century by Jigoro Kano. Its name means “the gentle way”."
+  }
+ },
+ {
+  "id": "vf-s-penalty-9m",
+  "vrai": false,
+  "fr": {
+   "categorie": "Sport",
+   "texte": "Au football, un penalty se tire à 9 mètres du but.",
+   "explication": "Il se tire à 11 mètres de la ligne de but."
+  },
+  "en": {
+   "categorie": "Sport",
+   "texte": "In football, a penalty is taken 9 metres from the goal.",
+   "explication": "It is taken 11 metres from the goal line."
+  }
+ },
+ {
+  "id": "vf-s-croissant-autriche",
+  "vrai": true,
+  "fr": {
+   "categorie": "Cuisine",
+   "texte": "Le croissant serait inspiré d’une viennoiserie autrichienne.",
+   "explication": "Il viendrait du « kipferl » de Vienne, adapté en France au XIXe siècle avec de la pâte feuilletée."
+  },
+  "en": {
+   "categorie": "Food",
+   "texte": "The croissant is said to come from an Austrian pastry.",
+   "explication": "It is thought to derive from the Viennese “kipferl”, adapted in France in the 19th century with flaky pastry."
+  }
+ },
+ {
+  "id": "vf-s-frites-amerique",
+  "vrai": false,
+  "fr": {
+   "categorie": "Cuisine",
+   "texte": "Les frites sont une invention américaine.",
+   "explication": "La Belgique et la France se disputent leur invention. En anglais, on les appelle d’ailleurs « French fries »."
+  },
+  "en": {
+   "categorie": "Food",
+   "texte": "French fries are an American invention.",
+   "explication": "Belgium and France both claim them. In English, they are even called “French” fries."
+  }
+ },
+ {
+  "id": "vf-s-roquefort-grottes",
+  "vrai": true,
+  "fr": {
+   "categorie": "Cuisine",
+   "texte": "Le roquefort est affiné dans des grottes.",
+   "explication": "Il mûrit dans les caves naturelles de Roquefort-sur-Soulzon, en Aveyron, où l’air frais et humide circule."
+  },
+  "en": {
+   "categorie": "Food",
+   "texte": "Roquefort cheese is aged in caves.",
+   "explication": "It matures in the natural caves of Roquefort-sur-Soulzon, in Aveyron, where cool, damp air flows."
+  }
+ },
+ {
+  "id": "vf-s-wasabi-vrai",
+  "vrai": false,
+  "fr": {
+   "categorie": "Cuisine",
+   "texte": "Le wasabi servi dans la plupart des restaurants est du vrai wasabi.",
+   "explication": "C’est souvent un mélange de raifort, de moutarde et de colorant vert. Le vrai wasabi est rare et cher."
+  },
+  "en": {
+   "categorie": "Food",
+   "texte": "The wasabi served in most restaurants is real wasabi.",
+   "explication": "It is often a mix of horseradish, mustard and green colouring. Real wasabi is rare and expensive."
+  }
+ },
+ {
+  "id": "vf-s-kiosque-turc",
+  "vrai": true,
+  "fr": {
+   "categorie": "Langue",
+   "texte": "Le mot « kiosque » vient du turc.",
+   "explication": "Il vient du turc « köşk », qui désignait un pavillon de jardin."
+  },
+  "en": {
+   "categorie": "Language",
+   "texte": "The word “kiosk” comes from Turkish.",
+   "explication": "It comes from the Turkish “köşk”, a garden pavilion."
+  }
+ },
+ {
+  "id": "vf-s-ok-au-quai",
+  "vrai": false,
+  "fr": {
+   "categorie": "Langue",
+   "texte": "Le mot « OK » vient du français « au quai ».",
+   "explication": "Il viendrait d’une blague de journaux américains de 1839 : « oll korrect », une façon déformée d’écrire « all correct »."
+  },
+  "en": {
+   "categorie": "Language",
+   "texte": "The word “OK” comes from the French “au quai”.",
+   "explication": "It most likely comes from an 1839 American newspaper joke: “oll korrect”, a misspelling of “all correct”."
+  }
+ },
+ {
+  "id": "vf-s-chocolat-mot",
+  "vrai": true,
+  "fr": {
+   "categorie": "Langue",
+   "texte": "Le mot « chocolat » vient d’une langue amérindienne.",
+   "explication": "Il vient du nahuatl, la langue des Aztèques, et nous est arrivé par l’espagnol."
+  },
+  "en": {
+   "categorie": "Language",
+   "texte": "The word “chocolate” comes from a Native American language.",
+   "explication": "It comes from Nahuatl, the language of the Aztecs, and reached us through Spanish."
+  }
+ },
+ {
+  "id": "vf-s-iphone-2007",
+  "vrai": true,
+  "fr": {
+   "categorie": "Technologie",
+   "texte": "Le premier iPhone est sorti en 2007.",
+   "explication": "Il a été présenté en janvier 2007 et mis en vente aux États-Unis en juin."
+  },
+  "en": {
+   "categorie": "Technology",
+   "texte": "The first iPhone came out in 2007.",
+   "explication": "It was unveiled in January 2007 and went on sale in the United States in June."
+  }
+ },
+ {
+  "id": "vf-s-qr-code",
+  "vrai": false,
+  "fr": {
+   "categorie": "Technologie",
+   "texte": "Le QR code a été inventé aux États-Unis.",
+   "explication": "Il a été inventé au Japon en 1994, pour suivre des pièces dans les usines automobiles."
+  },
+  "en": {
+   "categorie": "Technology",
+   "texte": "The QR code was invented in the United States.",
+   "explication": "It was invented in Japan in 1994 to track parts in car factories."
+  }
+ },
+ {
+  "id": "vf-s-bug-insecte",
+  "vrai": true,
+  "fr": {
+   "categorie": "Technologie",
+   "texte": "En 1947, un vrai insecte a été trouvé coincé dans un ordinateur.",
+   "explication": "Une mite bloquait l’ordinateur Mark II, à Harvard. Les ingénieurs l’ont collée dans leur cahier comme premier vrai « bug »."
+  },
+  "en": {
+   "categorie": "Technology",
+   "texte": "In 1947, a real insect was found stuck inside a computer.",
+   "explication": "A moth was jamming the Mark II computer at Harvard. The engineers taped it into their logbook as the first real “bug”."
+  }
+ },
+ {
+  "id": "vf-s-bluetooth-roi",
+  "vrai": true,
+  "fr": {
+   "categorie": "Technologie",
+   "texte": "Le Bluetooth doit son nom à un roi viking.",
+   "explication": "Harald « à la dent bleue » a uni le Danemark et la Norvège au Xe siècle. Le Bluetooth devait, lui aussi, unir les appareils."
+  },
+  "en": {
+   "categorie": "Technology",
+   "texte": "Bluetooth is named after a Viking king.",
+   "explication": "Harald “Bluetooth” united Denmark and Norway in the 10th century. Bluetooth was likewise meant to unite devices."
+  }
+ },
+ {
+  "id": "vf-s-internet-web",
+  "vrai": false,
+  "fr": {
+   "categorie": "Technologie",
+   "texte": "Internet et le Web, c’est la même chose.",
+   "explication": "Internet est le réseau qui relie les ordinateurs. Le Web n’est qu’un des services qui l’utilisent, comme les e-mails."
+  },
+  "en": {
+   "categorie": "Technology",
+   "texte": "The Internet and the Web are the same thing.",
+   "explication": "The Internet is the network linking computers. The Web is just one of the services using it, like email."
+  }
+ },
+ {
+  "id": "vf-s-minitel-80",
+  "vrai": true,
+  "fr": {
+   "categorie": "Technologie",
+   "texte": "Le Minitel est arrivé dans les foyers français au début des années 1980.",
+   "explication": "Il a été distribué en France à partir de 1982. Il a fonctionné jusqu’en 2012."
+  },
+  "en": {
+   "categorie": "Technology",
+   "texte": "The Minitel arrived in French homes in the early 1980s.",
+   "explication": "It was rolled out in France from 1982 and ran until 2012."
+  }
+ },
+ {
+  "id": "vf-s-ford-voiture",
+  "vrai": false,
+  "fr": {
+   "categorie": "Technologie",
+   "texte": "Henry Ford a inventé l’automobile.",
+   "explication": "Karl Benz a construit l’une des premières voitures en 1886. Ford a rendu la voiture populaire grâce au travail à la chaîne."
+  },
+  "en": {
+   "categorie": "Technology",
+   "texte": "Henry Ford invented the car.",
+   "explication": "Karl Benz built one of the first cars in 1886. Ford made cars popular with the assembly line."
+  }
+ },
+ {
+  "id": "vf-s-rubik-hongrie",
+  "vrai": true,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "Le Rubik’s Cube a été inventé par un Hongrois.",
+   "explication": "Ernő Rubik, professeur d’architecture, l’a créé en 1974."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "The Rubik’s Cube was invented by a Hungarian.",
+   "explication": "Ernő Rubik, an architecture teacher, created it in 1974."
+  }
+ },
+ {
+  "id": "vf-s-monopoly-france",
+  "vrai": false,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "Le Monopoly a été inventé en France.",
+   "explication": "Il vient des États-Unis. Il s’inspire d’un jeu créé au début du XXe siècle par une Américaine, Lizzie Magie."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "Monopoly was invented in France.",
+   "explication": "It comes from the United States. It is based on a game created in the early 20th century by an American woman, Lizzie Magie."
+  }
+ },
+ {
+  "id": "vf-s-echecs-dame",
+  "vrai": true,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "Aux échecs, la dame est la pièce la plus puissante.",
+   "explication": "Elle peut se déplacer d’autant de cases qu’elle veut, en ligne droite ou en diagonale."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "In chess, the queen is the most powerful piece.",
+   "explication": "She can move any number of squares in a straight line or diagonally."
+  }
+ },
+ {
+  "id": "vf-s-pere-noel-coca",
+  "vrai": false,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "Le Père Noël est habillé en rouge à cause de Coca-Cola.",
+   "explication": "Il était déjà souvent en rouge avant. Les publicités Coca-Cola des années 1930 ont surtout rendu cette image très célèbre."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "Santa Claus wears red because of Coca-Cola.",
+   "explication": "He was already often shown in red. Coca-Cola’s 1930s ads mainly made that image famous."
+  }
+ },
+ {
+  "id": "vf-s-lego-danemark",
+  "vrai": true,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "Lego est une entreprise danoise.",
+   "explication": "Son nom vient du danois « leg godt », qui veut dire « joue bien »."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "Lego is a Danish company.",
+   "explication": "Its name comes from the Danish “leg godt”, meaning “play well”."
+  }
+ },
+ {
+  "id": "vf-s-semaine-dix-jours",
+  "vrai": false,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "En France, la semaine a toujours eu sept jours.",
+   "explication": "Pendant la Révolution, le calendrier républicain a remplacé la semaine par la « décade », de dix jours."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "In France, the week has always had seven days.",
+   "explication": "During the Revolution, the Republican calendar replaced the week with the “décade”, ten days long."
+  }
+ },
+ {
+  "id": "vf-s-drapeau-nepal",
+  "vrai": true,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "Le drapeau du Népal n’est pas rectangulaire.",
+   "explication": "Il est formé de deux triangles superposés. C’est le seul drapeau national de ce genre."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "Nepal’s flag is not rectangular.",
+   "explication": "It is made of two stacked triangles. It is the only national flag like it."
+  }
+ },
+ {
+  "id": "vf-s-drapeau-blanc",
+  "vrai": false,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Le drapeau français a toujours été bleu, blanc, rouge depuis la Révolution.",
+   "explication": "Entre 1815 et 1830, sous les rois Louis XVIII et Charles X, le drapeau était blanc."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "The French flag has always been blue, white and red since the Revolution.",
+   "explication": "Between 1815 and 1830, under Kings Louis XVIII and Charles X, the flag was white."
+  }
+ },
+ {
+  "id": "vf-s-code-postal",
+  "vrai": true,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "En France, un code postal a cinq chiffres.",
+   "explication": "Les deux premiers chiffres correspondent le plus souvent au numéro du département."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "In France, a postcode has five digits.",
+   "explication": "The first two digits usually match the number of the département."
+  }
+ },
+ {
+  "id": "vf-s-pain-de-mie",
+  "vrai": false,
+  "fr": {
+   "categorie": "Cuisine",
+   "texte": "Le pain de mie s’appelle ainsi car il contient du miel.",
+   "explication": "Il s’appelle ainsi car il est presque entièrement fait de mie, avec une croûte très fine."
+  },
+  "en": {
+   "categorie": "Food",
+   "texte": "Sandwich bread is called “pain de mie” in French because it contains honey (“miel”).",
+   "explication": "It is called that because it is almost all crumb (“mie”), with a very thin crust."
+  }
+ },
+ {
+  "id": "vf-s-jours-planetes",
+  "vrai": true,
+  "fr": {
+   "categorie": "Langue",
+   "texte": "Plusieurs jours de la semaine en français viennent des noms de planètes et de dieux romains.",
+   "explication": "Lundi vient de la Lune, mardi de Mars, mercredi de Mercure, jeudi de Jupiter et vendredi de Vénus."
+  },
+  "en": {
+   "categorie": "Language",
+   "texte": "Several French days of the week come from the names of planets and Roman gods.",
+   "explication": "Lundi comes from the Moon, mardi from Mars, mercredi from Mercury, jeudi from Jupiter and vendredi from Venus."
+  }
+ },
+ {
+  "id": "vf-s-aout-chaleur",
+  "vrai": false,
+  "fr": {
+   "categorie": "Langue",
+   "texte": "Le mois d’août doit son nom à la chaleur.",
+   "explication": "Il doit son nom à l’empereur romain Auguste."
+  },
+  "en": {
+   "categorie": "Language",
+   "texte": "The month of August is named after the heat.",
+   "explication": "It is named after the Roman emperor Augustus."
+  }
+ },
+ {
+  "id": "vf-s-septembre-sept",
+  "vrai": true,
+  "fr": {
+   "categorie": "Langue",
+   "texte": "« Septembre » veut dire « septième mois ».",
+   "explication": "Dans l’ancien calendrier romain, l’année commençait en mars. Septembre était donc le septième mois."
+  },
+  "en": {
+   "categorie": "Language",
+   "texte": "“September” means “seventh month”.",
+   "explication": "In the old Roman calendar, the year began in March, so September was the seventh month."
+  }
+ },
+ {
+  "id": "vf-s-bissextile-cinq",
+  "vrai": false,
+  "fr": {
+   "categorie": "Sciences",
+   "texte": "Une année bissextile revient tous les cinq ans.",
+   "explication": "Elle revient tous les quatre ans, à quelques exceptions près, pour rattraper le temps que met la Terre à faire le tour du Soleil."
+  },
+  "en": {
+   "categorie": "Science",
+   "texte": "A leap year comes around every five years.",
+   "explication": "It comes every four years, with a few exceptions, to keep up with the time Earth takes to orbit the Sun."
+  }
+ },
+ {
+  "id": "vf-s-quatre-japon",
+  "vrai": true,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "Au Japon, le chiffre 4 est vu comme un chiffre qui porte malheur.",
+   "explication": "Une façon de le prononcer, « shi », ressemble au mot qui veut dire « mort »."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "In Japan, the number 4 is seen as unlucky.",
+   "explication": "One way of saying it, “shi”, sounds like the word for “death”."
+  }
+ },
+ {
+  "id": "vf-s-vendredi-13",
+  "vrai": false,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "Le vendredi 13 est vu partout comme un jour de malchance.",
+   "explication": "En Espagne ou en Grèce, c’est plutôt le mardi 13 qui fait peur. Et en France, certains y voient un jour de chance."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "Friday the 13th is seen as unlucky everywhere.",
+   "explication": "In Spain or Greece, Tuesday the 13th is the one people fear. And in France, some see it as a lucky day."
+  }
+ },
+ {
+  "id": "vf-s-santa-nicolas",
+  "vrai": true,
+  "fr": {
+   "categorie": "Culture",
+   "texte": "Le nom « Santa Claus » vient de saint Nicolas.",
+   "explication": "Il vient du néerlandais « Sinterklaas », le nom de saint Nicolas, apporté en Amérique par des colons hollandais."
+  },
+  "en": {
+   "categorie": "Culture",
+   "texte": "The name “Santa Claus” comes from Saint Nicholas.",
+   "explication": "It comes from the Dutch “Sinterklaas”, Saint Nicholas’s name, brought to America by Dutch settlers."
+  }
+ },
+ {
+  "id": "vf-s-premier-timbre",
+  "vrai": false,
+  "fr": {
+   "categorie": "Histoire",
+   "texte": "Le premier timbre-poste a été créé en France.",
+   "explication": "Le premier timbre est anglais : le « Penny Black », en 1840."
+  },
+  "en": {
+   "categorie": "History",
+   "texte": "The first postage stamp was created in France.",
+   "explication": "The first stamp was British: the “Penny Black”, in 1840."
+  }
+ }
+]
