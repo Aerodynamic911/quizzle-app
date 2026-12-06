@@ -7632,5 +7632,3771 @@
    ],
    "n": "In New York, pinball was banned from 1942 to 1976. A player convinced officials by calling his shots before making them: it was a game of skill."
   }
+ },
+ {
+  "id": "j27-feu-artifice",
+  "fr": {
+   "categorie": "Fête",
+   "reponse": "Le feu d'artifice",
+   "alias": [
+    "Feu d'artifice",
+    "Feux d'artifice",
+    "Feu d'artifices"
+   ],
+   "indices": [
+    "On m'a inventé en Chine, il y a plus de mille ans.",
+    "Je suis né de la poudre noire.",
+    "Mes couleurs viennent de métaux : le cuivre pour le bleu, le strontium pour le rouge.",
+    "Je fais « boum » et le public fait « oh ! ».",
+    "On me tire le 14 juillet et la nuit du Nouvel An.",
+    "J'illumine le ciel de gerbes colorées."
+   ],
+   "anecdote": "La couleur la plus difficile à obtenir dans un feu d'artifice est le bleu : elle demande un mélange très précis de cuivre."
+  },
+  "en": {
+   "c": "Celebration",
+   "r": "Fireworks",
+   "a": [
+    "Firework",
+    "Fireworks display"
+   ],
+   "i": [
+    "I was invented in China more than a thousand years ago.",
+    "I was born from black powder.",
+    "My colours come from metals: copper for blue, strontium for red.",
+    "I go “bang” and the crowd goes “ooh!”.",
+    "I am set off on Bastille Day and on New Year's Eve.",
+    "I light up the sky with colourful bursts."
+   ],
+   "n": "The hardest colour to make in fireworks is blue: it needs a very precise copper mixture."
+  }
+ },
+ {
+  "id": "j27-lego",
+  "fr": {
+   "categorie": "Jouet",
+   "reponse": "Les LEGO",
+   "alias": [
+    "Lego",
+    "Légo",
+    "Briques Lego"
+   ],
+   "indices": [
+    "Je suis né au Danemark, dans l'atelier d'un menuisier.",
+    "Mon nom vient de « leg godt », « joue bien » en danois.",
+    "Ma forme actuelle, en plastique, date de 1958.",
+    "Mes pièces de 1958 s'emboîtent encore avec celles d'aujourd'hui.",
+    "Marcher pieds nus sur moi fait très mal.",
+    "Je suis une petite brique à tenons que l'on assemble."
+   ],
+   "anecdote": "Avec six briques LEGO de 2 × 4 tenons, on peut faire plus de 915 millions de combinaisons."
+  },
+  "en": {
+   "c": "Toy",
+   "r": "LEGO",
+   "a": [
+    "Lego",
+    "Lego bricks",
+    "LEGO bricks"
+   ],
+   "i": [
+    "I was born in Denmark, in a carpenter's workshop.",
+    "My name comes from “leg godt”, “play well” in Danish.",
+    "My current plastic form dates from 1958.",
+    "My 1958 pieces still fit with today's.",
+    "Stepping on me barefoot really hurts.",
+    "I am a little studded brick that you build with."
+   ],
+   "n": "With six 2×4 LEGO bricks, you can make more than 915 million combinations."
+  }
+ },
+ {
+  "id": "j27-dakar",
+  "fr": {
+   "categorie": "Sport",
+   "reponse": "Le rallye Dakar",
+   "alias": [
+    "Dakar",
+    "Paris-Dakar",
+    "Rallye Paris-Dakar",
+    "Le Dakar"
+   ],
+   "indices": [
+    "J'ai été créé par le Français Thierry Sabine.",
+    "Ma première édition est partie de Paris fin 1978.",
+    "Je me cours chaque année en janvier.",
+    "Motos, autos, camions et quads y participent.",
+    "Depuis 2020, je me déroule en Arabie saoudite.",
+    "Je porte le nom de la capitale du Sénégal, où j'arrivais autrefois."
+   ],
+   "anecdote": "Le rallye Dakar a quitté l'Afrique en 2009 pour l'Amérique du Sud, puis l'Arabie saoudite en 2020, mais il a gardé son nom."
+  },
+  "en": {
+   "c": "Sport",
+   "r": "The Dakar Rally",
+   "a": [
+    "Dakar",
+    "Paris-Dakar",
+    "Dakar Rally"
+   ],
+   "i": [
+    "I was created by Frenchman Thierry Sabine.",
+    "My first edition left Paris at the end of 1978.",
+    "I am raced every January.",
+    "Motorbikes, cars, trucks and quads take part.",
+    "Since 2020, I have taken place in Saudi Arabia.",
+    "I bear the name of Senegal's capital, where I used to finish."
+   ],
+   "n": "The Dakar Rally left Africa in 2009 for South America, then moved to Saudi Arabia in 2020, but kept its name."
+  }
+ },
+ {
+  "id": "j27-parapluie",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Le parapluie",
+   "alias": [
+    "Parapluie",
+    "Pépin",
+    "Riflard"
+   ],
+   "indices": [
+    "On m'utilisait déjà en Chine et en Égypte, il y a des milliers d'années.",
+    "Au départ, je protégeais surtout du soleil.",
+    "En France, on m'appelle familièrement un « pépin ».",
+    "Ville de Normandie, Cherbourg m'a donné mon film célèbre.",
+    "Je me retourne parfois quand il y a trop de vent.",
+    "On m'ouvre quand il pleut."
+   ],
+   "anecdote": "« Les Parapluies de Cherbourg », de Jacques Demy, a gagné la Palme d'or en 1964. Tous les dialogues y sont chantés."
+  },
+  "en": {
+   "c": "Object",
+   "r": "The umbrella",
+   "a": [
+    "Umbrella",
+    "Brolly"
+   ],
+   "i": [
+    "I was already used in China and Egypt thousands of years ago.",
+    "At first, I mostly protected people from the sun.",
+    "In Britain, I am sometimes called a “brolly”.",
+    "A town in Normandy, Cherbourg, gave me my famous film.",
+    "I sometimes turn inside out when it's too windy.",
+    "You open me when it rains."
+   ],
+   "n": "“The Umbrellas of Cherbourg”, by Jacques Demy, won the Palme d'Or in 1964. All its dialogue is sung."
+  }
+ },
+ {
+  "id": "j27-coccinelle",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "La coccinelle",
+   "alias": [
+    "Coccinelle",
+    "Bête à bon Dieu"
+   ],
+   "indices": [
+    "Je suis un petit coléoptère.",
+    "Les jardiniers m'adorent.",
+    "Je peux dévorer des dizaines de pucerons par jour.",
+    "On m'appelle aussi la « bête à bon Dieu ».",
+    "Une célèbre voiture allemande porte aussi mon nom.",
+    "Je suis rouge avec des points noirs."
+   ],
+   "anecdote": "Contrairement à une idée reçue, le nombre de points d'une coccinelle n'indique pas son âge : il dépend de son espèce."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The ladybird",
+   "a": [
+    "Ladybird",
+    "Ladybug",
+    "Lady beetle"
+   ],
+   "i": [
+    "I am a small beetle.",
+    "Gardeners love me.",
+    "I can eat dozens of aphids a day.",
+    "In French, I am called the “Good Lord's creature”.",
+    "A famous German car shares my nickname in French.",
+    "I am red with black spots."
+   ],
+   "n": "Contrary to popular belief, a ladybird's number of spots doesn't show its age: it depends on its species."
+  }
+ },
+ {
+  "id": "j27-galette-rois",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "La galette des rois",
+   "alias": [
+    "Galette des rois",
+    "Galette",
+    "Gâteau des rois"
+   ],
+   "indices": [
+    "Je suis une tradition de début janvier.",
+    "On me partage pour fêter l'Épiphanie.",
+    "Le plus jeune se cache sous la table pour désigner les parts.",
+    "Je cache une petite figurine, la fève.",
+    "Dans le Nord, je suis souvent fourrée à la frangipane.",
+    "Celui qui trouve la fève devient roi et porte une couronne."
+   ],
+   "anecdote": "Chaque année, une galette géante est offerte au président de la République, mais sans fève : on ne peut pas couronner un roi à l'Élysée."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The King cake",
+   "a": [
+    "King cake",
+    "Galette des rois",
+    "Epiphany cake"
+   ],
+   "i": [
+    "I am a tradition of early January.",
+    "I am shared to celebrate Epiphany.",
+    "The youngest hides under the table to decide who gets each slice.",
+    "I hide a small figurine, the “fève”.",
+    "In northern France, I am often filled with frangipane.",
+    "Whoever finds the figurine becomes king and wears a crown."
+   ],
+   "n": "Every year, a giant King cake is given to the French president, but without a figurine: you can't crown a king at the Élysée Palace."
+  }
+ },
+ {
+  "id": "j27-lunettes",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Les lunettes",
+   "alias": [
+    "Lunettes",
+    "Paire de lunettes"
+   ],
+   "indices": [
+    "Je suis apparue en Italie à la fin du XIIIe siècle.",
+    "Au début, on me tenait à la main ou sur le nez, sans branches.",
+    "Benjamin Franklin a inventé une version à double foyer.",
+    "On me range dans un étui.",
+    "Je corrige la myopie ou la presbytie.",
+    "On me porte sur le nez, avec deux verres."
+   ],
+   "anecdote": "Aujourd'hui, plus de deux Français sur trois portent des lunettes ou des lentilles de contact."
+  },
+  "en": {
+   "c": "Object",
+   "r": "Glasses",
+   "a": [
+    "Glasses",
+    "Spectacles",
+    "Eyeglasses"
+   ],
+   "i": [
+    "I appeared in Italy at the end of the 13th century.",
+    "At first, I was held in the hand or perched on the nose, without arms.",
+    "Benjamin Franklin invented a bifocal version.",
+    "You keep me in a case.",
+    "I correct short-sightedness or long-sightedness.",
+    "You wear me on your nose, with two lenses."
+   ],
+   "n": "Today, more than two in three French adults wear glasses or contact lenses."
+  }
+ },
+ {
+  "id": "j27-brosse-dents",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "La brosse à dents",
+   "alias": [
+    "Brosse à dents",
+    "Brosse a dents"
+   ],
+   "indices": [
+    "Les Chinois en fabriquaient déjà au XVe siècle, avec des poils de cochon.",
+    "En Angleterre, un prisonnier en a fabriqué une avec un os en 1780.",
+    "Mes poils en nylon datent de 1938.",
+    "Les dentistes conseillent de me changer tous les trois mois.",
+    "On m'utilise deux fois par jour, avec du dentifrice.",
+    "Je sers à nettoyer les dents."
+   ],
+   "anecdote": "Les gens choisissent plus souvent de garder leur brosse à dents que leur voiture, selon un célèbre sondage américain de 2003 sur les inventions indispensables."
+  },
+  "en": {
+   "c": "Object",
+   "r": "The toothbrush",
+   "a": [
+    "Toothbrush",
+    "Tooth brush"
+   ],
+   "i": [
+    "The Chinese were already making me in the 15th century, with pig bristles.",
+    "In England, a prisoner made one from a bone in 1780.",
+    "My nylon bristles date from 1938.",
+    "Dentists advise replacing me every three months.",
+    "I am used twice a day, with toothpaste.",
+    "I am used to clean teeth."
+   ],
+   "n": "In a famous 2003 American survey on essential inventions, people chose the toothbrush over the car."
+  }
+ },
+ {
+  "id": "j27-cheval",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le cheval",
+   "alias": [
+    "Cheval",
+    "Chevaux",
+    "Jument",
+    "Poney"
+   ],
+   "indices": [
+    "L'homme m'a domestiqué il y a environ 5 500 ans.",
+    "Je peux dormir debout.",
+    "Mes sabots sont protégés par des fers.",
+    "On mesure ma taille au garrot, et ma puissance a donné une unité pour les moteurs.",
+    "Je hennis, je trotte et je galope.",
+    "On me monte avec une selle et des étriers."
+   ],
+   "anecdote": "Le cheval ne peut pas vomir ni respirer par la bouche : il respire uniquement par le nez."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The horse",
+   "a": [
+    "Horse",
+    "Mare",
+    "Pony"
+   ],
+   "i": [
+    "Humans domesticated me about 5,500 years ago.",
+    "I can sleep standing up.",
+    "My hooves are protected by shoes.",
+    "My height is measured at the withers, and my power gave a unit for engines.",
+    "I neigh, trot and gallop.",
+    "You ride me with a saddle and stirrups."
+   ],
+   "n": "A horse can't vomit or breathe through its mouth: it breathes only through its nose."
+  }
+ },
+ {
+  "id": "j27-miel",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "Le miel",
+   "alias": [
+    "Miel"
+   ],
+   "indices": [
+    "On a retrouvé de moi encore mangeable dans des tombes égyptiennes.",
+    "Je suis fabriqué à partir du nectar des fleurs.",
+    "Il faut des milliers de voyages pour produire une seule cuillère de moi.",
+    "Je peux être liquide ou crémeux.",
+    "L'apiculteur me récolte dans les rayons de cire.",
+    "Les abeilles me fabriquent dans la ruche."
+   ],
+   "anecdote": "Une abeille ne produit qu'environ une demi-cuillère à café de miel dans toute sa vie."
+  },
+  "en": {
+   "c": "Food",
+   "r": "Honey",
+   "a": [
+    "Honey"
+   ],
+   "i": [
+    "Still-edible samples of me have been found in Egyptian tombs.",
+    "I am made from the nectar of flowers.",
+    "It takes thousands of trips to make a single spoonful of me.",
+    "I can be runny or creamy.",
+    "The beekeeper collects me from the wax combs.",
+    "Bees make me in the hive."
+   ],
+   "n": "A single bee makes only about half a teaspoon of honey in its whole life."
+  }
+ },
+ {
+  "id": "j27-frigo",
+  "fr": {
+   "categorie": "Invention",
+   "reponse": "Le réfrigérateur",
+   "alias": [
+    "Réfrigérateur",
+    "Frigo",
+    "Frigidaire",
+    "Refrigerateur"
+   ],
+   "indices": [
+    "Avant moi, on achetait des blocs de glace pour garder les aliments.",
+    "Je suis entré dans les cuisines au XXe siècle.",
+    "Un gaz circule dans mes tuyaux pour aspirer la chaleur.",
+    "Mon arrière est chaud alors que mon intérieur est froid.",
+    "On colle souvent des magnets sur ma porte.",
+    "On m'appelle souvent « frigo »."
+   ],
+   "anecdote": "Le mot « frigidaire » vient d'une marque américaine. Il est devenu un nom commun, comme « frigo »."
+  },
+  "en": {
+   "c": "Invention",
+   "r": "The fridge",
+   "a": [
+    "Fridge",
+    "Refrigerator",
+    "Icebox"
+   ],
+   "i": [
+    "Before me, people bought blocks of ice to keep food.",
+    "I arrived in kitchens in the 20th century.",
+    "A gas flows through my pipes to draw heat away.",
+    "My back is warm while my inside is cold.",
+    "People often stick magnets on my door.",
+    "I keep food cold in the kitchen."
+   ],
+   "n": "The French word “frigidaire” comes from an American brand, Frigidaire. It became a common noun, like “frigo”."
+  }
+ },
+ {
+  "id": "j27-marseille",
+  "fr": {
+   "categorie": "Ville",
+   "reponse": "Marseille",
+   "alias": [
+    "Marseilles"
+   ],
+   "indices": [
+    "Des Grecs m'ont fondée il y a environ 2 600 ans.",
+    "Je suis la plus ancienne ville de France.",
+    "On m'appelle la « cité phocéenne ».",
+    "Mon Vieux-Port est mon cœur, et Notre-Dame-de-la-Garde veille sur moi.",
+    "On y déguste la bouillabaisse.",
+    "Je suis la deuxième ville de France, au bord de la Méditerranée."
+   ],
+   "anecdote": "Le château d'If, au large de Marseille, est la prison où Alexandre Dumas enferme Edmond Dantès, le futur comte de Monte-Cristo."
+  },
+  "en": {
+   "c": "City",
+   "r": "Marseille",
+   "a": [
+    "Marseilles"
+   ],
+   "i": [
+    "Greeks founded me about 2,600 years ago.",
+    "I am the oldest city in France.",
+    "I am nicknamed the “Phocaean city”.",
+    "My Old Port is my heart, and Notre-Dame-de-la-Garde watches over me.",
+    "People eat bouillabaisse here.",
+    "I am France's second-largest city, on the Mediterranean."
+   ],
+   "n": "The Château d'If, off Marseille, is the prison where Alexandre Dumas locks up Edmond Dantès, the future Count of Monte Cristo."
+  }
+ },
+ {
+  "id": "j27-pinocchio",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "Pinocchio",
+   "alias": [
+    "Pinocchio"
+   ],
+   "indices": [
+    "Je suis né en Italie, sous la plume de Carlo Collodi, en 1881.",
+    "Un menuisier, Geppetto, m'a fabriqué.",
+    "Un criquet essaie d'être ma conscience.",
+    "J'ai été avalé par un énorme poisson.",
+    "Je suis une marionnette de bois qui rêve de devenir un vrai garçon.",
+    "Mon nez s'allonge quand je mens."
+   ],
+   "anecdote": "Dans le livre d'origine de Collodi, Pinocchio écrase le Grillon-Parlant d'un coup de marteau dès sa première rencontre."
+  },
+  "en": {
+   "c": "Character",
+   "r": "Pinocchio",
+   "a": [
+    "Pinocchio"
+   ],
+   "i": [
+    "I was born in Italy, written by Carlo Collodi in 1881.",
+    "A carpenter, Geppetto, made me.",
+    "A cricket tries to be my conscience.",
+    "I was swallowed by a huge fish.",
+    "I am a wooden puppet who dreams of becoming a real boy.",
+    "My nose grows when I tell a lie."
+   ],
+   "n": "In Collodi's original book, Pinocchio squashes the Talking Cricket with a hammer at their first meeting."
+  }
+ },
+ {
+  "id": "j27-vache",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "La vache",
+   "alias": [
+    "Vache",
+    "Vaches"
+   ],
+   "indices": [
+    "J'ai quatre estomacs, ou plutôt un estomac en quatre parties.",
+    "Je rumine pendant des heures.",
+    "Je peux boire plus de 100 litres d'eau par jour.",
+    "En Normandie, je suis souvent tachetée de blanc et de marron.",
+    "On porte des cloches à mon cou dans les alpages.",
+    "Je meugle et je donne du lait."
+   ],
+   "anecdote": "Une vache laitière peut donner plus de 30 litres de lait par jour. En Inde, elle est sacrée pour les hindous."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The cow",
+   "a": [
+    "Cow",
+    "Cows",
+    "Cattle"
+   ],
+   "i": [
+    "I have four stomachs, or rather one stomach in four parts.",
+    "I chew the cud for hours.",
+    "I can drink more than 100 litres of water a day.",
+    "In Normandy, I am often patched with white and brown.",
+    "In mountain pastures, bells hang from my neck.",
+    "I moo and give milk."
+   ],
+   "n": "A dairy cow can give more than 30 litres of milk a day. In India, she is sacred to Hindus."
+  }
+ },
+ {
+  "id": "j27-fraise",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "La fraise",
+   "alias": [
+    "Fraise",
+    "Fraises"
+   ],
+   "indices": [
+    "Je suis originaire des bois d'Europe, mais aussi d'Amérique.",
+    "Ma variété moderne est née du croisement d'espèces américaines.",
+    "Botaniquement, je ne suis pas vraiment un fruit : mes petits grains le sont.",
+    "J'ai environ 200 graines à l'extérieur.",
+    "On me déguste au printemps, avec de la chantilly.",
+    "Je suis rouge et sucrée, et je pousse au ras du sol."
+   ],
+   "anecdote": "La fraise moderne vient d'un croisement fait en Bretagne au XVIIIe siècle : un officier, Amédée-François Frézier, avait rapporté des plants du Chili."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The strawberry",
+   "a": [
+    "Strawberry",
+    "Strawberries"
+   ],
+   "i": [
+    "I am native to the woods of Europe, but also to the Americas.",
+    "My modern variety comes from crossing American species.",
+    "Botanically, I am not really a fruit: my little seeds are.",
+    "I have about 200 seeds on the outside.",
+    "I am eaten in spring, with whipped cream.",
+    "I am red and sweet, and I grow close to the ground."
+   ],
+   "n": "The modern strawberry comes from a cross made in Brittany in the 18th century: an officer, Amédée-François Frézier, had brought plants back from Chile."
+  }
+ },
+ {
+  "id": "j27-pacifique",
+  "fr": {
+   "categorie": "Nature",
+   "reponse": "L'océan Pacifique",
+   "alias": [
+    "Pacifique",
+    "Océan Pacifique",
+    "Ocean Pacifique"
+   ],
+   "indices": [
+    "Je couvre près d'un tiers de la surface de la Terre.",
+    "Magellan m'a donné mon nom, car il m'a trouvé calme.",
+    "Ma fosse des Mariannes descend à près de 11 000 mètres.",
+    "Le « cercle de feu », plein de volcans, fait le tour de mes côtes.",
+    "Tahiti, Hawaï et la Nouvelle-Calédonie sont dans mes eaux.",
+    "Je suis le plus grand océan du monde."
+   ],
+   "anecdote": "L'océan Pacifique est plus grand que toutes les terres émergées de la planète réunies."
+  },
+  "en": {
+   "c": "Nature",
+   "r": "The Pacific Ocean",
+   "a": [
+    "Pacific",
+    "Pacific Ocean"
+   ],
+   "i": [
+    "I cover almost a third of the Earth's surface.",
+    "Magellan named me, because he found me calm.",
+    "My Mariana Trench goes down nearly 11,000 metres.",
+    "The “Ring of Fire”, full of volcanoes, circles my shores.",
+    "Tahiti, Hawaii and New Caledonia are in my waters.",
+    "I am the largest ocean in the world."
+   ],
+   "n": "The Pacific Ocean is larger than all the land on Earth put together."
+  }
+ },
+ {
+  "id": "j27-allumette",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "L'allumette",
+   "alias": [
+    "Allumette",
+    "Allumettes"
+   ],
+   "indices": [
+    "Ma version à friction a été inventée par un pharmacien anglais en 1826.",
+    "Au début, je dégageais une odeur terrible et je pouvais exploser.",
+    "Ma version « de sûreté » a été mise au point en Suède.",
+    "Je suis un petit bâton de bois avec un bout rouge.",
+    "On me frotte sur le côté de ma boîte.",
+    "Je sers à allumer un feu ou une bougie."
+   ],
+   "anecdote": "Les premières allumettes au phosphore blanc rendaient malades les ouvrières qui les fabriquaient. Ce phosphore a été interdit au début du XXe siècle."
+  },
+  "en": {
+   "c": "Object",
+   "r": "The match",
+   "a": [
+    "Match",
+    "Matchstick",
+    "Matches"
+   ],
+   "i": [
+    "My friction version was invented by an English chemist in 1826.",
+    "At first, I gave off a terrible smell and could explode.",
+    "My “safety” version was developed in Sweden.",
+    "I am a small wooden stick with a red tip.",
+    "You strike me on the side of my box.",
+    "I am used to light a fire or a candle."
+   ],
+   "n": "Early white-phosphorus matches made the workers who made them ill. That phosphorus was banned in the early 20th century."
+  }
+ },
+ {
+  "id": "j27-grenouille",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "La grenouille",
+   "alias": [
+    "Grenouille",
+    "Grenouilles",
+    "Rainette"
+   ],
+   "indices": [
+    "Je suis un amphibien.",
+    "Je respire en partie par la peau.",
+    "Quand je suis petite, je n'ai pas de pattes et j'ai une queue.",
+    "J'attrape les insectes avec ma langue collante.",
+    "Je saute très loin et je coasse.",
+    "Je suis verte et je vis près des mares."
+   ],
+   "anecdote": "Le têtard se transforme en grenouille : c'est la métamorphose. Ses pattes arrière poussent en premier."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The frog",
+   "a": [
+    "Frog",
+    "Frogs",
+    "Tree frog"
+   ],
+   "i": [
+    "I am an amphibian.",
+    "I partly breathe through my skin.",
+    "When I am young, I have no legs and I have a tail.",
+    "I catch insects with my sticky tongue.",
+    "I jump a long way and I croak.",
+    "I am green and I live near ponds."
+   ],
+   "n": "A tadpole turns into a frog: this is metamorphosis. Its back legs grow first."
+  }
+ },
+ {
+  "id": "j27-cendrillon",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "Cendrillon",
+   "alias": [
+    "Cinderella",
+    "Cendrillon"
+   ],
+   "indices": [
+    "Mon histoire est très ancienne, et Charles Perrault l'a écrite en 1697.",
+    "Je vis avec une belle-mère et deux demi-sœurs méchantes.",
+    "Je dors près de la cheminée, dans la cendre.",
+    "Une fée transforme une citrouille en carrosse.",
+    "Je dois rentrer avant minuit.",
+    "Je perds une pantoufle de verre au bal du prince."
+   ],
+   "anecdote": "Certains pensent que la pantoufle de « verre » était d'abord en « vair », une fourrure. Mais Perrault a bien écrit « verre »."
+  },
+  "en": {
+   "c": "Character",
+   "r": "Cinderella",
+   "a": [
+    "Cinderella",
+    "Cendrillon"
+   ],
+   "i": [
+    "My story is very old, and Charles Perrault wrote it down in 1697.",
+    "I live with a stepmother and two wicked stepsisters.",
+    "I sleep by the fireplace, in the ashes.",
+    "A fairy turns a pumpkin into a carriage.",
+    "I must be home before midnight.",
+    "I lose a glass slipper at the prince's ball."
+   ],
+   "n": "Some say the “glass” slipper was originally “vair”, a fur, in French. But Perrault did write “verre”, glass."
+  }
+ },
+ {
+  "id": "j27-bougie",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "La bougie",
+   "alias": [
+    "Bougie",
+    "Chandelle",
+    "Bougies"
+   ],
+   "indices": [
+    "Les Romains me fabriquaient avec de la graisse animale.",
+    "Mon nom vient d'une ville d'Algérie qui exportait de la cire.",
+    "Je suis faite de cire ou de paraffine, avec une mèche.",
+    "On me met sur les gâteaux d'anniversaire.",
+    "On souffle sur moi en faisant un vœu.",
+    "J'éclaire avec une petite flamme."
+   ],
+   "anecdote": "Le mot « bougie » vient de Béjaïa, en Algérie, appelée autrefois Bougie : la ville exportait de la cire au Moyen Âge."
+  },
+  "en": {
+   "c": "Object",
+   "r": "The candle",
+   "a": [
+    "Candle",
+    "Candles"
+   ],
+   "i": [
+    "The Romans made me from animal fat.",
+    "My French name comes from an Algerian town that exported wax.",
+    "I am made of wax or paraffin, with a wick.",
+    "I am put on birthday cakes.",
+    "You blow me out while making a wish.",
+    "I give light with a little flame."
+   ],
+   "n": "The French word “bougie” comes from Béjaïa, in Algeria, once called Bougie: the town exported wax in the Middle Ages."
+  }
+ },
+ {
+  "id": "j27-loire",
+  "fr": {
+   "categorie": "Nature",
+   "reponse": "La Loire",
+   "alias": [
+    "Loire",
+    "Fleuve Loire"
+   ],
+   "indices": [
+    "Je prends ma source au mont Gerbier-de-Jonc, en Ardèche.",
+    "Je mesure plus de 1 000 kilomètres.",
+    "On me surnomme « le dernier fleuve sauvage d'Europe ».",
+    "Je traverse Orléans, Tours et Nantes.",
+    "Des dizaines de châteaux célèbres bordent mes rives.",
+    "Je suis le plus long fleuve de France."
+   ],
+   "anecdote": "La Loire mesure environ 1 000 km. Son lit plein de bancs de sable rend la navigation difficile."
+  },
+  "en": {
+   "c": "Nature",
+   "r": "The Loire",
+   "a": [
+    "Loire",
+    "Loire River",
+    "River Loire"
+   ],
+   "i": [
+    "My source is at Mont Gerbier de Jonc, in the Ardèche.",
+    "I am more than 1,000 kilometres long.",
+    "I am nicknamed “Europe's last wild river”.",
+    "I flow through Orléans, Tours and Nantes.",
+    "Dozens of famous châteaux line my banks.",
+    "I am the longest river in France."
+   ],
+   "n": "The Loire is about 1,000 km long. Its bed, full of sandbanks, makes it hard to navigate."
+  }
+ },
+ {
+  "id": "j27-cochon",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le cochon",
+   "alias": [
+    "Cochon",
+    "Porc",
+    "Cochons",
+    "Truie"
+   ],
+   "indices": [
+    "Je suis un animal très intelligent, plus que le chien selon certains tests.",
+    "Je me roule dans la boue pour me rafraîchir.",
+    "Je ne transpire presque pas.",
+    "Mon odorat est si fin qu'on m'utilise pour trouver des truffes.",
+    "Je fais « groin groin ».",
+    "Je suis rose, avec une queue en tire-bouchon."
+   ],
+   "anecdote": "Le cochon est très propre : il sépare son coin pour dormir de son coin pour ses besoins quand il a assez de place."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The pig",
+   "a": [
+    "Pig",
+    "Hog",
+    "Swine",
+    "Sow"
+   ],
+   "i": [
+    "I am a very intelligent animal, smarter than a dog in some tests.",
+    "I roll in mud to cool off.",
+    "I hardly sweat at all.",
+    "My sense of smell is so keen that I am used to find truffles.",
+    "I oink.",
+    "I am pink, with a corkscrew tail."
+   ],
+   "n": "Pigs are very clean: given enough space, they keep their sleeping area separate from their toilet area."
+  }
+ },
+ {
+  "id": "j27-banane",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "La banane",
+   "alias": [
+    "Banane",
+    "Bananes"
+   ],
+   "indices": [
+    "Je pousse sur une plante géante qui n'est pas un arbre.",
+    "Je grandis en régime, la pointe vers le haut.",
+    "Je suis légèrement radioactive, à cause du potassium que je contiens.",
+    "Les sportifs m'adorent pour mon énergie.",
+    "Mon écorce est glissante dans les dessins animés.",
+    "Je suis jaune et courbée."
+   ],
+   "anecdote": "Le bananier est la plus grande plante herbacée du monde : son « tronc » est fait de feuilles enroulées."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The banana",
+   "a": [
+    "Banana",
+    "Bananas"
+   ],
+   "i": [
+    "I grow on a giant plant that isn't a tree.",
+    "I grow in bunches, tip pointing upwards.",
+    "I am slightly radioactive, because of the potassium I contain.",
+    "Athletes love me for my energy.",
+    "My skin is slippery in cartoons.",
+    "I am yellow and curved."
+   ],
+   "n": "The banana plant is the largest herb in the world: its “trunk” is made of rolled-up leaves."
+  }
+ },
+ {
+  "id": "j27-robin-des-bois",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "Robin des Bois",
+   "alias": [
+    "Robin Hood",
+    "Robin des bois"
+   ],
+   "indices": [
+    "Je suis un héros de légendes anglaises du Moyen Âge.",
+    "Je vis caché dans la forêt de Sherwood.",
+    "Mon ennemi est le shérif de Nottingham.",
+    "Mon ami Petit Jean est un géant au grand cœur.",
+    "Je suis un archer d'une précision incroyable.",
+    "Je vole aux riches pour donner aux pauvres."
+   ],
+   "anecdote": "On ne sait pas si Robin des Bois a existé. Les premières ballades qui parlent de lui datent du XVe siècle."
+  },
+  "en": {
+   "c": "Character",
+   "r": "Robin Hood",
+   "a": [
+    "Robin Hood"
+   ],
+   "i": [
+    "I am a hero of medieval English legends.",
+    "I hide in Sherwood Forest.",
+    "My enemy is the Sheriff of Nottingham.",
+    "My friend Little John is a kind-hearted giant.",
+    "I am an incredibly accurate archer.",
+    "I rob the rich to give to the poor."
+   ],
+   "n": "Nobody knows whether Robin Hood really existed. The first ballads about him date from the 15th century."
+  }
+ },
+ {
+  "id": "j27-machine-laver",
+  "fr": {
+   "categorie": "Invention",
+   "reponse": "La machine à laver",
+   "alias": [
+    "Machine à laver",
+    "Lave-linge",
+    "Machine a laver"
+   ],
+   "indices": [
+    "Mes premières versions se tournaient à la main avec une manivelle.",
+    "Mes modèles électriques sont apparus au début du XXe siècle.",
+    "J'ai libéré des heures de travail chaque semaine.",
+    "J'ai un tambour qui tourne très vite pour l'essorage.",
+    "On me charge de lessive et d'adoucissant.",
+    "Je lave le linge sale."
+   ],
+   "anecdote": "Les chaussettes perdues dans la machine à laver sont devenues une blague mondiale. En réalité, elles se coincent souvent sous le joint du hublot."
+  },
+  "en": {
+   "c": "Invention",
+   "r": "The washing machine",
+   "a": [
+    "Washing machine",
+    "Washer",
+    "Washer machine"
+   ],
+   "i": [
+    "My first versions were turned by hand with a crank.",
+    "My electric models appeared in the early 20th century.",
+    "I freed up hours of work every week.",
+    "I have a drum that spins very fast for the spin cycle.",
+    "You load me with detergent and softener.",
+    "I wash dirty laundry."
+   ],
+   "n": "Socks lost in the washing machine are a worldwide joke. In fact, they often get stuck under the door seal."
+  }
+ },
+ {
+  "id": "j27-cigogne",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "La cigogne",
+   "alias": [
+    "Cigogne",
+    "Cigogne blanche"
+   ],
+   "indices": [
+    "Je suis un grand oiseau migrateur.",
+    "Je passe l'hiver en Afrique.",
+    "Je construis d'énormes nids sur les toits et les clochers.",
+    "Je claque du bec pour communiquer.",
+    "Je suis l'emblème de l'Alsace.",
+    "Selon la légende, j'apporte les bébés."
+   ],
+   "anecdote": "Les cigognes avaient presque disparu d'Alsace dans les années 1970. Grâce à des programmes de protection, elles sont aujourd'hui des centaines."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The stork",
+   "a": [
+    "Stork",
+    "White stork"
+   ],
+   "i": [
+    "I am a large migratory bird.",
+    "I spend the winter in Africa.",
+    "I build huge nests on roofs and church towers.",
+    "I clatter my beak to communicate.",
+    "I am the emblem of Alsace, in France.",
+    "Legend says I deliver babies."
+   ],
+   "n": "Storks had almost vanished from Alsace in the 1970s. Thanks to protection programmes, there are now hundreds."
+  }
+ },
+ {
+  "id": "j27-dents",
+  "fr": {
+   "categorie": "Corps humain",
+   "reponse": "Les dents",
+   "alias": [
+    "Dents",
+    "Dent",
+    "La dent"
+   ],
+   "indices": [
+    "Mon émail est la matière la plus dure du corps humain.",
+    "Les enfants en ont 20, les adultes 32.",
+    "Les premières tombent vers 6 ans.",
+    "La petite souris passe quand l'une d'elles tombe.",
+    "Il y a des incisives, des canines et des molaires.",
+    "On les brosse matin et soir."
+   ],
+   "anecdote": "Dans de nombreux pays anglophones, ce n'est pas une petite souris mais une fée, la « Tooth Fairy », qui récupère les dents de lait."
+  },
+  "en": {
+   "c": "Human body",
+   "r": "Teeth",
+   "a": [
+    "Teeth",
+    "Tooth"
+   ],
+   "i": [
+    "My enamel is the hardest substance in the human body.",
+    "Children have 20 of us, adults 32.",
+    "The first ones fall out around age 6.",
+    "The tooth fairy comes when one of us falls out.",
+    "There are incisors, canines and molars.",
+    "People brush us morning and night."
+   ],
+   "n": "In France, it isn't a fairy but a little mouse, “la petite souris”, that collects baby teeth."
+  }
+ },
+ {
+  "id": "j27-citron",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "Le citron",
+   "alias": [
+    "Citron",
+    "Citrons"
+   ],
+   "indices": [
+    "Je viens d'Asie, et les Arabes m'ont apporté en Europe.",
+    "Les marins me mangeaient pour éviter le scorbut.",
+    "Je suis plein de vitamine C.",
+    "Mon jus empêche les fruits coupés de noircir.",
+    "Je suis très acide, et on fait la grimace en me croquant.",
+    "Je suis un agrume jaune."
+   ],
+   "anecdote": "Au XVIIIe siècle, la marine britannique donnait du jus d'agrumes aux marins contre le scorbut. D'où leur surnom de « limeys »."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The lemon",
+   "a": [
+    "Lemon",
+    "Lemons"
+   ],
+   "i": [
+    "I come from Asia, and the Arabs brought me to Europe.",
+    "Sailors ate me to avoid scurvy.",
+    "I am full of vitamin C.",
+    "My juice stops cut fruit from turning brown.",
+    "I am very sour, and people pull a face when they bite me.",
+    "I am a yellow citrus fruit."
+   ],
+   "n": "In the 18th century, the Royal Navy gave sailors citrus juice against scurvy. That is why they were nicknamed “limeys”."
+  }
+ },
+ {
+  "id": "j27-asterix",
+  "fr": {
+   "categorie": "BD",
+   "reponse": "Astérix",
+   "alias": [
+    "Asterix",
+    "Astérix le Gaulois"
+   ],
+   "indices": [
+    "Je suis né en 1959, dans le journal Pilote.",
+    "Mes créateurs sont René Goscinny et Albert Uderzo.",
+    "Mon village résiste encore et toujours à l'envahisseur romain.",
+    "Le druide Panoramix prépare ma potion magique.",
+    "Mon meilleur ami livre des menhirs et est tombé dans la marmite.",
+    "Je suis un petit Gaulois moustachu au casque ailé."
+   ],
+   "anecdote": "Les albums d'Astérix ont été traduits dans plus de 100 langues et dialectes, dont le latin et le grec ancien."
+  },
+  "en": {
+   "c": "Comics",
+   "r": "Asterix",
+   "a": [
+    "Asterix",
+    "Astérix",
+    "Asterix the Gaul"
+   ],
+   "i": [
+    "I was born in 1959, in Pilote magazine.",
+    "My creators are René Goscinny and Albert Uderzo.",
+    "My village still holds out against the Roman invaders.",
+    "The druid Getafix brews my magic potion.",
+    "My best friend delivers menhirs and fell into the cauldron.",
+    "I am a small moustached Gaul with a winged helmet."
+   ],
+   "n": "Asterix books have been translated into more than 100 languages and dialects, including Latin and Ancient Greek."
+  }
+ },
+ {
+  "id": "j27-aspirateur",
+  "fr": {
+   "categorie": "Invention",
+   "reponse": "L'aspirateur",
+   "alias": [
+    "Aspirateur"
+   ],
+   "indices": [
+    "Mes premiers modèles, vers 1900, étaient tirés par des chevaux.",
+    "On me garait dans la rue et un long tuyau entrait dans la maison.",
+    "J'ai d'abord été une machine bruyante et énorme.",
+    "Certains de mes modèles se promènent seuls dans la maison.",
+    "Je fais du bruit et j'avale la poussière.",
+    "On me passe sur les tapis et le sol."
+   ],
+   "anecdote": "Le premier aspirateur motorisé, inventé par l'Anglais Hubert Cecil Booth en 1901, était si gros qu'il fallait le transporter dans une charrette."
+  },
+  "en": {
+   "c": "Invention",
+   "r": "The vacuum cleaner",
+   "a": [
+    "Vacuum cleaner",
+    "Vacuum",
+    "Hoover"
+   ],
+   "i": [
+    "My first models, around 1900, were pulled by horses.",
+    "I was parked in the street with a long hose going into the house.",
+    "At first I was a huge, noisy machine.",
+    "Some of my models wander round the house on their own.",
+    "I am noisy and I swallow dust.",
+    "You run me over carpets and floors."
+   ],
+   "n": "The first powered vacuum cleaner, invented by Englishman Hubert Cecil Booth in 1901, was so big it had to be moved on a cart."
+  }
+ },
+ {
+  "id": "j27-orque",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "L'orque",
+   "alias": [
+    "Orque",
+    "Épaulard",
+    "Baleine tueuse"
+   ],
+   "indices": [
+    "Je vis dans tous les océans, du pôle à l'équateur.",
+    "Je suis en réalité le plus grand des dauphins.",
+    "Je vis en famille, menée par une grand-mère.",
+    "Je chasse même les phoques et les requins.",
+    "Ma nageoire dorsale peut mesurer près de deux mètres.",
+    "Je suis noire et blanche, et on m'appelle « baleine tueuse »."
+   ],
+   "anecdote": "Chaque groupe d'orques a ses propres « dialectes » : des cris que les autres groupes ne partagent pas."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The orca",
+   "a": [
+    "Orca",
+    "Killer whale"
+   ],
+   "i": [
+    "I live in every ocean, from the poles to the equator.",
+    "I am actually the largest member of the dolphin family.",
+    "I live in a family led by a grandmother.",
+    "I even hunt seals and sharks.",
+    "My dorsal fin can be nearly two metres tall.",
+    "I am black and white, and I am called the “killer whale”."
+   ],
+   "n": "Each orca group has its own “dialect”: calls that other groups don't share."
+  }
+ },
+ {
+  "id": "j27-chandeleur",
+  "fr": {
+   "categorie": "Fête",
+   "reponse": "La Chandeleur",
+   "alias": [
+    "Chandeleur",
+    "Fête des chandelles"
+   ],
+   "indices": [
+    "Je suis une fête qui tombe chaque année le 2 février.",
+    "Mon nom vient des chandelles que l'on allumait à l'église.",
+    "On dit qu'à cette date, l'hiver cesse ou reprend des forces.",
+    "Une tradition veut qu'on tienne une pièce dans la main pour faire sauter la poêle.",
+    "Cela porterait bonheur et argent pour l'année.",
+    "Ce jour-là, en France, on mange des crêpes."
+   ],
+   "anecdote": "On dit que les crêpes, rondes et dorées, rappellent le soleil qui revient après l'hiver."
+  },
+  "en": {
+   "c": "Celebration",
+   "r": "Candlemas",
+   "a": [
+    "Candlemas",
+    "La Chandeleur",
+    "Chandeleur"
+   ],
+   "i": [
+    "I am a holiday that falls every year on 2 February.",
+    "My name comes from the candles lit in church.",
+    "It is said that on this day winter either ends or grows stronger.",
+    "One tradition is to hold a coin while flipping the pan.",
+    "It is supposed to bring luck and money for the year.",
+    "On this day, the French eat crêpes."
+   ],
+   "n": "It is said that crêpes, round and golden, are a reminder of the sun returning after winter."
+  }
+ },
+ {
+  "id": "j27-crayon",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Le crayon à papier",
+   "alias": [
+    "Crayon",
+    "Crayon de papier",
+    "Crayon gris",
+    "Crayon à papier"
+   ],
+   "indices": [
+    "Ma mine n'a jamais contenu de plomb.",
+    "Elle est faite de graphite mélangé à de l'argile.",
+    "Un Français, Nicolas-Jacques Conté, a mis au point ma recette en 1795.",
+    "On me taille avec un taille-crayon.",
+    "Je porte souvent une gomme au bout.",
+    "J'écris en gris, et on peut m'effacer."
+   ],
+   "anecdote": "Un crayon à papier peut tracer une ligne d'environ 50 kilomètres avant d'être usé."
+  },
+  "en": {
+   "c": "Object",
+   "r": "The pencil",
+   "a": [
+    "Pencil",
+    "Lead pencil"
+   ],
+   "i": [
+    "My “lead” has never contained any lead.",
+    "It is made of graphite mixed with clay.",
+    "A Frenchman, Nicolas-Jacques Conté, perfected my recipe in 1795.",
+    "You sharpen me with a sharpener.",
+    "I often have a rubber on the end.",
+    "I write in grey, and you can rub me out."
+   ],
+   "n": "A pencil can draw a line about 50 kilometres long before it is used up."
+  }
+ },
+ {
+  "id": "j27-lyon",
+  "fr": {
+   "categorie": "Ville",
+   "reponse": "Lyon",
+   "alias": [
+    "Lugdunum"
+   ],
+   "indices": [
+    "Les Romains m'ont fondée sous le nom de Lugdunum.",
+    "J'ai été la capitale de la soie en Europe.",
+    "Les frères Lumière y ont tourné le premier film.",
+    "Chaque 8 décembre, des milliers de lumignons éclairent mes fenêtres.",
+    "Le Rhône et la Saône se rejoignent chez moi.",
+    "On m'appelle la capitale de la gastronomie, avec mes bouchons."
+   ],
+   "anecdote": "À Lyon, les « traboules » sont des passages secrets à travers les immeubles. Les canuts, ouvriers de la soie, les utilisaient pour transporter leurs tissus à l'abri."
+  },
+  "en": {
+   "c": "City",
+   "r": "Lyon",
+   "a": [
+    "Lyons",
+    "Lugdunum"
+   ],
+   "i": [
+    "The Romans founded me as Lugdunum.",
+    "I was Europe's silk capital.",
+    "The Lumière brothers shot the first film here.",
+    "Every 8 December, thousands of candles light up my windows.",
+    "The Rhône and the Saône meet here.",
+    "I am called the capital of French gastronomy, with my “bouchons”."
+   ],
+   "n": "In Lyon, “traboules” are hidden passages through buildings. Silk workers used them to carry their fabrics under shelter."
+  }
+ },
+ {
+  "id": "j27-cygne",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le cygne",
+   "alias": [
+    "Cygne",
+    "Cygnes",
+    "Cygne blanc"
+   ],
+   "indices": [
+    "Je suis un grand oiseau qui vit sur les lacs et les rivières.",
+    "Je peux peser plus de 10 kilos.",
+    "Mon petit est gris et s'appelle un cygneau.",
+    "Je reste souvent avec le même partenaire toute ma vie.",
+    "Au Royaume-Uni, ceux de la Tamise appartiennent en partie au roi.",
+    "Je suis blanc, avec un long cou gracieux."
+   ],
+   "anecdote": "Dans le conte d'Andersen « Le Vilain Petit Canard », l'oiseau moqué découvre qu'il est en réalité un cygne."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The swan",
+   "a": [
+    "Swan",
+    "Swans",
+    "Mute swan"
+   ],
+   "i": [
+    "I am a large bird that lives on lakes and rivers.",
+    "I can weigh more than 10 kilos.",
+    "My young are grey and called cygnets.",
+    "I often stay with the same mate for life.",
+    "In the United Kingdom, some of those on the Thames belong to the King.",
+    "I am white, with a long, graceful neck."
+   ],
+   "n": "In Andersen's tale “The Ugly Duckling”, the bird everyone mocks turns out to be a swan."
+  }
+ },
+ {
+  "id": "j27-nouvel-an-chinois",
+  "fr": {
+   "categorie": "Fête",
+   "reponse": "Le Nouvel An chinois",
+   "alias": [
+    "Nouvel An chinois",
+    "Fête du Printemps",
+    "Nouvel an lunaire"
+   ],
+   "indices": [
+    "Ma date change chaque année, entre fin janvier et fin février.",
+    "Je suis aussi appelé la fête du Printemps.",
+    "Chaque année porte le nom d'un des douze animaux.",
+    "On offre de l'argent dans des enveloppes rouges.",
+    "Des danses du dragon et du lion défilent dans les rues.",
+    "Je suis la plus grande fête de l'année en Chine."
+   ],
+   "anecdote": "Le Nouvel An chinois provoque chaque année la plus grande migration humaine du monde : des centaines de millions de personnes rentrent dans leur famille."
+  },
+  "en": {
+   "c": "Celebration",
+   "r": "Chinese New Year",
+   "a": [
+    "Chinese New Year",
+    "Lunar New Year",
+    "Spring Festival"
+   ],
+   "i": [
+    "My date changes every year, between late January and late February.",
+    "I am also called the Spring Festival.",
+    "Each year is named after one of twelve animals.",
+    "People give money in red envelopes.",
+    "Dragon and lion dances parade through the streets.",
+    "I am the biggest holiday of the year in China."
+   ],
+   "n": "Chinese New Year causes the largest human migration in the world each year: hundreds of millions of people travel home to their families."
+  }
+ },
+ {
+  "id": "j27-ananas",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "L'ananas",
+   "alias": [
+    "Ananas"
+   ],
+   "indices": [
+    "Je viens d'Amérique du Sud.",
+    "Christophe Colomb m'a rapporté en Europe.",
+    "Au XVIIIe siècle, j'étais si rare qu'on me louait pour décorer les fêtes.",
+    "Je contiens une enzyme qui picote la langue.",
+    "Ma peau est rugueuse et je porte une couronne de feuilles.",
+    "Je suis un fruit tropical, et je fais débat sur les pizzas."
+   ],
+   "anecdote": "L'ananas contient de la bromélaïne, une enzyme qui « digère » les protéines : c'est pourquoi il picote la bouche."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The pineapple",
+   "a": [
+    "Pineapple"
+   ],
+   "i": [
+    "I come from South America.",
+    "Christopher Columbus brought me back to Europe.",
+    "In the 18th century, I was so rare that people rented me to decorate parties.",
+    "I contain an enzyme that tingles on the tongue.",
+    "My skin is rough and I wear a crown of leaves.",
+    "I am a tropical fruit, and I cause arguments on pizzas."
+   ],
+   "n": "Pineapple contains bromelain, an enzyme that “digests” proteins: that is why it tingles in your mouth."
+  }
+ },
+ {
+  "id": "j27-hercule",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "Hercule",
+   "alias": [
+    "Héraclès",
+    "Heracles",
+    "Hercules"
+   ],
+   "indices": [
+    "Je suis un héros de la mythologie.",
+    "Les Grecs m'appelaient Héraclès.",
+    "Mon père est Zeus, le roi des dieux.",
+    "Bébé, j'ai étranglé deux serpents dans mon berceau.",
+    "J'ai dû accomplir douze travaux, dont tuer le lion de Némée.",
+    "Je suis célèbre pour ma force surhumaine."
+   ],
+   "anecdote": "Le détroit de Gibraltar était appelé dans l'Antiquité les « colonnes d'Hercule » : on disait que le héros les avait placées là."
+  },
+  "en": {
+   "c": "Character",
+   "r": "Hercules",
+   "a": [
+    "Heracles",
+    "Hercules",
+    "Herakles"
+   ],
+   "i": [
+    "I am a hero of mythology.",
+    "The Greeks called me Heracles.",
+    "My father is Zeus, king of the gods.",
+    "As a baby, I strangled two snakes in my cradle.",
+    "I had to perform twelve labours, including killing the Nemean lion.",
+    "I am famous for my superhuman strength."
+   ],
+   "n": "In ancient times, the Strait of Gibraltar was called the “Pillars of Hercules”: the hero was said to have placed them there."
+  }
+ },
+ {
+  "id": "j27-mardi-gras",
+  "fr": {
+   "categorie": "Fête",
+   "reponse": "Le Mardi gras",
+   "alias": [
+    "Mardi gras",
+    "Mardi-Gras"
+   ],
+   "indices": [
+    "Ma date dépend de celle de Pâques.",
+    "Je suis le dernier jour avant le Carême.",
+    "Autrefois, on mangeait ce jour-là tout le gras avant de jeûner.",
+    "Les enfants se déguisent ce jour-là.",
+    "On mange des beignets, des bugnes ou des crêpes.",
+    "Je suis le jour le plus fou du carnaval."
+   ],
+   "anecdote": "En 2027, Mardi gras tombe le 9 février. La Nouvelle-Orléans en a fait l'une des plus grandes fêtes des États-Unis."
+  },
+  "en": {
+   "c": "Celebration",
+   "r": "Mardi Gras",
+   "a": [
+    "Mardi Gras",
+    "Shrove Tuesday",
+    "Pancake Day",
+    "Fat Tuesday"
+   ],
+   "i": [
+    "My date depends on Easter's.",
+    "I am the last day before Lent.",
+    "In the past, people ate up all their fat on this day before fasting.",
+    "Children dress up on this day.",
+    "People eat doughnuts, fritters or pancakes.",
+    "I am the wildest day of carnival."
+   ],
+   "n": "In 2027, Mardi Gras falls on 9 February. In Britain, the same day is Pancake Day."
+  }
+ },
+ {
+  "id": "j27-savon",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Le savon",
+   "alias": [
+    "Savon",
+    "Savonnette"
+   ],
+   "indices": [
+    "On me fabriquait déjà il y a près de 5 000 ans en Mésopotamie.",
+    "Je suis fait d'huile ou de graisse et de soude.",
+    "Marseille m'a rendu célèbre, en cube et à l'huile d'olive.",
+    "Je glisse des mains quand je suis mouillé.",
+    "Je fais de la mousse et des bulles.",
+    "On se lave les mains avec moi."
+   ],
+   "anecdote": "Le vrai savon de Marseille doit contenir au moins 72 % d'huiles. Un édit de Colbert en fixait déjà les règles en 1688."
+  },
+  "en": {
+   "c": "Object",
+   "r": "Soap",
+   "a": [
+    "Soap",
+    "Bar of soap"
+   ],
+   "i": [
+    "I was already being made nearly 5,000 years ago in Mesopotamia.",
+    "I am made of oil or fat and lye.",
+    "Marseille made me famous, as a cube made with olive oil.",
+    "I slip out of your hands when I am wet.",
+    "I make foam and bubbles.",
+    "You wash your hands with me."
+   ],
+   "n": "True Marseille soap must contain at least 72% oils. A royal edict set its rules as early as 1688."
+  }
+ },
+ {
+  "id": "j27-poule",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "La poule",
+   "alias": [
+    "Poule",
+    "Poules",
+    "Cocotte"
+   ],
+   "indices": [
+    "Je descends des dinosaures, comme tous les oiseaux.",
+    "Je vis au poulailler.",
+    "Je peux voler un peu, mais pas bien loin.",
+    "Je peux pondre presque un œuf par jour.",
+    "Je caquette et je picore des graines.",
+    "Je suis la femme du coq."
+   ],
+   "anecdote": "Il y a plus de poules sur Terre que d'humains : plusieurs dizaines de milliards."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The hen",
+   "a": [
+    "Hen",
+    "Chicken",
+    "Hens"
+   ],
+   "i": [
+    "I am descended from dinosaurs, like all birds.",
+    "I live in the henhouse.",
+    "I can fly a little, but not very far.",
+    "I can lay almost one egg a day.",
+    "I cluck and peck at seeds.",
+    "My mate is the rooster."
+   ],
+   "n": "There are more chickens on Earth than humans: tens of billions."
+  }
+ },
+ {
+  "id": "j27-alpes",
+  "fr": {
+   "categorie": "Nature",
+   "reponse": "Les Alpes",
+   "alias": [
+    "Alpes",
+    "Massif alpin"
+   ],
+   "indices": [
+    "Je suis une chaîne de montagnes de plus de 1 000 km.",
+    "Je suis née de la collision de l'Afrique et de l'Europe.",
+    "Je m'étends sur huit pays, de la France à la Slovénie.",
+    "Le Cervin et la Jungfrau font partie de mes sommets.",
+    "Hannibal m'a traversée avec ses éléphants.",
+    "Mon plus haut sommet est le mont Blanc."
+   ],
+   "anecdote": "Les Alpes continuent de monter de quelques millimètres par an, mais l'érosion les use presque aussi vite."
+  },
+  "en": {
+   "c": "Nature",
+   "r": "The Alps",
+   "a": [
+    "Alps"
+   ],
+   "i": [
+    "I am a mountain range more than 1,000 km long.",
+    "I was born from the collision of Africa and Europe.",
+    "I stretch across eight countries, from France to Slovenia.",
+    "The Matterhorn and the Jungfrau are among my peaks.",
+    "Hannibal crossed me with his elephants.",
+    "My highest peak is Mont Blanc."
+   ],
+   "n": "The Alps are still rising by a few millimetres a year, but erosion wears them down almost as fast."
+  }
+ },
+ {
+  "id": "j27-chaperon-rouge",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "Le Petit Chaperon rouge",
+   "alias": [
+    "Petit Chaperon rouge",
+    "Chaperon rouge",
+    "Little Red Riding Hood"
+   ],
+   "indices": [
+    "Charles Perrault a écrit mon histoire en 1697, puis les frères Grimm.",
+    "Ma mère m'envoie porter une galette et un petit pot de beurre.",
+    "Je traverse la forêt pour aller chez ma mère-grand.",
+    "Je rencontre un loup qui me pose des questions.",
+    "« Mère-grand, comme vous avez de grandes dents ! »",
+    "Je porte une cape rouge à capuche."
+   ],
+   "anecdote": "Chez Perrault, l'histoire du Petit Chaperon rouge finit mal : le loup la mange. C'est chez les frères Grimm qu'un chasseur la sauve."
+  },
+  "en": {
+   "c": "Character",
+   "r": "Little Red Riding Hood",
+   "a": [
+    "Red Riding Hood",
+    "Little Red Riding Hood"
+   ],
+   "i": [
+    "Charles Perrault wrote my story in 1697, then the Brothers Grimm.",
+    "My mother sends me with a cake and a little pot of butter.",
+    "I cross the forest to visit my grandmother.",
+    "I meet a wolf who asks me questions.",
+    "“Grandmother, what big teeth you have!”",
+    "I wear a red hooded cape."
+   ],
+   "n": "In Perrault's version, Little Red Riding Hood ends badly: the wolf eats her. It is in the Grimms' version that a huntsman saves her."
+  }
+ },
+ {
+  "id": "j27-cupidon",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "Cupidon",
+   "alias": [
+    "Cupid",
+    "Éros",
+    "Eros"
+   ],
+   "indices": [
+    "Je suis un dieu de la mythologie romaine.",
+    "Les Grecs m'appelaient Éros.",
+    "Ma mère est Vénus, la déesse de la beauté.",
+    "On me représente comme un bébé joufflu avec des ailes.",
+    "Je tire des flèches qui rendent amoureux.",
+    "On me voit partout le jour de la Saint-Valentin."
+   ],
+   "anecdote": "Dans la mythologie, Cupidon tombe lui-même amoureux de Psyché, une mortelle, après s'être piqué avec une de ses flèches."
+  },
+  "en": {
+   "c": "Character",
+   "r": "Cupid",
+   "a": [
+    "Cupid",
+    "Eros"
+   ],
+   "i": [
+    "I am a god of Roman mythology.",
+    "The Greeks called me Eros.",
+    "My mother is Venus, the goddess of beauty.",
+    "I am shown as a chubby baby with wings.",
+    "I shoot arrows that make people fall in love.",
+    "You see me everywhere on Valentine's Day."
+   ],
+   "n": "In myth, Cupid himself falls in love with Psyche, a mortal, after pricking himself with one of his arrows."
+  }
+ },
+ {
+  "id": "j27-tomate",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "La tomate",
+   "alias": [
+    "Tomate",
+    "Tomates"
+   ],
+   "indices": [
+    "Je viens d'Amérique du Sud.",
+    "En Europe, on m'a d'abord crue toxique et on me cultivait pour décorer.",
+    "Pour les botanistes, je suis un fruit.",
+    "Il existe des milliers de variétés de moi, de toutes les couleurs.",
+    "On fait avec moi le ketchup et la sauce des pizzas.",
+    "Je suis rouge et ronde, et je pousse l'été."
+   ],
+   "anecdote": "Chaque année, à Buñol, en Espagne, la Tomatina réunit des milliers de personnes qui se lancent des tonnes de tomates."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The tomato",
+   "a": [
+    "Tomato",
+    "Tomatoes"
+   ],
+   "i": [
+    "I come from South America.",
+    "In Europe, people first thought I was poisonous and grew me as decoration.",
+    "To botanists, I am a fruit.",
+    "There are thousands of varieties of me, in every colour.",
+    "Ketchup and pizza sauce are made with me.",
+    "I am red and round, and I grow in summer."
+   ],
+   "n": "Every year in Buñol, Spain, the Tomatina festival brings together thousands of people who throw tonnes of tomatoes at each other."
+  }
+ },
+ {
+  "id": "j27-miroir",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Le miroir",
+   "alias": [
+    "Miroir",
+    "Glace"
+   ],
+   "indices": [
+    "Les premiers étaient en pierre volcanique polie.",
+    "Venise a gardé longtemps le secret de ma fabrication.",
+    "J'inverse la gauche et la droite.",
+    "Me casser porterait malheur pendant sept ans.",
+    "Une reine me demande qui est la plus belle.",
+    "On se regarde dans moi pour se coiffer."
+   ],
+   "anecdote": "Au château de Versailles, la galerie des Glaces compte 357 miroirs. Ils ont été fabriqués en France pour ne plus dépendre de Venise."
+  },
+  "en": {
+   "c": "Object",
+   "r": "The mirror",
+   "a": [
+    "Mirror",
+    "Looking glass"
+   ],
+   "i": [
+    "The first ones were made of polished volcanic rock.",
+    "Venice long kept the secret of how to make me.",
+    "I swap left and right.",
+    "Breaking me is said to bring seven years' bad luck.",
+    "A queen asks me who is the fairest of them all.",
+    "You look into me to do your hair."
+   ],
+   "n": "At the Palace of Versailles, the Hall of Mirrors has 357 mirrors. They were made in France to stop depending on Venice."
+  }
+ },
+ {
+  "id": "j27-moustique",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le moustique",
+   "alias": [
+    "Moustique",
+    "Moustiques"
+   ],
+   "indices": [
+    "Je suis l'animal le plus dangereux du monde pour l'homme.",
+    "Je transmets des maladies comme le paludisme.",
+    "Je suis attiré par la chaleur et le gaz que vous expirez.",
+    "Seule ma femelle pique.",
+    "Mes ailes battent si vite qu'elles font un bruit aigu.",
+    "Je bourdonne la nuit près de votre oreille."
+   ],
+   "anecdote": "Le moustique est responsable de plusieurs centaines de milliers de morts chaque année, surtout à cause du paludisme."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The mosquito",
+   "a": [
+    "Mosquito",
+    "Mosquitoes"
+   ],
+   "i": [
+    "I am the world's deadliest animal for humans.",
+    "I spread diseases such as malaria.",
+    "I am attracted to warmth and the gas you breathe out.",
+    "Only the female of my kind bites.",
+    "My wings beat so fast they make a high-pitched whine.",
+    "I buzz near your ear at night."
+   ],
+   "n": "Mosquitoes cause several hundred thousand deaths every year, mainly from malaria."
+  }
+ },
+ {
+  "id": "j27-zeus",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "Zeus",
+   "alias": [
+    "Zeus",
+    "Jupiter"
+   ],
+   "indices": [
+    "Je suis un dieu de la mythologie grecque.",
+    "J'ai renversé mon père, Cronos, qui avalait ses enfants.",
+    "Je vis au sommet du mont Olympe.",
+    "Les Romains m'appelaient Jupiter.",
+    "Mon arme est la foudre.",
+    "Je suis le roi des dieux grecs."
+   ],
+   "anecdote": "Les Jeux olympiques antiques étaient organisés en l'honneur de Zeus, à Olympie, où se dressait sa statue géante en or et en ivoire."
+  },
+  "en": {
+   "c": "Character",
+   "r": "Zeus",
+   "a": [
+    "Jupiter"
+   ],
+   "i": [
+    "I am a god of Greek mythology.",
+    "I overthrew my father, Cronus, who swallowed his children.",
+    "I live on top of Mount Olympus.",
+    "The Romans called me Jupiter.",
+    "My weapon is the thunderbolt.",
+    "I am the king of the Greek gods."
+   ],
+   "n": "The ancient Olympic Games were held in honour of Zeus at Olympia, where his giant gold-and-ivory statue stood."
+  }
+ },
+ {
+  "id": "j27-autruche",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "L'autruche",
+   "alias": [
+    "Autruche",
+    "Autruches"
+   ],
+   "indices": [
+    "Je vis dans les savanes d'Afrique.",
+    "Je suis le plus grand oiseau du monde.",
+    "Je ne sais pas voler, mais je cours à 70 km/h.",
+    "Mon œil est plus gros que mon cerveau.",
+    "Mon œuf est le plus gros de tous les oiseaux.",
+    "J'ai un très long cou et de longues pattes à deux doigts."
+   ],
+   "anecdote": "Un œuf d'autruche pèse environ 1,5 kg : il équivaut à une vingtaine d'œufs de poule."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The ostrich",
+   "a": [
+    "Ostrich",
+    "Ostriches"
+   ],
+   "i": [
+    "I live in the savannahs of Africa.",
+    "I am the largest bird in the world.",
+    "I can't fly, but I run at 70 km/h.",
+    "My eye is bigger than my brain.",
+    "My egg is the biggest of any bird.",
+    "I have a very long neck and long two-toed legs."
+   ],
+   "n": "An ostrich egg weighs about 1.5 kg: as much as about twenty hen's eggs."
+  }
+ },
+ {
+  "id": "j27-bordeaux",
+  "fr": {
+   "categorie": "Ville",
+   "reponse": "Bordeaux",
+   "alias": [
+    "Bordeaux"
+   ],
+   "indices": [
+    "Je suis une grande ville du sud-ouest de la France.",
+    "On m'appelle « le port de la Lune », à cause de la forme de mon fleuve.",
+    "Mon miroir d'eau reflète la place de la Bourse.",
+    "Mes quais de la Garonne ont été rénovés et classés par l'UNESCO.",
+    "On y déguste des cannelés.",
+    "Je donne mon nom à des vins célèbres dans le monde entier."
+   ],
+   "anecdote": "Le miroir d'eau de Bordeaux, inauguré en 2006, est le plus grand du monde : environ 3 450 m² d'eau de quelques centimètres."
+  },
+  "en": {
+   "c": "City",
+   "r": "Bordeaux",
+   "a": [
+    "Bordeaux"
+   ],
+   "i": [
+    "I am a large city in south-west France.",
+    "I am called the “Port of the Moon”, because of the shape of my river.",
+    "My water mirror reflects the Place de la Bourse.",
+    "My quays along the Garonne were restored and listed by UNESCO.",
+    "People eat canelés here.",
+    "I give my name to world-famous wines."
+   ],
+   "n": "Bordeaux's water mirror, opened in 2006, is the largest in the world: about 3,450 m² of water a few centimetres deep."
+  }
+ },
+ {
+  "id": "j27-jean",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Le jean",
+   "alias": [
+    "Jean",
+    "Blue-jean",
+    "Blue jean",
+    "Jeans"
+   ],
+   "indices": [
+    "Mon tissu, le denim, tirerait son nom de la ville de Nîmes.",
+    "Ma couleur bleue vient de l'indigo.",
+    "Un tailleur et Levi Strauss ont breveté mes rivets en 1873.",
+    "J'étais d'abord un vêtement de travail pour les mineurs.",
+    "On m'aime délavé, troué ou bien brut.",
+    "Je suis le pantalon bleu le plus porté au monde."
+   ],
+   "anecdote": "La petite poche dans la grande poche avant du jean servait à l'origine à ranger une montre à gousset."
+  },
+  "en": {
+   "c": "Object",
+   "r": "Jeans",
+   "a": [
+    "Jeans",
+    "Denim jeans",
+    "Blue jeans"
+   ],
+   "i": [
+    "My fabric, denim, is said to be named after the French city of Nîmes.",
+    "My blue colour comes from indigo.",
+    "A tailor and Levi Strauss patented my rivets in 1873.",
+    "I was first workwear for miners.",
+    "People like me faded, ripped or raw.",
+    "I am the most worn blue trousers in the world."
+   ],
+   "n": "The little pocket inside the front pocket of jeans was originally for a pocket watch."
+  }
+ },
+ {
+  "id": "j27-carotte",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "La carotte",
+   "alias": [
+    "Carotte",
+    "Carottes"
+   ],
+   "indices": [
+    "Je viens d'Asie centrale.",
+    "J'étais à l'origine violette ou jaune.",
+    "Ma couleur orange s'est imposée aux Pays-Bas, au XVIIe siècle.",
+    "Je suis riche en bêta-carotène.",
+    "On dit que je rends aimable et que je donne de bons yeux.",
+    "Je suis le légume préféré des lapins de dessin animé."
+   ],
+   "anecdote": "L'idée que la carotte améliore la vue a été répandue par les Britanniques pendant la Seconde Guerre mondiale, pour cacher l'existence de leurs radars."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The carrot",
+   "a": [
+    "Carrot",
+    "Carrots"
+   ],
+   "i": [
+    "I come from Central Asia.",
+    "I was originally purple or yellow.",
+    "My orange colour took over in the Netherlands, in the 17th century.",
+    "I am rich in beta-carotene.",
+    "People say I help you see in the dark.",
+    "I am the favourite vegetable of cartoon rabbits."
+   ],
+   "n": "The idea that carrots improve eyesight was spread by the British during the Second World War, to hide the existence of their radar."
+  }
+ },
+ {
+  "id": "j27-lucky-luke",
+  "fr": {
+   "categorie": "BD",
+   "reponse": "Lucky Luke",
+   "alias": [
+    "Lucky luke"
+   ],
+   "indices": [
+    "Je suis un héros de BD né en 1946, sous le crayon du Belge Morris.",
+    "René Goscinny a écrit beaucoup de mes aventures.",
+    "Mon cheval, Jolly Jumper, est très intelligent.",
+    "Je poursuis sans cesse les quatre frères Dalton.",
+    "Je finis mes histoires en chantant : « I'm a poor lonesome cowboy ».",
+    "Je tire plus vite que mon ombre."
+   ],
+   "anecdote": "En 1983, Lucky Luke a remplacé sa cigarette par un brin d'herbe, une décision de Morris saluée par l'Organisation mondiale de la santé."
+  },
+  "en": {
+   "c": "Comics",
+   "r": "Lucky Luke",
+   "a": [
+    "Lucky luke"
+   ],
+   "i": [
+    "I am a comic-book hero born in 1946, drawn by Belgian artist Morris.",
+    "René Goscinny wrote many of my adventures.",
+    "My horse, Jolly Jumper, is very clever.",
+    "I am always chasing the four Dalton brothers.",
+    "I end my stories singing “I'm a poor lonesome cowboy”.",
+    "I shoot faster than my shadow."
+   ],
+   "n": "In 1983, Lucky Luke swapped his cigarette for a blade of grass, a decision by Morris praised by the World Health Organization."
+  }
+ },
+ {
+  "id": "j27-requin-baleine",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le requin-baleine",
+   "alias": [
+    "Requin-baleine",
+    "Requin baleine"
+   ],
+   "indices": [
+    "Je vis dans les mers chaudes du monde entier.",
+    "Je peux mesurer plus de 12 mètres.",
+    "Je suis le plus grand poisson du monde.",
+    "Ma peau est couverte de taches blanches, uniques à chacun.",
+    "Je suis inoffensif et je ne mange que du plancton.",
+    "Je suis un requin, mais je porte le nom d'un mammifère géant."
+   ],
+   "anecdote": "Les taches du requin-baleine sont comme des empreintes digitales : les scientifiques les utilisent pour reconnaître chaque individu."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The whale shark",
+   "a": [
+    "Whale shark"
+   ],
+   "i": [
+    "I live in warm seas all over the world.",
+    "I can be more than 12 metres long.",
+    "I am the largest fish in the world.",
+    "My skin is covered in white spots, unique to each of us.",
+    "I am harmless and I only eat plankton.",
+    "I am a shark, but I bear the name of a giant mammal."
+   ],
+   "n": "A whale shark's spots are like fingerprints: scientists use them to recognise each individual."
+  }
+ },
+ {
+  "id": "j27-horloge",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "L'horloge",
+   "alias": [
+    "Horloge",
+    "Pendule",
+    "Horloges"
+   ],
+   "indices": [
+    "Mes premières versions mécaniques sont apparues dans les clochers au Moyen Âge.",
+    "Galilée a étudié le balancier qui m'a rendue précise.",
+    "J'ai deux aiguilles, parfois trois.",
+    "Mon cadran est souvent numéroté de 1 à 12.",
+    "Je fais « tic-tac ».",
+    "Je donne l'heure, accrochée au mur ou dans une tour."
+   ],
+   "anecdote": "La plus précise des horloges atomiques ne perdrait pas une seconde en plusieurs milliards d'années."
+  },
+  "en": {
+   "c": "Object",
+   "r": "The clock",
+   "a": [
+    "Clock",
+    "Wall clock"
+   ],
+   "i": [
+    "My first mechanical versions appeared in church towers in the Middle Ages.",
+    "Galileo studied the pendulum that made me accurate.",
+    "I have two hands, sometimes three.",
+    "My face is often numbered from 1 to 12.",
+    "I go “tick-tock”.",
+    "I tell the time, on a wall or in a tower."
+   ],
+   "n": "The most accurate atomic clocks would not lose a second in several billion years."
+  }
+ },
+ {
+  "id": "j27-mediterranee",
+  "fr": {
+   "categorie": "Nature",
+   "reponse": "La mer Méditerranée",
+   "alias": [
+    "Méditerranée",
+    "Mer Méditerranée",
+    "Mediterranee"
+   ],
+   "indices": [
+    "Mon nom veut dire « au milieu des terres ».",
+    "Je baigne trois continents.",
+    "Je communique avec l'Atlantique par le détroit de Gibraltar.",
+    "Je n'ai presque pas de marée.",
+    "Les Romains m'appelaient « Mare Nostrum », notre mer.",
+    "Je baigne Marseille, Nice et la Corse."
+   ],
+   "anecdote": "Il y a environ 6 millions d'années, la Méditerranée s'est presque entièrement asséchée, coupée de l'Atlantique."
+  },
+  "en": {
+   "c": "Nature",
+   "r": "The Mediterranean Sea",
+   "a": [
+    "Mediterranean",
+    "Mediterranean Sea"
+   ],
+   "i": [
+    "My name means “in the middle of the land”.",
+    "I wash the shores of three continents.",
+    "I connect to the Atlantic through the Strait of Gibraltar.",
+    "I have almost no tide.",
+    "The Romans called me “Mare Nostrum”, our sea.",
+    "I lap the shores of Marseille, Nice and Corsica."
+   ],
+   "n": "About 6 million years ago, the Mediterranean almost completely dried up when it was cut off from the Atlantic."
+  }
+ },
+ {
+  "id": "j27-schtroumpfs",
+  "fr": {
+   "categorie": "BD",
+   "reponse": "Les Schtroumpfs",
+   "alias": [
+    "Schtroumpfs",
+    "Schtroumpf",
+    "Smurfs"
+   ],
+   "indices": [
+    "Nous sommes nés en 1958 sous le crayon du Belge Peyo.",
+    "Notre nom a été inventé lors d'un repas, pour demander la salière.",
+    "Nous vivons dans des maisons-champignons.",
+    "Gargamel et son chat Azraël veulent nous attraper.",
+    "Nous remplaçons souvent nos mots par notre propre nom.",
+    "Nous sommes petits et bleus, avec un bonnet blanc."
+   ],
+   "anecdote": "Peyo ne trouvait plus le mot « sel » à table et a dit à son ami Franquin : « Passe-moi le… schtroumpf ! ». Le mot était né."
+  },
+  "en": {
+   "c": "Comics",
+   "r": "The Smurfs",
+   "a": [
+    "Smurfs",
+    "Smurf",
+    "Les Schtroumpfs"
+   ],
+   "i": [
+    "We were born in 1958, drawn by Belgian artist Peyo.",
+    "Our French name was invented at a meal, when asking for the salt.",
+    "We live in mushroom houses.",
+    "Gargamel and his cat Azrael want to catch us.",
+    "We often replace words with our own name.",
+    "We are small and blue, with a white hat."
+   ],
+   "n": "Peyo couldn't think of the word “salt” at dinner and asked his friend Franquin to “pass the… schtroumpf!”. The word was born."
+  }
+ },
+ {
+  "id": "j27-pomme",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "La pomme",
+   "alias": [
+    "Pomme",
+    "Pommes"
+   ],
+   "indices": [
+    "Je viens des montagnes du Kazakhstan.",
+    "Il existe des milliers de variétés de moi.",
+    "Je flotte, car je contiens un quart d'air.",
+    "Une marque d'ordinateurs m'a prise pour logo, croquée.",
+    "Je serais tombée sur la tête de Newton.",
+    "Blanche-Neige a croqué ma version empoisonnée."
+   ],
+   "anecdote": "Le Kazakhstan est le berceau de la pomme : des pommiers sauvages, ancêtres de nos variétés, y poussent encore dans les forêts."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The apple",
+   "a": [
+    "Apple",
+    "Apples"
+   ],
+   "i": [
+    "I come from the mountains of Kazakhstan.",
+    "There are thousands of varieties of me.",
+    "I float, because a quarter of me is air.",
+    "A computer brand took me, with a bite out, as its logo.",
+    "I am said to have fallen on Newton's head.",
+    "Snow White bit into my poisoned version."
+   ],
+   "n": "Kazakhstan is the birthplace of the apple: wild apple trees, ancestors of our varieties, still grow in its forests."
+  }
+ },
+ {
+  "id": "j27-olympe-gouges",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "Olympe de Gouges",
+   "alias": [
+    "Olympe de Gouge",
+    "Marie Gouze"
+   ],
+   "indices": [
+    "Je suis née à Montauban en 1748.",
+    "J'étais femme de lettres et j'écrivais des pièces de théâtre.",
+    "J'ai lutté contre l'esclavage.",
+    "En 1791, j'ai écrit une Déclaration des droits de la femme et de la citoyenne.",
+    "J'ai écrit : « La femme a le droit de monter sur l'échafaud ; elle doit avoir également celui de monter à la tribune. »",
+    "J'ai été guillotinée en 1793 pendant la Terreur."
+   ],
+   "anecdote": "Olympe de Gouges est considérée comme l'une des premières féministes françaises. Le 8 mars est la Journée internationale des droits des femmes."
+  },
+  "en": {
+   "c": "Person",
+   "r": "Olympe de Gouges",
+   "a": [
+    "Olympe de Gouge",
+    "Marie Gouze"
+   ],
+   "i": [
+    "I was born in Montauban in 1748.",
+    "I was a writer and wrote plays.",
+    "I fought against slavery.",
+    "In 1791, I wrote a Declaration of the Rights of Woman and of the Female Citizen.",
+    "I wrote: “Woman has the right to mount the scaffold; she must also have the right to mount the speaker's platform.”",
+    "I was guillotined in 1793 during the Terror."
+   ],
+   "n": "Olympe de Gouges is seen as one of France's first feminists. 8 March is International Women's Day."
+  }
+ },
+ {
+  "id": "j27-bison",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le bison",
+   "alias": [
+    "Bison",
+    "Bisons"
+   ],
+   "indices": [
+    "Je suis le plus gros mammifère terrestre d'Amérique du Nord.",
+    "Des dizaines de millions d'entre nous vivaient dans les grandes plaines.",
+    "Au XIXe siècle, nous avons presque disparu à cause de la chasse.",
+    "Les Amérindiens utilisaient tout de nous : viande, peau, os.",
+    "Il en existe une espèce européenne, dans les forêts de Pologne.",
+    "J'ai une grosse bosse, une barbe et une épaisse fourrure brune."
+   ],
+   "anecdote": "Vers 1890, il ne restait plus que quelques centaines de bisons d'Amérique. Grâce à la protection, ils sont aujourd'hui des centaines de milliers."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The bison",
+   "a": [
+    "Bison",
+    "Buffalo",
+    "American bison"
+   ],
+   "i": [
+    "I am the largest land mammal in North America.",
+    "Tens of millions of us once lived on the Great Plains.",
+    "In the 19th century, hunting nearly wiped us out.",
+    "Native Americans used every part of us: meat, hide, bones.",
+    "There is a European species, in the forests of Poland.",
+    "I have a big hump, a beard and thick brown fur."
+   ],
+   "n": "Around 1890, only a few hundred American bison were left. Thanks to protection, there are now hundreds of thousands."
+  }
+ },
+ {
+  "id": "j27-madeleine",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "La madeleine",
+   "alias": [
+    "Madeleine",
+    "Madeleines"
+   ],
+   "indices": [
+    "Je suis un petit gâteau de Lorraine.",
+    "Ma ville d'origine serait Commercy.",
+    "Je suis cuite dans un moule en forme de coquille.",
+    "J'ai une petite bosse caractéristique sur le dos.",
+    "Marcel Proust m'a trempée dans du thé et s'est souvenu de son enfance.",
+    "Je suis devenue le symbole d'un souvenir qui revient."
+   ],
+   "anecdote": "On parle de « madeleine de Proust » pour un goût ou une odeur qui fait revenir un souvenir d'enfance."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The madeleine",
+   "a": [
+    "Madeleine",
+    "Madeleines"
+   ],
+   "i": [
+    "I am a little cake from Lorraine, in France.",
+    "My home town is said to be Commercy.",
+    "I am baked in a shell-shaped mould.",
+    "I have a characteristic little hump on my back.",
+    "Marcel Proust dipped me in tea and remembered his childhood.",
+    "I became a symbol of a memory coming back."
+   ],
+   "n": "A “Proust's madeleine” is a taste or smell that brings back a childhood memory."
+  }
+ },
+ {
+  "id": "j27-poumons",
+  "fr": {
+   "categorie": "Corps humain",
+   "reponse": "Les poumons",
+   "alias": [
+    "Poumons",
+    "Poumon",
+    "Le poumon"
+   ],
+   "indices": [
+    "Nous sommes deux, mais pas de la même taille.",
+    "Le gauche est plus petit, pour laisser de la place au cœur.",
+    "Dépliée, notre surface d'échange serait grande comme un demi-terrain de tennis.",
+    "Le tabac nous abîme.",
+    "Nous nous gonflons et nous dégonflons environ 20 000 fois par jour.",
+    "Nous servons à respirer."
+   ],
+   "anecdote": "Le poumon droit a trois lobes, le gauche seulement deux, car le cœur penche à gauche."
+  },
+  "en": {
+   "c": "Human body",
+   "r": "The lungs",
+   "a": [
+    "Lungs",
+    "Lung"
+   ],
+   "i": [
+    "We are two, but not the same size.",
+    "The left one is smaller, to leave room for the heart.",
+    "Spread out, our exchange surface would be as big as half a tennis court.",
+    "Tobacco damages us.",
+    "We fill and empty about 20,000 times a day.",
+    "We are used for breathing."
+   ],
+   "n": "The right lung has three lobes, the left only two, because the heart leans to the left."
+  }
+ },
+ {
+  "id": "j27-chat-botte",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "Le Chat botté",
+   "alias": [
+    "Chat botté",
+    "Le Maître chat",
+    "Puss in Boots"
+   ],
+   "indices": [
+    "Charles Perrault a publié mon histoire en 1697.",
+    "Je suis le seul héritage d'un fils de meunier.",
+    "Je fais croire au roi que mon maître est le marquis de Carabas.",
+    "Je piège un ogre en lui demandant de se changer en souris.",
+    "Dans « Shrek 2 », je fais les yeux doux et je parle avec un accent espagnol.",
+    "Je suis un chat rusé qui porte des bottes."
+   ],
+   "anecdote": "Le Chat botté de « Shrek » a eu ses propres films. Dans le conte de Perrault, il s'appelle aussi « le Maître chat »."
+  },
+  "en": {
+   "c": "Character",
+   "r": "Puss in Boots",
+   "a": [
+    "Puss in Boots",
+    "Le Chat botté"
+   ],
+   "i": [
+    "Charles Perrault published my story in 1697.",
+    "I am the only inheritance of a miller's son.",
+    "I make the king believe my master is the Marquis of Carabas.",
+    "I trick an ogre by asking him to turn into a mouse.",
+    "In “Shrek 2”, I make big eyes and speak with a Spanish accent.",
+    "I am a cunning cat who wears boots."
+   ],
+   "n": "Puss in Boots from “Shrek” got his own films. In Perrault's tale, he is also called “the Master Cat”."
+  }
+ },
+ {
+  "id": "j27-pingouin",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le pingouin",
+   "alias": [
+    "Pingouin",
+    "Petit pingouin",
+    "Pingouins"
+   ],
+   "indices": [
+    "Je vis dans l'hémisphère Nord, autour de l'Atlantique Nord.",
+    "Contrairement à un cousin éloigné, je sais voler.",
+    "Un de mes grands cousins, incapable de voler, a disparu en 1844.",
+    "Je niche sur les falaises, en Bretagne et en Islande.",
+    "On me confond très souvent avec le manchot.",
+    "Je suis noir et blanc, avec un bec épais."
+   ],
+   "anecdote": "En anglais, « penguin » désigne le manchot. Le vrai pingouin s'appelle « razorbill » : d'où beaucoup de confusions."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The razorbill",
+   "a": [
+    "Razorbill",
+    "Auk",
+    "Pingouin"
+   ],
+   "i": [
+    "I live in the Northern Hemisphere, around the North Atlantic.",
+    "Unlike a distant cousin, I can fly.",
+    "One of my big flightless cousins, the great auk, died out in 1844.",
+    "I nest on cliffs, in Brittany and Iceland.",
+    "In French, I am often confused with the penguin.",
+    "I am black and white, with a thick beak."
+   ],
+   "n": "In French, “pingouin” means the razorbill, while penguins are “manchots”: a source of much confusion."
+  }
+ },
+ {
+  "id": "j27-cadenas",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Le cadenas",
+   "alias": [
+    "Cadenas"
+   ],
+   "indices": [
+    "Les Romains m'utilisaient déjà.",
+    "J'ai un anneau en forme de U.",
+    "On m'ouvre avec une clé ou un code.",
+    "On m'accroche aux casiers et aux vélos.",
+    "Des amoureux m'ont accroché par milliers sur un pont de Paris.",
+    "Je ferme une porte ou une chaîne sans y être fixé."
+   ],
+   "anecdote": "En 2015, la mairie de Paris a retiré environ 45 tonnes de cadenas d'amour du pont des Arts, car ils menaçaient les garde-corps."
+  },
+  "en": {
+   "c": "Object",
+   "r": "The padlock",
+   "a": [
+    "Padlock",
+    "Lock"
+   ],
+   "i": [
+    "The Romans already used me.",
+    "I have a U-shaped shackle.",
+    "You open me with a key or a code.",
+    "I am hung on lockers and bikes.",
+    "Lovers hung thousands of me on a bridge in Paris.",
+    "I lock a door or a chain without being fixed to it."
+   ],
+   "n": "In 2015, Paris removed about 45 tonnes of love locks from the Pont des Arts, as they threatened the railings."
+  }
+ },
+ {
+  "id": "j27-strasbourg",
+  "fr": {
+   "categorie": "Ville",
+   "reponse": "Strasbourg",
+   "alias": [
+    "Strasbourg"
+   ],
+   "indices": [
+    "Je suis la plus grande ville d'Alsace.",
+    "Ma cathédrale a été le plus haut bâtiment du monde pendant plus de deux siècles.",
+    "Mon quartier de la Petite France est bordé de maisons à colombages.",
+    "J'accueille le Parlement européen.",
+    "On y chante pour la première fois « La Marseillaise » en 1792.",
+    "On m'appelle la « capitale de Noël »."
+   ],
+   "anecdote": "« La Marseillaise » a été composée à Strasbourg par Rouget de Lisle, en 1792, sous le nom de « Chant de guerre pour l'armée du Rhin »."
+  },
+  "en": {
+   "c": "City",
+   "r": "Strasbourg",
+   "a": [
+    "Strasbourg"
+   ],
+   "i": [
+    "I am the largest city in Alsace.",
+    "My cathedral was the tallest building in the world for more than two centuries.",
+    "My Petite France quarter is lined with half-timbered houses.",
+    "I host the European Parliament.",
+    "“La Marseillaise” was first sung here in 1792.",
+    "I am called the “Capital of Christmas”."
+   ],
+   "n": "“La Marseillaise” was composed in Strasbourg by Rouget de Lisle in 1792, as the “War Song for the Army of the Rhine”."
+  }
+ },
+ {
+  "id": "j27-frites",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "Les frites",
+   "alias": [
+    "Frites",
+    "Frite",
+    "Pommes frites"
+   ],
+   "indices": [
+    "La France et la Belgique se disputent mon invention.",
+    "On dit que je suis meilleure cuite deux fois.",
+    "En Belgique, on me sert dans un cornet avec de la mayonnaise.",
+    "Au Québec, on me mange avec du fromage et de la sauce : la poutine.",
+    "On m'appelle « French fries » en anglais.",
+    "Je suis des bâtonnets de pomme de terre dorés."
+   ],
+   "anecdote": "En Belgique, les baraques à frites sont si importantes qu'on a demandé leur inscription au patrimoine culturel."
+  },
+  "en": {
+   "c": "Food",
+   "r": "Chips",
+   "a": [
+    "Fries",
+    "French fries",
+    "Chips"
+   ],
+   "i": [
+    "France and Belgium argue over who invented me.",
+    "People say I am best cooked twice.",
+    "In Belgium, I am served in a paper cone with mayonnaise.",
+    "In Quebec, I am eaten with cheese curds and gravy: poutine.",
+    "In America, I am called “French fries”.",
+    "I am golden sticks of potato."
+   ],
+   "n": "In Belgium, chip shops are so important that people have asked for them to be recognised as cultural heritage."
+  }
+ },
+ {
+  "id": "j27-hamster",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le hamster",
+   "alias": [
+    "Hamster",
+    "Hamsters"
+   ],
+   "indices": [
+    "Je suis un petit rongeur.",
+    "Je viens à l'origine des déserts de Syrie.",
+    "Je dors le jour et je suis actif la nuit.",
+    "Mes dents ne s'arrêtent jamais de pousser.",
+    "Je cours dans une roue.",
+    "Je remplis mes joues de graines."
+   ],
+   "anecdote": "Les poches des joues d'un hamster peuvent s'étirer jusqu'à ses épaules : il y transporte sa nourriture jusqu'à son nid."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The hamster",
+   "a": [
+    "Hamster",
+    "Hamsters"
+   ],
+   "i": [
+    "I am a small rodent.",
+    "I originally come from the deserts of Syria.",
+    "I sleep in the day and I am active at night.",
+    "My teeth never stop growing.",
+    "I run in a wheel.",
+    "I stuff my cheeks with seeds."
+   ],
+   "n": "A hamster's cheek pouches can stretch back to its shoulders: it uses them to carry food to its nest."
+  }
+ },
+ {
+  "id": "j27-oeil",
+  "fr": {
+   "categorie": "Corps humain",
+   "reponse": "L'œil",
+   "alias": [
+    "Œil",
+    "Oeil",
+    "Les yeux",
+    "Yeux"
+   ],
+   "indices": [
+    "Je peux distinguer des millions de couleurs.",
+    "L'image arrive à l'envers, et le cerveau la remet à l'endroit.",
+    "Ma partie colorée s'appelle l'iris.",
+    "Ma pupille grandit dans le noir.",
+    "Je cligne environ 15 fois par minute.",
+    "Je sers à voir."
+   ],
+   "anecdote": "Les muscles de l'œil sont parmi les plus actifs du corps : ils bougent plus de 100 000 fois par jour."
+  },
+  "en": {
+   "c": "Human body",
+   "r": "The eye",
+   "a": [
+    "Eye",
+    "Eyes"
+   ],
+   "i": [
+    "I can tell apart millions of colours.",
+    "The image arrives upside down, and the brain turns it the right way up.",
+    "My coloured part is called the iris.",
+    "My pupil grows bigger in the dark.",
+    "I blink about 15 times a minute.",
+    "I am used for seeing."
+   ],
+   "n": "The eye's muscles are among the busiest in the body: they move more than 100,000 times a day."
+  }
+ },
+ {
+  "id": "j27-cafe",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "Le café",
+   "alias": [
+    "Café",
+    "Cafe",
+    "Expresso"
+   ],
+   "indices": [
+    "Selon une légende, un berger d'Éthiopie m'a découvert grâce à ses chèvres excitées.",
+    "J'ai d'abord été bu par des moines au Yémen.",
+    "Mes grains sont en réalité des graines de cerises.",
+    "On me torréfie pour me donner mon goût.",
+    "Je contiens de la caféine, qui réveille.",
+    "On me boit noir, au lait ou en expresso, le matin."
+   ],
+   "anecdote": "Le café est, après l'eau et le thé, l'une des boissons les plus bues au monde : plus de deux milliards de tasses par jour."
+  },
+  "en": {
+   "c": "Food",
+   "r": "Coffee",
+   "a": [
+    "Coffee",
+    "Espresso"
+   ],
+   "i": [
+    "Legend says an Ethiopian goatherd discovered me thanks to his lively goats.",
+    "I was first drunk by monks in Yemen.",
+    "My beans are actually the seeds of cherries.",
+    "I am roasted to give me my flavour.",
+    "I contain caffeine, which wakes you up.",
+    "People drink me black, with milk or as an espresso, in the morning."
+   ],
+   "n": "Coffee is one of the most drunk drinks in the world, after water and tea: more than two billion cups a day."
+  }
+ },
+ {
+  "id": "j27-the",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "Le thé",
+   "alias": [
+    "Thé",
+    "The"
+   ],
+   "indices": [
+    "Selon une légende, je suis né quand une feuille est tombée dans l'eau chaude d'un empereur chinois.",
+    "Je suis la boisson la plus bue au monde après l'eau.",
+    "Les Anglais m'ont rendu célèbre à 17 heures.",
+    "Je peux être vert, noir ou blanc, selon la préparation des feuilles.",
+    "Au Maroc, on me sert à la menthe, versé de haut.",
+    "On me prépare en faisant infuser des feuilles."
+   ],
+   "anecdote": "En 1773, à Boston, des colons ont jeté des caisses de thé dans le port pour protester contre une taxe : la « Boston Tea Party »."
+  },
+  "en": {
+   "c": "Food",
+   "r": "Tea",
+   "a": [
+    "Tea"
+   ],
+   "i": [
+    "Legend says I was born when a leaf fell into a Chinese emperor's hot water.",
+    "I am the most drunk drink in the world after water.",
+    "The English made me famous at five o'clock.",
+    "I can be green, black or white, depending on how the leaves are prepared.",
+    "In Morocco, I am served with mint, poured from high up.",
+    "I am made by steeping leaves."
+   ],
+   "n": "In 1773, in Boston, colonists threw chests of tea into the harbour to protest a tax: the “Boston Tea Party”."
+  }
+ },
+ {
+  "id": "j27-trefle",
+  "fr": {
+   "categorie": "Nature",
+   "reponse": "Le trèfle",
+   "alias": [
+    "Trèfle",
+    "Trefle",
+    "Trèfle à quatre feuilles"
+   ],
+   "indices": [
+    "Je suis une petite plante des prairies.",
+    "Mes fleurs, blanches ou roses, attirent les abeilles.",
+    "J'enrichis la terre en azote.",
+    "Je suis l'emblème de l'Irlande et de la Saint-Patrick, le 17 mars.",
+    "Je suis l'une des quatre couleurs d'un jeu de cartes.",
+    "Si l'on me trouve avec quatre feuilles, je porte bonheur."
+   ],
+   "anecdote": "On estime qu'il faut regarder environ 10 000 trèfles pour en trouver un à quatre feuilles."
+  },
+  "en": {
+   "c": "Nature",
+   "r": "Clover",
+   "a": [
+    "Clover",
+    "Shamrock",
+    "Four-leaf clover"
+   ],
+   "i": [
+    "I am a small meadow plant.",
+    "My flowers, white or pink, attract bees.",
+    "I enrich the soil with nitrogen.",
+    "I am the emblem of Ireland and of St Patrick's Day, 17 March.",
+    "I am one of the four suits in a pack of cards.",
+    "If you find me with four leaves, I bring good luck."
+   ],
+   "n": "It is estimated that you need to look at about 10,000 clovers to find one with four leaves."
+  }
+ },
+ {
+  "id": "j27-dromadaire",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le dromadaire",
+   "alias": [
+    "Dromadaire",
+    "Dromadaires"
+   ],
+   "indices": [
+    "Je vis dans les déserts d'Afrique du Nord et du Moyen-Orient.",
+    "Je peux boire plus de 100 litres d'eau en quelques minutes.",
+    "Ma bosse contient de la graisse, pas de l'eau.",
+    "Je peux fermer mes narines contre le sable.",
+    "On m'appelle le « vaisseau du désert ».",
+    "Je ressemble au chameau, mais je n'ai qu'une bosse."
+   ],
+   "anecdote": "Pour ne pas les confondre : le dromadaire a une bosse (comme le D couché) et le chameau en a deux (comme le B couché)."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The dromedary",
+   "a": [
+    "Dromedary",
+    "Arabian camel",
+    "Dromedary camel"
+   ],
+   "i": [
+    "I live in the deserts of North Africa and the Middle East.",
+    "I can drink more than 100 litres of water in a few minutes.",
+    "My hump holds fat, not water.",
+    "I can close my nostrils against the sand.",
+    "I am called the “ship of the desert”.",
+    "I look like the Bactrian camel, but I have only one hump."
+   ],
+   "n": "A memory trick: the Dromedary has one hump (like a D on its side) and the Bactrian camel has two (like a B on its side)."
+  }
+ },
+ {
+  "id": "j27-thermometre",
+  "fr": {
+   "categorie": "Invention",
+   "reponse": "Le thermomètre",
+   "alias": [
+    "Thermomètre",
+    "Thermometre"
+   ],
+   "indices": [
+    "Galilée en a fabriqué une première version vers 1600.",
+    "Fahrenheit a créé ma version au mercure en 1714.",
+    "Celsius a proposé une échelle de 0 à 100.",
+    "Le mercure a été interdit dans mes modèles en France.",
+    "Je dis si l'on a de la fièvre.",
+    "Je mesure la température."
+   ],
+   "anecdote": "Au départ, Anders Celsius avait mis 0 pour l'eau qui bout et 100 pour la glace qui fond. L'échelle a été inversée après sa mort."
+  },
+  "en": {
+   "c": "Invention",
+   "r": "The thermometer",
+   "a": [
+    "Thermometer"
+   ],
+   "i": [
+    "Galileo built an early version around 1600.",
+    "Fahrenheit created my mercury version in 1714.",
+    "Celsius proposed a scale from 0 to 100.",
+    "Mercury has been banned in my models in France.",
+    "I tell you if you have a fever.",
+    "I measure temperature."
+   ],
+   "n": "Anders Celsius first set 0 for boiling water and 100 for melting ice. The scale was flipped after his death."
+  }
+ },
+ {
+  "id": "j27-pain-epices",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "Le pain d'épices",
+   "alias": [
+    "Pain d'épices",
+    "Pain d'épice"
+   ],
+   "indices": [
+    "Je suis né en Chine, avant d'arriver en Europe avec les croisés.",
+    "Reims puis Dijon m'ont rendu célèbre en France.",
+    "Je suis fait de farine, de miel et d'épices.",
+    "On me trouve sur tous les marchés de Noël.",
+    "En Alsace, je prends la forme de bonshommes.",
+    "Je suis brun, moelleux, et je sens la cannelle."
+   ],
+   "anecdote": "Dans le conte des frères Grimm, Hansel et Gretel découvrent une maison en pain d'épices, piège d'une sorcière."
+  },
+  "en": {
+   "c": "Food",
+   "r": "Gingerbread",
+   "a": [
+    "Gingerbread",
+    "Spice cake",
+    "Pain d'épices"
+   ],
+   "i": [
+    "I was born in China, before reaching Europe with the Crusaders.",
+    "Reims then Dijon made me famous in France.",
+    "I am made of flour, honey and spices.",
+    "You find me at every Christmas market.",
+    "In Alsace, I am shaped like little men.",
+    "I am brown and soft, and I smell of cinnamon."
+   ],
+   "n": "In the Brothers Grimm tale, Hansel and Gretel find a gingerbread house, a witch's trap."
+  }
+ },
+ {
+  "id": "j27-hanami",
+  "fr": {
+   "categorie": "Fête",
+   "reponse": "Le hanami",
+   "alias": [
+    "Hanami",
+    "Fête des cerisiers en fleurs"
+   ],
+   "indices": [
+    "Je suis une tradition japonaise vieille de plus de mille ans.",
+    "J'ai lieu au printemps, de fin mars à début avril.",
+    "La météo annonce chaque année la date de ma floraison.",
+    "Les familles pique-niquent sous les arbres.",
+    "Je célèbre la beauté qui passe vite.",
+    "Je suis la fête des cerisiers en fleurs."
+   ],
+   "anecdote": "Au Japon, le « front des cerisiers » est suivi chaque printemps : la floraison remonte du sud au nord du pays en quelques semaines."
+  },
+  "en": {
+   "c": "Celebration",
+   "r": "Hanami",
+   "a": [
+    "Hanami",
+    "Cherry blossom viewing"
+   ],
+   "i": [
+    "I am a Japanese tradition more than a thousand years old.",
+    "I take place in spring, from late March to early April.",
+    "Every year, the weather service forecasts my blossom date.",
+    "Families picnic under the trees.",
+    "I celebrate beauty that passes quickly.",
+    "I am the festival of cherry blossoms."
+   ],
+   "n": "In Japan, the “cherry blossom front” is tracked every spring: the blossom moves from the south to the north of the country in a few weeks."
+  }
+ },
+ {
+  "id": "j27-glace",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "La glace",
+   "alias": [
+    "Glace",
+    "Crème glacée",
+    "Glaces"
+   ],
+   "indices": [
+    "Les empereurs chinois dégustaient déjà de la neige parfumée.",
+    "Un Sicilien m'a fait connaître à Paris au XVIIe siècle, au café Procope.",
+    "On me sert en boule, en cornet ou en pot.",
+    "Je fonds au soleil.",
+    "Ma version italienne s'appelle gelato.",
+    "Je suis un dessert froid, à la vanille, au chocolat ou à la fraise."
+   ],
+   "anecdote": "Le cornet de glace se serait popularisé à l'Exposition universelle de Saint-Louis, en 1904, quand un glacier à court de coupelles a utilisé des gaufres roulées."
+  },
+  "en": {
+   "c": "Food",
+   "r": "Ice cream",
+   "a": [
+    "Ice cream",
+    "Gelato"
+   ],
+   "i": [
+    "Chinese emperors already enjoyed flavoured snow.",
+    "A Sicilian introduced me to Paris in the 17th century, at the Café Procope.",
+    "I am served in scoops, in a cone or in a tub.",
+    "I melt in the sun.",
+    "My Italian version is called gelato.",
+    "I am a frozen dessert in vanilla, chocolate or strawberry."
+   ],
+   "n": "The ice cream cone is said to have caught on at the 1904 St. Louis World's Fair, when an ice cream seller ran out of dishes and used rolled waffles."
+  }
+ },
+ {
+  "id": "j27-conserve",
+  "fr": {
+   "categorie": "Invention",
+   "reponse": "La boîte de conserve",
+   "alias": [
+    "Boîte de conserve",
+    "Conserve",
+    "Conserves"
+   ],
+   "indices": [
+    "Napoléon a offert un prix pour mieux nourrir ses soldats.",
+    "Un Français, Nicolas Appert, a trouvé la méthode en chauffant des bocaux fermés.",
+    "Les Anglais ont remplacé le verre par du métal en 1810.",
+    "L'ouvre-boîte n'a été inventé que des dizaines d'années après moi.",
+    "Je garde les aliments pendant des années.",
+    "Je suis un cylindre en métal plein de petits pois ou de sardines."
+   ],
+   "anecdote": "Avant l'invention de l'ouvre-boîte, les premières boîtes de conserve s'ouvraient au marteau et au burin."
+  },
+  "en": {
+   "c": "Invention",
+   "r": "The tin can",
+   "a": [
+    "Tin can",
+    "Can",
+    "Tin",
+    "Canned food"
+   ],
+   "i": [
+    "Napoleon offered a prize for a better way to feed his soldiers.",
+    "A Frenchman, Nicolas Appert, found the method by heating sealed jars.",
+    "The English replaced glass with metal in 1810.",
+    "The can opener wasn't invented until decades after me.",
+    "I keep food for years.",
+    "I am a metal cylinder full of peas or sardines."
+   ],
+   "n": "Before the can opener was invented, the first tins were opened with a hammer and chisel."
+  }
+ },
+ {
+  "id": "j27-elan",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "L'élan",
+   "alias": [
+    "Élan",
+    "Elan",
+    "Orignal"
+   ],
+   "indices": [
+    "Je vis dans les forêts du Nord : Scandinavie, Russie, Canada.",
+    "Je suis le plus grand des cervidés.",
+    "Je peux mesurer plus de deux mètres au garrot.",
+    "Je suis un bon nageur et je mange des plantes aquatiques.",
+    "Au Québec, on m'appelle l'orignal.",
+    "Mes bois immenses sont aplatis comme des pelles."
+   ],
+   "anecdote": "En Suède, les panneaux « attention élan » sont si populaires auprès des touristes qu'ils sont souvent volés."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The moose",
+   "a": [
+    "Moose",
+    "Elk"
+   ],
+   "i": [
+    "I live in northern forests: Scandinavia, Russia, Canada.",
+    "I am the largest member of the deer family.",
+    "I can be more than two metres tall at the shoulder.",
+    "I am a good swimmer and I eat water plants.",
+    "In Europe, I am called an elk.",
+    "My huge antlers are flat like shovels."
+   ],
+   "n": "In Sweden, “moose crossing” road signs are so popular with tourists that they are often stolen."
+  }
+ },
+ {
+  "id": "j27-pole-sud",
+  "fr": {
+   "categorie": "Lieu",
+   "reponse": "Le pôle Sud",
+   "alias": [
+    "Pôle Sud",
+    "Pole Sud"
+   ],
+   "indices": [
+    "Je suis le point le plus au sud de la Terre.",
+    "Je me trouve sur un continent couvert de glace.",
+    "Il fait souvent moins 50 °C chez moi.",
+    "Le Soleil ne s'y lève et ne s'y couche qu'une fois par an.",
+    "Une base scientifique américaine y est installée.",
+    "Roald Amundsen a été le premier à m'atteindre, en 1911."
+   ],
+   "anecdote": "Roald Amundsen a atteint le pôle Sud le 14 décembre 1911, 34 jours avant l'Anglais Robert Scott, qui est mort sur le chemin du retour."
+  },
+  "en": {
+   "c": "Place",
+   "r": "The South Pole",
+   "a": [
+    "South Pole"
+   ],
+   "i": [
+    "I am the southernmost point on Earth.",
+    "I am on a continent covered in ice.",
+    "It is often minus 50 °C here.",
+    "The Sun rises and sets here only once a year.",
+    "An American research station stands here.",
+    "Roald Amundsen was the first to reach me, in 1911."
+   ],
+   "n": "Roald Amundsen reached the South Pole on 14 December 1911, 34 days before Englishman Robert Scott, who died on the way back."
+  }
+ },
+ {
+  "id": "j27-noix-coco",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "La noix de coco",
+   "alias": [
+    "Noix de coco",
+    "Coco"
+   ],
+   "indices": [
+    "Je pousse sur un palmier des plages tropicales.",
+    "Je peux flotter sur la mer pendant des mois et germer sur une autre île.",
+    "Ma coque est couverte de fibres.",
+    "Je contiens de l'eau quand je suis jeune.",
+    "Ma chair blanche sert à faire du lait et des gâteaux.",
+    "On dit que je ressemble à une tête avec trois trous comme un visage."
+   ],
+   "anecdote": "Les noix de coco qui tombent des arbres blessent chaque année des personnes sur les plages : certaines plages coupent les noix avant l'été."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The coconut",
+   "a": [
+    "Coconut"
+   ],
+   "i": [
+    "I grow on a palm tree on tropical beaches.",
+    "I can float at sea for months and sprout on another island.",
+    "My shell is covered in fibres.",
+    "I contain water when I am young.",
+    "My white flesh is used to make milk and cakes.",
+    "People say my three holes look like a little face."
+   ],
+   "n": "Coconuts falling from trees injure people on beaches every year: some resorts remove the nuts before the season."
+  }
+ },
+ {
+  "id": "j27-mouton",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le mouton",
+   "alias": [
+    "Mouton",
+    "Moutons",
+    "Brebis",
+    "Agneau"
+   ],
+   "indices": [
+    "J'ai été l'un des premiers animaux domestiqués, il y a plus de 10 000 ans.",
+    "Je vis en troupeau et je suis le chef… ou plutôt les autres.",
+    "On me tond une fois par an.",
+    "Un chien de berger me rassemble.",
+    "On me compte pour s'endormir.",
+    "Je bêle, et ma laine sert à faire des pulls."
+   ],
+   "anecdote": "En 1996, Dolly est devenue le premier mammifère cloné à partir d'une cellule adulte. C'était une brebis."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The sheep",
+   "a": [
+    "Sheep",
+    "Lamb",
+    "Ewe"
+   ],
+   "i": [
+    "I was one of the first animals to be domesticated, more than 10,000 years ago.",
+    "I live in a flock and I follow the others.",
+    "I am sheared once a year.",
+    "A sheepdog rounds me up.",
+    "People count me to fall asleep.",
+    "I bleat, and my wool is used to make jumpers."
+   ],
+   "n": "In 1996, Dolly became the first mammal cloned from an adult cell. She was a sheep."
+  }
+ },
+ {
+  "id": "j27-velo",
+  "fr": {
+   "categorie": "Invention",
+   "reponse": "Le vélo",
+   "alias": [
+    "Vélo",
+    "Velo",
+    "Bicyclette"
+   ],
+   "indices": [
+    "Mon ancêtre, la draisienne, n'avait pas de pédales.",
+    "On la poussait avec les pieds, en 1817.",
+    "Les pédales ont été ajoutées sur la roue avant, en France.",
+    "Ma version avec une chaîne date des années 1880.",
+    "On m'utilise pour le Tour de France.",
+    "J'ai deux roues, un guidon et des pédales."
+   ],
+   "anecdote": "Il y a plus d'un milliard de vélos dans le monde. Aux Pays-Bas, il y a plus de vélos que d'habitants."
+  },
+  "en": {
+   "c": "Invention",
+   "r": "The bicycle",
+   "a": [
+    "Bicycle",
+    "Bike",
+    "Cycle"
+   ],
+   "i": [
+    "My ancestor, the draisine, had no pedals.",
+    "You pushed it along with your feet, in 1817.",
+    "Pedals were added to the front wheel, in France.",
+    "My chain-driven version dates from the 1880s.",
+    "I am used in the Tour de France.",
+    "I have two wheels, handlebars and pedals."
+   ],
+   "n": "There are more than a billion bicycles in the world. In the Netherlands, there are more bikes than people."
+  }
+ },
+ {
+  "id": "j27-omelette",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "L'omelette",
+   "alias": [
+    "Omelette",
+    "Omelette norvégienne"
+   ],
+   "indices": [
+    "On dit qu'on ne peut pas me faire sans casser des œufs.",
+    "La Mère Poulard m'a rendue célèbre au Mont-Saint-Michel.",
+    "Je peux être nature, au fromage ou aux champignons.",
+    "Ma version espagnole contient des pommes de terre.",
+    "On me plie souvent en deux dans la poêle.",
+    "Je suis faite d'œufs battus et cuits."
+   ],
+   "anecdote": "À Bessières, près de Toulouse, une omelette géante de plus de 15 000 œufs est cuite chaque lundi de Pâques."
+  },
+  "en": {
+   "c": "Food",
+   "r": "The omelette",
+   "a": [
+    "Omelette",
+    "Omelet"
+   ],
+   "i": [
+    "People say you can't make me without breaking eggs.",
+    "La Mère Poulard made me famous at Mont-Saint-Michel.",
+    "I can be plain, with cheese or with mushrooms.",
+    "My Spanish version contains potatoes.",
+    "I am often folded in half in the pan.",
+    "I am made of beaten eggs, cooked."
+   ],
+   "n": "In Bessières, near Toulouse, a giant omelette of more than 15,000 eggs is cooked every Easter Monday."
+  }
+ },
+ {
+  "id": "j27-cloches-paques",
+  "fr": {
+   "categorie": "Fête",
+   "reponse": "Les cloches de Pâques",
+   "alias": [
+    "Cloches de Pâques",
+    "Cloches",
+    "Cloches de Paques"
+   ],
+   "indices": [
+    "Je suis une tradition française et belge.",
+    "Selon la légende, nous nous taisons pendant quelques jours avant la fête.",
+    "Nous partons pour Rome, où le pape nous bénit.",
+    "Nous revenons le dimanche en semant des chocolats dans les jardins.",
+    "Ailleurs, c'est un lapin qui fait ce travail.",
+    "Nous sonnons au clocher, et nous volons avec des ailes."
+   ],
+   "anecdote": "En 2027, Pâques tombe le 28 mars. En Allemagne et aux États-Unis, c'est un lièvre qui apporte les œufs."
+  },
+  "en": {
+   "c": "Celebration",
+   "r": "The Easter bells",
+   "a": [
+    "Easter bells",
+    "Flying bells"
+   ],
+   "i": [
+    "I am a French and Belgian tradition.",
+    "Legend says we fall silent for a few days before the holiday.",
+    "We fly to Rome, where the Pope blesses us.",
+    "We come back on Sunday, dropping chocolates in gardens.",
+    "Elsewhere, a rabbit does this job.",
+    "We ring in church towers, and we fly with wings."
+   ],
+   "n": "In 2027, Easter falls on 28 March. In Germany and the United States, it is a hare or a bunny that brings the eggs."
+  }
+ },
+ {
+  "id": "j27-seine",
+  "fr": {
+   "categorie": "Nature",
+   "reponse": "La Seine",
+   "alias": [
+    "Seine",
+    "Fleuve Seine"
+   ],
+   "indices": [
+    "Je prends ma source en Bourgogne, sur le plateau de Langres.",
+    "Je me jette dans la Manche, au Havre.",
+    "Je traverse Troyes et Rouen.",
+    "Mes bouquinistes ont des boîtes vertes le long de mes quais.",
+    "Les athlètes y ont défilé en bateau lors de la cérémonie d'ouverture de 2024.",
+    "Je suis le fleuve qui traverse Paris."
+   ],
+   "anecdote": "Les quais de la Seine à Paris, entre le pont de Sully et le pont d'Iéna, sont inscrits au patrimoine mondial de l'UNESCO."
+  },
+  "en": {
+   "c": "Nature",
+   "r": "The Seine",
+   "a": [
+    "Seine",
+    "River Seine"
+   ],
+   "i": [
+    "My source is in Burgundy, on the Langres plateau.",
+    "I flow into the English Channel, at Le Havre.",
+    "I flow through Troyes and Rouen.",
+    "My booksellers have green boxes along my banks.",
+    "Athletes paraded on boats along me at the 2024 opening ceremony.",
+    "I am the river that runs through Paris."
+   ],
+   "n": "The banks of the Seine in Paris, between the Pont de Sully and the Pont d'Iéna, are a UNESCO World Heritage Site."
+  }
+ },
+ {
+  "id": "j27-chien",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le chien",
+   "alias": [
+    "Chien",
+    "Chiens",
+    "Toutou"
+   ],
+   "indices": [
+    "Je descends du loup.",
+    "J'ai été le premier animal domestiqué par l'homme.",
+    "Mon odorat est des milliers de fois plus fin que le vôtre.",
+    "Il existe des centaines de races de moi, du chihuahua au dogue allemand.",
+    "Je remue la queue quand je suis content.",
+    "J'aboie et je suis le meilleur ami de l'homme."
+   ],
+   "anecdote": "Laïka, une chienne, a été le premier être vivant envoyé en orbite autour de la Terre, en 1957."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The dog",
+   "a": [
+    "Dog",
+    "Dogs",
+    "Puppy"
+   ],
+   "i": [
+    "I am descended from the wolf.",
+    "I was the first animal domesticated by humans.",
+    "My sense of smell is thousands of times better than yours.",
+    "There are hundreds of breeds of me, from the chihuahua to the Great Dane.",
+    "I wag my tail when I am happy.",
+    "I bark and I am man's best friend."
+   ],
+   "n": "Laika, a dog, was the first living creature sent into orbit around the Earth, in 1957."
+  }
+ },
+ {
+  "id": "j27-chat",
+  "fr": {
+   "categorie": "Animal",
+   "reponse": "Le chat",
+   "alias": [
+    "Chat",
+    "Chats",
+    "Minou"
+   ],
+   "indices": [
+    "Les Égyptiens me vénéraient et me momifiaient.",
+    "Je dors entre 12 et 16 heures par jour.",
+    "Je retombe presque toujours sur mes pattes.",
+    "Mes moustaches m'aident à me repérer dans le noir.",
+    "Je suis la star d'innombrables vidéos sur Internet.",
+    "Je miaule et je ronronne."
+   ],
+   "anecdote": "Le chat est l'animal de compagnie le plus répandu en France : il y en a plus de 15 millions."
+  },
+  "en": {
+   "c": "Animal",
+   "r": "The cat",
+   "a": [
+    "Cat",
+    "Cats",
+    "Kitty"
+   ],
+   "i": [
+    "The Egyptians worshipped me and mummified me.",
+    "I sleep between 12 and 16 hours a day.",
+    "I almost always land on my feet.",
+    "My whiskers help me find my way in the dark.",
+    "I am the star of countless videos on the Internet.",
+    "I meow and I purr."
+   ],
+   "n": "The cat is France's most common pet: there are more than 15 million of them."
+  }
+ },
+ {
+  "id": "j27-soupe-oignon",
+  "fr": {
+   "categorie": "Cuisine",
+   "reponse": "La soupe à l'oignon",
+   "alias": [
+    "Soupe à l'oignon",
+    "Gratinée",
+    "Soupe a l'oignon"
+   ],
+   "indices": [
+    "Je suis un plat très ancien, autrefois considéré comme pauvre.",
+    "Les forts des Halles de Paris me mangeaient la nuit.",
+    "On me servait aux fêtards à l'aube, pour se réchauffer.",
+    "Je suis gratinée au four avec du fromage.",
+    "Un croûton de pain flotte dans mon bol.",
+    "Je suis faite d'oignons revenus et de bouillon."
+   ],
+   "anecdote": "Selon une légende, le roi Louis XV aurait inventé la soupe à l'oignon une nuit, dans un pavillon de chasse, avec seulement des oignons, du beurre et du champagne."
+  },
+  "en": {
+   "c": "Food",
+   "r": "French onion soup",
+   "a": [
+    "Onion soup",
+    "French onion soup"
+   ],
+   "i": [
+    "I am a very old dish, once seen as poor people's food.",
+    "The porters of Les Halles in Paris ate me at night.",
+    "I was served to partygoers at dawn, to warm them up.",
+    "I am grilled in the oven with cheese.",
+    "A crouton floats in my bowl.",
+    "I am made of browned onions and stock."
+   ],
+   "n": "Legend says King Louis XV invented onion soup one night in a hunting lodge, with only onions, butter and champagne."
+  }
+ },
+ {
+  "id": "j27-trottinette",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "La trottinette",
+   "alias": [
+    "Trottinette",
+    "Patinette"
+   ],
+   "indices": [
+    "Je suis apparue au début du XXe siècle, souvent fabriquée en bois.",
+    "J'ai eu un grand retour en aluminium pliable vers l'an 2000.",
+    "Je n'ai pas de pédales.",
+    "On pousse avec un pied, l'autre posé sur ma planche.",
+    "Ma version électrique a envahi les villes.",
+    "J'ai deux petites roues et un guidon."
+   ],
+   "anecdote": "Paris a voté en 2023 l'interdiction des trottinettes électriques en libre-service : la ville a été l'une des premières grandes villes à le faire."
+  },
+  "en": {
+   "c": "Object",
+   "r": "The scooter",
+   "a": [
+    "Scooter",
+    "Kick scooter",
+    "E-scooter"
+   ],
+   "i": [
+    "I appeared in the early 20th century, often made of wood.",
+    "I made a big comeback in folding aluminium around 2000.",
+    "I have no pedals.",
+    "You push with one foot, the other on my deck.",
+    "My electric version has taken over cities.",
+    "I have two small wheels and handlebars."
+   ],
+   "n": "In 2023, Paris voted to ban shared electric scooters: one of the first big cities to do so."
+  }
+ },
+ {
+  "id": "j27-poisson-avril",
+  "fr": {
+   "categorie": "Fête",
+   "reponse": "Le poisson d'avril",
+   "alias": [
+    "Poisson d'avril",
+    "Poisson d'Avril"
+   ],
+   "indices": [
+    "Je suis une tradition du 1er avril.",
+    "Mon origine pourrait venir d'un changement de calendrier au XVIe siècle.",
+    "Ce jour-là, on fait des farces et on raconte de fausses nouvelles.",
+    "Même les journaux et la télévision s'y mettent.",
+    "Les enfants accrochent un dessin dans le dos des gens.",
+    "Je suis un poisson en papier."
+   ],
+   "anecdote": "En 1957, la BBC a fait croire aux Britanniques que des spaghettis poussaient sur des arbres en Suisse : beaucoup ont appelé pour savoir comment en planter."
+  },
+  "en": {
+   "c": "Celebration",
+   "r": "April Fool",
+   "a": [
+    "April Fools",
+    "April Fool's Day",
+    "Poisson d'avril"
+   ],
+   "i": [
+    "I am a tradition of 1 April.",
+    "My origin may come from a calendar change in the 16th century.",
+    "On that day, people play tricks and tell fake news.",
+    "Even newspapers and TV join in.",
+    "In France, children stick a drawing on people's backs.",
+    "In France, I am a paper fish."
+   ],
+   "n": "In 1957, the BBC convinced Britons that spaghetti grew on trees in Switzerland: many called to ask how to grow their own."
+  }
+ },
+ {
+  "id": "j27-pyjama",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Le pyjama",
+   "alias": [
+    "Pyjama",
+    "Pyjamas"
+   ],
+   "indices": [
+    "Mon nom vient d'un mot persan qui veut dire « vêtement de jambe ».",
+    "Les Britanniques m'ont rapporté d'Inde au XIXe siècle.",
+    "Je suis souvent composé d'une veste et d'un pantalon.",
+    "On me porte parfois toute la journée le dimanche.",
+    "On organise des soirées en mon honneur entre amis.",
+    "On me met pour aller dormir."
+   ],
+   "anecdote": "Le mot « pyjama » vient du persan « pāy » (jambe) et « jāma » (vêtement), passé par l'hindi et l'anglais."
+  },
+  "en": {
+   "c": "Object",
+   "r": "Pyjamas",
+   "a": [
+    "Pyjamas",
+    "Pajamas",
+    "PJs"
+   ],
+   "i": [
+    "My name comes from a Persian word meaning “leg garment”.",
+    "The British brought me back from India in the 19th century.",
+    "I usually have a top and trousers.",
+    "Some people wear me all day on Sundays.",
+    "Friends throw parties in my honour.",
+    "You put me on to go to sleep."
+   ],
+   "n": "The word “pyjamas” comes from Persian “pāy” (leg) and “jāma” (garment), via Hindi and English."
+  }
+ },
+ {
+  "id": "j27-dragon",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "Le dragon",
+   "alias": [
+    "Dragon",
+    "Dragons"
+   ],
+   "indices": [
+    "J'existe dans les légendes du monde entier.",
+    "En Chine, je porte bonheur et je contrôle la pluie.",
+    "En Europe, des chevaliers comme saint Georges me combattent.",
+    "Je garde souvent un trésor dans une grotte.",
+    "J'ai des écailles, des ailes et des griffes.",
+    "Je crache du feu."
+   ],
+   "anecdote": "Le dragon de Komodo, en Indonésie, est un vrai lézard géant : il peut mesurer trois mètres. Il ne crache pas de feu, mais sa morsure est venimeuse."
+  },
+  "en": {
+   "c": "Character",
+   "r": "The dragon",
+   "a": [
+    "Dragon",
+    "Dragons"
+   ],
+   "i": [
+    "I exist in legends all over the world.",
+    "In China, I bring good luck and control the rain.",
+    "In Europe, knights like Saint George fight me.",
+    "I often guard treasure in a cave.",
+    "I have scales, wings and claws.",
+    "I breathe fire."
+   ],
+   "n": "The Komodo dragon, in Indonesia, is a real giant lizard: it can be three metres long. It doesn't breathe fire, but its bite is venomous."
+  }
+ },
+ {
+  "id": "j27-sirene",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "La sirène",
+   "alias": [
+    "Sirène",
+    "Sirènes",
+    "Petite Sirène"
+   ],
+   "indices": [
+    "Dans la mythologie grecque, mes sœurs attiraient les marins par leurs chants.",
+    "Ulysse s'est fait attacher au mât pour m'écouter sans danger.",
+    "Une statue de moi est le symbole de Copenhague.",
+    "Andersen a écrit mon histoire en 1837.",
+    "Disney m'a donné le nom d'Ariel.",
+    "Je suis mi-femme, mi-poisson."
+   ],
+   "anecdote": "La statue de la Petite Sirène, à Copenhague, ne mesure que 1,25 mètre. Elle a été plusieurs fois décapitée par des vandales."
+  },
+  "en": {
+   "c": "Character",
+   "r": "The mermaid",
+   "a": [
+    "Mermaid",
+    "Siren",
+    "Little Mermaid"
+   ],
+   "i": [
+    "In Greek mythology, my sisters lured sailors with their songs.",
+    "Ulysses had himself tied to the mast to hear me safely.",
+    "A statue of me is the symbol of Copenhagen.",
+    "Andersen wrote my story in 1837.",
+    "Disney named me Ariel.",
+    "I am half woman, half fish."
+   ],
+   "n": "The Little Mermaid statue in Copenhagen is only 1.25 metres tall. Vandals have beheaded it several times."
+  }
+ },
+ {
+  "id": "j27-licorne",
+  "fr": {
+   "categorie": "Personnage",
+   "reponse": "La licorne",
+   "alias": [
+    "Licorne",
+    "Licornes",
+    "Unicorn"
+   ],
+   "indices": [
+    "J'apparais dans des récits depuis l'Antiquité.",
+    "Au Moyen Âge, on disait que seule une jeune fille pure pouvait m'approcher.",
+    "On vendait des défenses de narval en prétendant qu'elles venaient de moi.",
+    "Je suis l'animal national de l'Écosse.",
+    "On appelle ainsi une jeune entreprise qui vaut plus d'un milliard.",
+    "Je suis un cheval blanc avec une corne sur le front."
+   ],
+   "anecdote": "La licorne figure sur les armoiries du Royaume-Uni, face au lion anglais : elle représente l'Écosse."
+  },
+  "en": {
+   "c": "Character",
+   "r": "The unicorn",
+   "a": [
+    "Unicorn",
+    "Unicorns"
+   ],
+   "i": [
+    "I have appeared in stories since ancient times.",
+    "In the Middle Ages, it was said only a pure maiden could approach me.",
+    "Narwhal tusks were sold as my horns.",
+    "I am the national animal of Scotland.",
+    "A young company worth over a billion is named after me.",
+    "I am a white horse with a horn on my forehead."
+   ],
+   "n": "The unicorn appears on the United Kingdom's coat of arms, facing the English lion: it stands for Scotland."
+  }
+ },
+ {
+  "id": "j27-chateau-sable",
+  "fr": {
+   "categorie": "Objet",
+   "reponse": "Le château de sable",
+   "alias": [
+    "Château de sable",
+    "Chateau de sable",
+    "Châteaux de sable"
+   ],
+   "indices": [
+    "Je suis une construction éphémère.",
+    "On me fait souvent l'été, en vacances.",
+    "On a besoin d'un seau, d'une pelle et d'eau.",
+    "Il faut que mes grains soient mouillés pour tenir.",
+    "Je finis toujours emporté par la marée.",
+    "On me bâtit sur la plage, avec des tours et des douves."
+   ],
+   "anecdote": "Le plus haut château de sable du monde, construit en Allemagne en 2021, mesurait plus de 21 mètres."
+  },
+  "en": {
+   "c": "Object",
+   "r": "The sandcastle",
+   "a": [
+    "Sandcastle",
+    "Sand castle"
+   ],
+   "i": [
+    "I am a short-lived construction.",
+    "I am often made in summer, on holiday.",
+    "You need a bucket, a spade and water.",
+    "My grains must be wet to hold together.",
+    "I always end up washed away by the tide.",
+    "I am built on the beach, with towers and a moat."
+   ],
+   "n": "The tallest sandcastle in the world, built in Germany in 2021, was more than 21 metres high."
+  }
+ },
+ {
+  "id": "j27-nuage",
+  "fr": {
+   "categorie": "Nature",
+   "reponse": "Le nuage",
+   "alias": [
+    "Nuage",
+    "Nuages"
+   ],
+   "indices": [
+    "Je suis fait de milliards de gouttelettes ou de cristaux de glace.",
+    "Je peux peser des centaines de tonnes et pourtant je flotte.",
+    "On me classe en cumulus, stratus ou cirrus.",
+    "Je peux prendre toutes sortes de formes, que l'on s'amuse à reconnaître.",
+    "Je cache le Soleil.",
+    "Je suis blanc ou gris, et je donne la pluie."
+   ],
+   "anecdote": "Un cumulus moyen, un petit nuage blanc de beau temps, peut contenir environ 500 tonnes d'eau."
+  },
+  "en": {
+   "c": "Nature",
+   "r": "The cloud",
+   "a": [
+    "Cloud",
+    "Clouds"
+   ],
+   "i": [
+    "I am made of billions of droplets or ice crystals.",
+    "I can weigh hundreds of tonnes and still I float.",
+    "I am classified as cumulus, stratus or cirrus.",
+    "I can take all sorts of shapes that people like to spot.",
+    "I hide the Sun.",
+    "I am white or grey, and I bring rain."
+   ],
+   "n": "An average cumulus, a small fair-weather cloud, can hold about 500 tonnes of water."
+  }
+ },
+ {
+  "id": "j27-phare",
+  "fr": {
+   "categorie": "Monument",
+   "reponse": "Le phare",
+   "alias": [
+    "Phare",
+    "Phares"
+   ],
+   "indices": [
+    "Mon nom vient d'une île d'Égypte, près d'Alexandrie.",
+    "Celui d'Alexandrie était l'une des Sept Merveilles du monde.",
+    "Mon gardien vivait autrefois seul tout en haut.",
+    "Ma lentille, inventée par Fresnel, projette ma lumière très loin.",
+    "Chacun de nous clignote à son propre rythme.",
+    "Je suis une tour qui guide les bateaux la nuit."
+   ],
+   "anecdote": "Le phare de Cordouan, en Gironde, a été le premier phare classé monument historique, en 1862, et est inscrit au patrimoine mondial de l'UNESCO."
+  },
+  "en": {
+   "c": "Landmark",
+   "r": "The lighthouse",
+   "a": [
+    "Lighthouse"
+   ],
+   "i": [
+    "My French name comes from an island in Egypt, near Alexandria.",
+    "The one at Alexandria was one of the Seven Wonders of the World.",
+    "My keeper once lived alone at the top.",
+    "My lens, invented by Fresnel, throws my light a long way.",
+    "Each of us flashes in its own rhythm.",
+    "I am a tower that guides ships at night."
+   ],
+   "n": "The Cordouan lighthouse, in France's Gironde estuary, was the first lighthouse listed as a historic monument, in 1862, and is a UNESCO World Heritage Site."
+  }
+ },
+ {
+  "id": "j27-cirque",
+  "fr": {
+   "categorie": "Spectacle",
+   "reponse": "Le cirque",
+   "alias": [
+    "Cirque"
+   ],
+   "indices": [
+    "Les Romains avaient déjà le leur, avec des courses de chars.",
+    "Ma forme moderne est née à Londres en 1768, avec des chevaux.",
+    "Ma piste ronde mesure traditionnellement 13 mètres.",
+    "Des trapézistes, des jongleurs et des acrobates s'y produisent.",
+    "On s'y installe sous un grand chapiteau.",
+    "Les clowns y font rire les enfants."
+   ],
+   "anecdote": "La piste du cirque mesure 13 mètres de diamètre depuis le XVIIIe siècle : c'est la taille idéale pour qu'un cheval tourne au galop."
+  },
+  "en": {
+   "c": "Show",
+   "r": "The circus",
+   "a": [
+    "Circus"
+   ],
+   "i": [
+    "The Romans already had theirs, with chariot races.",
+    "My modern form was born in London in 1768, with horses.",
+    "My round ring is traditionally 13 metres across.",
+    "Trapeze artists, jugglers and acrobats perform here.",
+    "People sit under a big top.",
+    "Clowns make children laugh here."
+   ],
+   "n": "The circus ring has been 13 metres across since the 18th century: the ideal size for a horse to gallop round."
+  }
+ },
+ {
+  "id": "j27-sous-marin",
+  "fr": {
+   "categorie": "Invention",
+   "reponse": "Le sous-marin",
+   "alias": [
+    "Sous-marin",
+    "Sous marin",
+    "Submersible"
+   ],
+   "indices": [
+    "Les premiers ont été imaginés au XVIIe siècle et propulsés à la main.",
+    "Jules Verne a imaginé le Nautilus du capitaine Nemo.",
+    "Je remplis des ballasts d'eau pour plonger.",
+    "Mon périscope me permet de voir à la surface.",
+    "J'utilise un sonar pour me repérer.",
+    "Je suis un bateau qui navigue sous l'eau."
+   ],
+   "anecdote": "Les Beatles ont chanté un sous-marin jaune, « Yellow Submarine », qui a donné son nom à un film d'animation en 1968."
+  },
+  "en": {
+   "c": "Invention",
+   "r": "The submarine",
+   "a": [
+    "Submarine",
+    "Sub"
+   ],
+   "i": [
+    "The first ones were imagined in the 17th century and powered by hand.",
+    "Jules Verne imagined Captain Nemo's Nautilus.",
+    "I fill ballast tanks with water to dive.",
+    "My periscope lets me see above the surface.",
+    "I use sonar to find my way.",
+    "I am a boat that travels underwater."
+   ],
+   "n": "The Beatles sang about a “Yellow Submarine”, which gave its name to an animated film in 1968."
+  }
  }
 ]

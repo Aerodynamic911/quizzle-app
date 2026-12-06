@@ -1,7 +1,7 @@
 import json, glob, importlib.util, sys, os
 ICI=os.path.dirname(os.path.abspath(__file__))
 out=[]
-for f in sorted(glob.glob('/home/claude/work/lots/l*.py')):
+for f in sorted(glob.glob(os.path.join(ICI,'[lm]*.py'))):
     s=importlib.util.spec_from_file_location('m',f); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
     for t in m.L:
         (id_,pub,cf,ce,rf,af,i_f,nf,re_,ae,ie,ne)=t
