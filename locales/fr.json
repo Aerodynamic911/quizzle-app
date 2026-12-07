@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "Quizzle peut enregistrer l'image de votre défi dans vos photos, seulement si vous le choisissez au moment du partage.",
+    "NSPhotoLibraryAddUsageDescription": "Quizzle peut enregistrer l'image de votre défi dans vos photos, seulement si vous le choisissez au moment du partage."
+  }
+}

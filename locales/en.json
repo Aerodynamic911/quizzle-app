@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "Quizzle can save your challenge image to your photos, only if you choose to when sharing.",
+    "NSPhotoLibraryAddUsageDescription": "Quizzle can save your challenge image to your photos, only if you choose to when sharing."
+  }
+}
