@@ -122,6 +122,19 @@ export function imageMasquee(id: string): boolean {
   return masques.images.has(id);
 }
 
+/**
+ * Énigmes réservées au mystère du jour (toutes celles du calendrier) : l'aventure et le Sprint ne les proposent pas,
+ * sinon les joueurs découvriraient à l'avance les mystères des jours à venir.
+ */
+export function enigmesDuCalendrier(): Set<string> {
+  const ids = new Set<string>();
+  for (const v of Object.values(paquet.calendrier)) {
+    if (typeof v === 'string') ids.add(v);
+    else for (const id of Object.values(v)) if (id) ids.add(id);
+  }
+  return ids;
+}
+
 /** Énigme choisie à la main pour ce jour et cette tranche d'âge (calendrier du serveur), ou null : l'ordre historique s'applique. */
 export function choixDuCalendrier(cle: string, age: TrancheAge): string | null {
   const v = paquet.calendrier[cle];
