@@ -16,6 +16,15 @@ export function enregistrerPartage(stats: Stats, cle: string): { stats: Stats; b
   return { stats: s, bonus: { origine: 'partages', serie: partages, jokers: 1 } };
 }
 
+/** Envoyer un défi à un ami (« Défie un ami ») rapporte un joker, au plus une fois par jour. */
+export function enregistrerDefiEnvoye(stats: Stats, cle: string): { stats: Stats; bonus: Bonus | null } {
+  if (stats.dernierDefiEnvoye === cle) return { stats, bonus: null };
+  return {
+    stats: { ...stats, jokers: stats.jokers + 1, dernierDefiEnvoye: cle },
+    bonus: { origine: 'defiEnvoye', serie: 1, jokers: 1 },
+  };
+}
+
 /** Un défi d'ami gagné rapporte un joker, au plus une fois par jour. */
 export function enregistrerDefiGagne(stats: Stats, cle: string): { stats: Stats; bonus: Bonus | null } {
   if (stats.dernierDefiJoker === cle) return { stats, bonus: null };

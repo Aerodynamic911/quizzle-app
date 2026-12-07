@@ -14,7 +14,7 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
-import type { ScrollViewInstance } from 'react-native';
+import type { ScrollViewInstance, ViewInstance } from 'react-native';
 import { jouerEffet } from '../audio/effets';
 import { Mystere } from '../data/mysteres';
 import { MAX_ESSAIS, PASSE, estCorrect, normaliser } from '../game/engine';
@@ -28,6 +28,8 @@ import type { ModeJeu } from '../game/storage';
 import { langue, localiser, tr } from '../i18n';
 import { couleurs, rayon } from '../theme';
 import DefiAmiModal from '../ui/DefiAmiModal';
+import CarteDefi from '../ui/CarteDefi';
+import { partagerAvecImage } from '../game/partageImage';
 import { useEcranCompact } from '../ui/useEcranCompact';
 import EffetsJeu, { EffetEnCours, TypeEffet } from '../ui/EffetsJeu';
 
@@ -88,6 +90,10 @@ interface Props {
   onJoker?: () => void;
   /** Appelé quand le joueur a bien partagé (pour compter les partages qui rapportent un joker). */
   onPartage?: () => void;
+  /** « Défie un ami » envoyé (le joker du jour se gagne là). */
+  onDefiEnvoye?: () => void;
+  /** Le joker du défi envoyé est-il encore à gagner aujourd'hui ? */
+  jokerDefiDispo?: boolean;
   /** Après une victoire : ouvre la page d'avis du store (absent si le joueur a déjà été invité ou si le store n'a pas de page d'avis). */
   onAvis?: () => void;
   /** Mode de jeu, pour afficher les pièces gagnées. */
@@ -116,6 +122,8 @@ export default function Game({
   jokers = 0,
   onJoker,
   onPartage,
+  onDefiEnvoye,
+  jokerDefiDispo,
   onAvis,
   mode,
   commentaireFin,
@@ -125,6 +133,7 @@ export default function Game({
   const [propositions, setPropositions] = useState<string[]>(propositionsInitiales);
   const [saisie, setSaisie] = useState('');
   const [defiAmiOuvert, setDefiAmiOuvert] = useState(false);
+  const carteDefi = useRef<ViewInstance>(null);
   const [message, setMessage] = useState('');
   const [encouragement, setEncouragement] = useState('');
   const [consolation] = useState(() => auHasard(langue() === 'en' ? CONSOLATIONS_EN : CONSOLATIONS));
@@ -302,11 +311,10 @@ export default function Game({
       '{accroche}\n👉 {lien}\n\nYou’ll get exactly the same mystery as me. No Quizzle yet? The link takes you to the store (free, no ads), then tap “With friends” and enter the code {code}.',
       { accroche, lien: lienPartage('defi', code), code },
     );
-    try {
-      const r = await Share.share({ message });
-      if (r.action === Share.sharedAction) onPartage?.();
-    } catch {
-      // Partage annulé.
+    // L'image du défi (catégorie + 2 premiers indices) part avec le texte et le lien, vers WhatsApp, SMS…
+    if (await partagerAvecImage(carteDefi, message)) {
+      onPartage?.();
+      onDefiEnvoye?.();
     }
   }
 
@@ -383,14 +391,20 @@ export default function Game({
               <Text style={styles.commentaireFin}>{commentaireFin(gagne, propositions.length)}</Text>
             )}
 
-            <TouchableOpacity style={styles.bouton} onPress={partager} activeOpacity={0.85}>
-              <Text style={styles.boutonTexte}>📤 {tr('Partager mon résultat', 'Share my result')}</Text>
-            </TouchableOpacity>
             {!image && !sansDefi && (
-              <TouchableOpacity style={[styles.bouton, styles.boutonSecondaire, styles.boutonDefi]} onPress={defier} activeOpacity={0.85}>
-                <Text style={styles.boutonSecondaireTexte}>🎯 {tr('Défier un ami', 'Challenge a friend')}</Text>
-              </TouchableOpacity>
+              <>
+                <TouchableOpacity style={styles.bouton} onPress={defier} activeOpacity={0.85} accessibilityRole="button">
+                  <Text style={styles.boutonTexte}>
+                    🎯 {tr('Défier un ami', 'Challenge a friend')}
+                    {jokerDefiDispo ? ` · +1 ${tr('joker', 'joker')}` : ''}
+                  </Text>
+                </TouchableOpacity>
+                <CarteDefi ref={carteDefi} categorie={mystere.categorie} indices={mystere.indices.slice(0, 2)} gagne={gagne} essais={propositions.length} />
+              </>
             )}
+            <TouchableOpacity style={[styles.bouton, !image && !sansDefi && styles.boutonSecondaire, !image && !sansDefi && styles.boutonDefi]} onPress={partager} activeOpacity={0.85}>
+              <Text style={!image && !sansDefi ? styles.boutonSecondaireTexte : styles.boutonTexte}>📤 {tr('Partager mon résultat', 'Share my result')}</Text>
+            </TouchableOpacity>
             {!image && !sansDefi && (
               <>
                 <TouchableOpacity style={[styles.bouton, styles.boutonSecondaire, styles.boutonDefi]} onPress={() => setDefiAmiOuvert(true)} activeOpacity={0.85}>

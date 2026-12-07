@@ -41,6 +41,8 @@ export interface Stats {
   dernierPartage: string | null;
   /** Dernier jour où un défi d'ami gagné a rapporté un joker. */
   dernierDefiJoker: string | null;
+  /** Jour du dernier joker gagné en envoyant un défi (« Défie un ami », 1 par jour). */
+  dernierDefiEnvoye: string | null;
   /** Combien de fois on a proposé de noter l'appli, et quand la dernière fois. */
   avisDemandes: number;
   dernierAvis: string | null;
@@ -97,6 +99,7 @@ export const STATS_VIDES: Stats = {
   partages: 0,
   dernierPartage: null,
   dernierDefiJoker: null,
+  dernierDefiEnvoye: null,
   avisDemandes: 0,
   dernierAvis: null,
   pieces: 0,
