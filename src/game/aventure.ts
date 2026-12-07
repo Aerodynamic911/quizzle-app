@@ -5,7 +5,7 @@ import { MYSTERES, Mystere } from '../data/mysteres';
 import type { TrancheAge } from './preferences';
 import { filtrerPublic } from './public';
 import { tr } from '../i18n';
-import { corrigee, enigmeDuPaquet, enigmeMasquee, enigmesDuPaquet, revisionContenu } from '../data/contenuServeur';
+import { corrigee, enigmeDuPaquet, enigmeMasquee, enigmesDuCalendrier, enigmesDuPaquet, revisionContenu } from '../data/contenuServeur';
 
 /** Les mystères livrés avec l'appli : la base du jeu, les nouvelles énigmes et celles des événements intégrés. */
 const BASE: Mystere[] = (() => {
@@ -27,7 +27,9 @@ function pool(): Mystere[] {
   const r = revisionContenu();
   if (r !== revisionPool) {
     revisionPool = r;
-    const nouvelles = enigmesDuPaquet().filter((m) => !IDS_BASE.has(m.id));
+    // Les nouvelles énigmes réservées au mystère du jour (calendrier) restent hors de l'aventure et du Sprint.
+    const reservees = enigmesDuCalendrier();
+    const nouvelles = enigmesDuPaquet().filter((m) => !IDS_BASE.has(m.id) && !reservees.has(m.id));
     POOL = [...BASE.map(corrigee), ...nouvelles].filter((m) => !enigmeMasquee(m.id));
     poolsParAge.clear();
     cache.clear();
