@@ -9,9 +9,9 @@ import { NB_VUS_GARDES, choisirMystereAventure, essaisAventure, essaisEtape, mys
 import { LIEN_PARTAGE } from './src/game/partage';
 import { lireLien } from './src/game/liens';
 import { Bonus, CADEAU_MERCI, PARTIES_CADEAU_MERCI } from './src/game/bonus';
-import { DELAI_AVIS_MS, MomentAvis, EtatAvis, bandeauAvisVisible, boutonAvisVisible, chargerEtatAvis, demanderAvisNatif, doitDemanderAvis, partiesJouees, sauverEtatAvis } from './src/game/avis';
+import { DELAI_AVIS_MS, DetailMoment, MomentAvis, EtatAvis, FermeturesBandeau, bandeauAvisVisible, boutonAvisVisible, chargerEtatAvis, chargerFermetures, demanderAvisNatif, doitDemanderAvis, partiesJouees, sauverEtatAvis, sauverFermetures } from './src/game/avis';
 import { LIEN_AVIS } from './src/config';
-import { enregistrerDefiGagne, enregistrerPartage, lireCode } from './src/game/social';
+import { enregistrerDefiEnvoye, enregistrerDefiGagne, enregistrerPartage, lireCode } from './src/game/social';
 import EntreAmisEcran, { OngletSocial } from './src/screens/EntreAmisEcran';
 import { Mystere } from './src/data/mysteres';
 import { MAX_ESSAIS, cleDuJour, mystereDuJour, numeroDuJour } from './src/game/engine';
@@ -138,6 +138,7 @@ function Application() {
   const ecranRef = useRef(ecran);
   ecranRef.current = ecran;
   const [etatAvis, setEtatAvis] = useState<EtatAvis>('ouvert');
+  const [fermeturesAvis, setFermeturesAvis] = useState<FermeturesBandeau>({ le: null, fois: 0 });
   // Écran de nouveautés après une mise à jour (au plus 3 ouvertures, voir src/game/nouveautes.ts).
   const [nouveautes, setNouveautes] = useState(false);
   // Change quand le serveur apporte un nouveau contenu (événement) : l'écran se redessine.
@@ -171,6 +172,7 @@ function Application() {
       quetesRef.current = qu;
       let s = s0;
       setEtatAvis(await chargerEtatAvis());
+      setFermeturesAvis(await chargerFermetures());
       setQuetes(qu);
       // Skins d'événement mérités mais absents (événement terminé avant que son skin n'existe) : ils sont remis au joueur.
       const skinsDus = skinsDEvenementDus(s.skins, (id) => evenementDe(pr, id).faites >= NB_ETAPES);
@@ -317,16 +319,16 @@ function Application() {
 
   /**
    * Si le moment s'y prête, programme la fenêtre de notation native et renvoie les statistiques à jour
-   * (la demande est comptée tout de suite : une seule par appareil). Elle n'apparaît que si le joueur
+   * (la demande est comptée tout de suite, avec sa date : 45 jours au moins entre deux). Elle n'apparaît que si le joueur
    * est toujours sur l'écran de fin de partie, jamais au milieu d'une autre partie.
    */
-  function proposerAvis(st: Stats, moment: MomentAvis): Stats {
-    if (!doitDemanderAvis(st, moment)) return st;
+  function proposerAvis(st: Stats, moment: MomentAvis, detail?: DetailMoment): Stats {
+    if (!doitDemanderAvis(st, moment, cleDuJour(), etatAvis, detail)) return st;
     const ecranDeFin = ecranRef.current.nom;
     setTimeout(() => {
       if (ecranRef.current.nom === ecranDeFin) demanderAvisNatif();
     }, DELAI_AVIS_MS);
-    return { ...st, avisDemandes: st.avisDemandes + 1, dernierAvis: cle };
+    return { ...st, avisDemandes: st.avisDemandes + 1, dernierAvis: cleDuJour() };
   }
 
   /**
@@ -346,8 +348,8 @@ function Application() {
     const serieAvant = partie.stats.serie;
     const extra = supplement ? supplement(partie.stats) : { stats: partie.stats, bonus: null };
     let nouvellesStats = extra.stats;
-    // Après une victoire en série, on propose de noter l'appli (une seule fois par appareil).
-    if (gagne) nouvellesStats = proposerAvis(nouvellesStats, 'victoire');
+    // Après une victoire en série ou un mystère trouvé très vite, on propose de noter l'appli (espacé dans le temps).
+    if (gagne) nouvellesStats = proposerAvis(nouvellesStats, 'victoire', { essais: propositions.length });
     const bonus = extra.bonus ? [...partie.bonus, extra.bonus] : [...partie.bonus];
     // Cadeau de remerciement pour les joueurs fidèles : une seule fois, sans lien avec les avis.
     const jouees = partiesJouees(nouvellesStats);
@@ -435,6 +437,17 @@ function Application() {
     if (r.bonus) setTimeout(() => setRecompenses((l) => [...l, { type: 'bonus' as const, bonus: r.bonus! }]), 800);
   }
 
+  /** « Défie un ami » envoyé : 1 joker, une fois par jour. */
+  function defiEnvoye() {
+    setStats((st) => {
+      const r = enregistrerDefiEnvoye(st, cleDuJour());
+      if (r.stats === st) return st;
+      sauverStats(r.stats);
+      if (r.bonus) setTimeout(() => setRecompenses((l) => [...l, { type: 'bonus' as const, bonus: r.bonus! }]), 900);
+      return r.stats;
+    });
+  }
+
   /** Bandeau de l'accueil ou fin de partie : ouvre la page d'avis du store, puis on ne propose plus. */
   function donnerMonAvis() {
     Linking.openURL(LIEN_AVIS).catch(() => {});
@@ -447,6 +460,9 @@ function Application() {
     if (etatAvis === 'ouvert') return;
     setEtatAvis('ferme');
     sauverEtatAvis('ferme');
+    const f = { le: cleDuJour(), fois: fermeturesAvis.fois + 1 };
+    setFermeturesAvis(f);
+    sauverFermetures(f);
   }
 
   // Bouton de fin de partie gagnée.
@@ -586,7 +602,7 @@ function Application() {
           quetesARecuperer={nbARecuperer(quetes, cle, imagesDispo)}
           onQuetes={() => setEcran({ nom: 'quetes' })}
           onSprint={() => setEcran({ nom: 'sprint' })}
-          avisVisible={LIEN_AVIS !== '' && bandeauAvisVisible(stats, etatAvis)}
+          avisVisible={LIEN_AVIS !== '' && bandeauAvisVisible(stats, etatAvis, fermeturesAvis, cleDuJour())}
           onAvis={donnerMonAvis}
           onFermerAvis={fermerBandeauAvis}
           onVraiFaux={() => setEcran({ nom: 'vf' })}
@@ -638,6 +654,8 @@ function Application() {
           jokers={stats.jokers}
           onJoker={utiliserJoker}
           onPartage={partageFait}
+          onDefiEnvoye={defiEnvoye}
+          jokerDefiDispo={stats.dernierDefiEnvoye !== cle}
           onAvis={avisFinPartie}
           mode="jour"
           onRetour={() => setEcran({ nom: 'accueil' })}
@@ -670,6 +688,8 @@ function Application() {
           jokers={stats.jokers}
           onJoker={utiliserJoker}
           onPartage={partageFait}
+          onDefiEnvoye={defiEnvoye}
+          jokerDefiDispo={stats.dernierDefiEnvoye !== cle}
           onAvis={avisFinPartie}
           mode="aventure"
           onTerminee={(propositions, gagne) => {
@@ -706,6 +726,8 @@ function Application() {
             jokers={stats.jokers}
             onJoker={utiliserJoker}
             onPartage={partageFait}
+            onDefiEnvoye={defiEnvoye}
+            jokerDefiDispo={stats.dernierDefiEnvoye !== cle}
             onAvis={avisFinPartie}
             mode="aventure"
             onTerminee={(propositions, gagne) => {
@@ -764,6 +786,8 @@ function Application() {
           jokers={stats.jokers}
           onJoker={utiliserJoker}
           onPartage={partageFait}
+          onDefiEnvoye={defiEnvoye}
+          jokerDefiDispo={stats.dernierDefiEnvoye !== cle}
           onAvis={avisFinPartie}
           mode="evenement"
           onTerminee={(propositions, gagne) => {
@@ -810,6 +834,8 @@ function Application() {
           jokers={stats.jokers}
           onJoker={utiliserJoker}
           onPartage={partageFait}
+          onDefiEnvoye={defiEnvoye}
+          jokerDefiDispo={stats.dernierDefiEnvoye !== cle}
           onAvis={avisFinPartie}
           mode="defi"
           sansDefi={!ecran.revanche && !ecran.lance}
@@ -909,8 +935,10 @@ function Application() {
               vfTotal: stats.vfTotal + total,
               pieces: stats.pieces + pieces,
             };
-            setStats(s2);
-            sauverStats(s2);
+            // Une bonne série de Vrai ou faux est aussi un bon moment pour proposer de noter l'appli.
+            const s3 = proposerAvis(s2, 'vraifaux', { bonnes, total });
+            setStats(s3);
+            sauverStats(s3);
             evenementQuete({ type: 'vf', bonnes, total });
             return { bonnes, total, record, pieces };
           }}
@@ -929,6 +957,8 @@ function Application() {
           jokers={stats.jokers}
           onJoker={utiliserJoker}
           onPartage={partageFait}
+          onDefiEnvoye={defiEnvoye}
+          jokerDefiDispo={stats.dernierDefiEnvoye !== cle}
           onAvis={avisFinPartie}
           mode="image"
           onTerminee={(propositions, gagne) => finDePartie('image', propositions, gagne, prog)}
