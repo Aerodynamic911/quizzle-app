@@ -104,8 +104,10 @@ export default function Home({
   // Hauteur réelle des puces (elle varie avec la taille de police du téléphone).
   const [hauteurPuces, setHauteurPuces] = useState(0);
   // La place restante après les puces (leur hauteur mesurée + marges) revient à la mascotte.
-  const placeMascotte = hauteurScene && hauteurPuces ? hauteurScene - hauteurPuces - 30 : 190;
-  const tailleMascotte = Math.max(0, Math.min(190, placeMascotte));
+  // 16 = marges de la scène, 14 = marge au-dessus des puces, 16 = air entre les puces et les cartes.
+  const placeMascotte = hauteurScene && hauteurPuces ? hauteurScene - hauteurPuces - 46 : 220;
+  // La mascotte est 1,15 fois plus haute que sa « taille » (elle flotte un peu) : on en tient compte.
+  const tailleMascotte = Math.max(0, Math.min(190, Math.floor(placeMascotte / 1.15)));
   useEffect(() => {
     if (hauteurScene && hauteurPuces && placeMascotte < 90 && !manquePlace) setManquePlace(true);
   }, [hauteurScene, hauteurPuces, placeMascotte, manquePlace]);
@@ -543,7 +545,7 @@ const styles = StyleSheet.create({
   },
   rubanTexte: { color: '#E4D9FF', fontSize: 12, fontWeight: '800', letterSpacing: 3 },
   scene: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 8, overflow: 'hidden' },
-  puces: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 14 },
+  puces: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 14, marginBottom: 8 },
   puce: {
     backgroundColor: 'rgba(26,31,58,0.82)',
     borderColor: couleurs.bordure,
@@ -645,7 +647,7 @@ const styles = StyleSheet.create({
     borderColor: couleurs.accent,
     backgroundColor: 'rgba(245,185,66,0.08)',
   },
-  socialCompact: { paddingTop: 5, paddingBottom: 5, marginBottom: 8 },
+  socialCompact: { paddingTop: 5, paddingBottom: 5, marginBottom: 12 },
   tuileCompacte: { paddingVertical: 7 },
   socialTitre: { color: couleurs.accent, fontSize: 11, fontWeight: '900', letterSpacing: 2, textAlign: 'center', marginBottom: 6 },
   socialLigne: { flexDirection: 'row' },
