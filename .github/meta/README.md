@@ -7,5 +7,5 @@ Sans Metricool. TikTok reste sur Metricool ; YouTube a son propre outil (`.githu
 - `staging/*.json` : tâches prêtes, PAS envoyées. Déplacer un fichier dans `jobs/` pour l'envoyer.
 - Facebook : programmé chez Facebook dès que la tâche est poussée (de 11 min à 29 jours à l'avance). Instagram : pas de programmation dans l'API ; le workflow tourne ~20 min avant le créneau de 12:10 (Paris) et publie à l'heure exacte. Un nouveau créneau = une nouvelle ligne cron.
 - `publish_at` est en UTC (12:10 Paris = 11:10Z en hiver, 10:10Z en été : décaler les crons le 28/03/2027).
-- Secret : jeton de page Quizzle (appli Meta « Channel Publisher », permanent). Le script vérifie que le jeton est celui de la page reliée à @quizzle.app avant tout envoi.
+- Secret : `META_PUBLISH_TOKEN_OG`, jeton de page Quizzle (appli Meta « Channel Publisher », permanent). Le script vérifie que le jeton est celui de la page reliée à @quizzle.app avant tout envoi.
 - Ne jamais mettre la même tâche sur deux branches (elle partirait deux fois).

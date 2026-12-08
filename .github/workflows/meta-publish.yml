@@ -54,11 +54,8 @@ jobs:
       - name: Publish due jobs
         if: steps.scan.outputs.branches != ''
         env:
-          # Candidate names of the Page token secret; the first one set is used.
-          TOKEN_CANDIDATES: "META_PUBLISH_TOKEN_OG META_PUBLISH_TOKEN_QZ META_PUBLISH_TOKEN_QUIZZLE"
+          TOKEN_CANDIDATES: "META_PUBLISH_TOKEN_OG"
           META_PUBLISH_TOKEN_OG: ${{ secrets.META_PUBLISH_TOKEN_OG }}
-          META_PUBLISH_TOKEN_QZ: ${{ secrets.META_PUBLISH_TOKEN_QZ }}
-          META_PUBLISH_TOKEN_QUIZZLE: ${{ secrets.META_PUBLISH_TOKEN_QUIZZLE }}
           BRANCHES: ${{ steps.scan.outputs.branches }}
         run: |
           git config --global user.name "quizzle-publish"
