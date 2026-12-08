@@ -1,0 +1,15 @@
+{
+  "job": "2027-01-06_3-mysteres-cuisine-du-monde_fb.json",
+  "network": "facebook",
+  "type": "reel",
+  "publish_at": "2027-01-06T11:05:00Z",
+  "started": "2026-12-08T20:05:38Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "fb_video_id": "2642526919601734",
+  "url": "https://www.facebook.com/reel/2642526919601734",
+  "state": "SCHEDULED",
+  "status": "ok",
+  "finished": "2026-12-08T20:05:46Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}

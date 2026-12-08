@@ -1,0 +1,15 @@
+{
+  "job": "2026-12-12_3-mysteres-annees-80_fb.json",
+  "network": "facebook",
+  "type": "reel",
+  "publish_at": "2026-12-12T11:05:00Z",
+  "started": "2026-12-08T20:02:12Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "fb_video_id": "27223859827311774",
+  "url": "https://www.facebook.com/reel/27223859827311774",
+  "state": "SCHEDULED",
+  "status": "ok",
+  "finished": "2026-12-08T20:02:19Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}
