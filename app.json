@@ -109,7 +109,14 @@
       }
     },
     "plugins": [
-      "expo-audio",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": false,
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
       "expo-apple-authentication",
       [
         "@react-native-google-signin/google-signin",
