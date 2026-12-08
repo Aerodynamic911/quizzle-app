@@ -1,0 +1,72 @@
+name: YouTube publish (Quizzle)
+
+# Processes job files in .github/publish/jobs/ that have no result yet in
+# .github/publish/results/, on main and on every claude/* branch.
+# Pushes made by Claude do not start workflows, so this runs every hour
+# (and can be started by hand with "Run workflow").
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    paths:
+      - ".github/publish/jobs/**"
+  workflow_dispatch:
+
+concurrency:
+  group: youtube-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Find branches with pending jobs
+        id: scan
+        run: |
+          git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*'
+          pending=""
+          for b in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin | grep -E '^(main|claude/.*)$'); do
+            for f in $(git ls-tree --name-only "origin/$b" .github/publish/jobs/ 2>/dev/null | grep '\.json$'); do
+              r=".github/publish/results/$(basename "$f")"
+              if ! git cat-file -e "origin/$b:$r" 2>/dev/null; then pending="$pending $b"; break; fi
+            done
+          done
+          echo "branches=$(echo $pending | xargs)" >> "$GITHUB_OUTPUT"
+          echo "pending:$pending"
+      - uses: actions/setup-python@v5
+        if: steps.scan.outputs.branches != ''
+        with:
+          python-version: "3.12"
+      - if: steps.scan.outputs.branches != ''
+        run: pip install --quiet requests
+      - name: Upload new jobs
+        if: steps.scan.outputs.branches != ''
+        env:
+          YT_UPLOAD_CLIENT_ID: ${{ secrets.YT_UPLOAD_CLIENT_ID }}
+          YT_UPLOAD_CLIENT_SECRET: ${{ secrets.YT_UPLOAD_CLIENT_SECRET }}
+          YT_UPLOAD_REFRESH_TOKEN: ${{ secrets.YT_UPLOAD_REFRESH_TOKEN }}
+          BRANCHES: ${{ steps.scan.outputs.branches }}
+        run: |
+          git config --global user.name "quizzle-publish"
+          git config --global user.email "actions@users.noreply.github.com"
+          status=0
+          for b in $BRANCHES; do
+            echo "== branch $b"
+            dir="/tmp/wt-$(echo "$b" | tr '/' '-')"
+            git worktree add --quiet -B "pub-$(basename "$b")" "$dir" "origin/$b"
+            PUBLISH_DIR="$dir/.github/publish" python .github/publish/upload.py || status=1
+            ( cd "$dir"
+              git add .github/publish/results
+              if ! git diff --cached --quiet; then
+                git commit --quiet -m "YouTube publish results [skip ci]"
+                for i in 1 2 3; do git pull --quiet --rebase origin "$b" && git push --quiet origin "HEAD:$b" && break; sleep 5; done
+              fi )
+          done
+          exit $status
