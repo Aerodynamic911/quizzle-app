@@ -1,0 +1,76 @@
+name: Meta publish (Quizzle)
+
+# Publishes job files in .github/meta/jobs/ (Facebook Page + Instagram) that have
+# no result yet in .github/meta/results/, on main and on every claude/* branch.
+# Facebook posts are scheduled at Facebook as soon as the job is seen.
+# Instagram cannot be scheduled through the API: the runs below start ~20 min
+# before each posting slot and publish at the exact time.
+# Times are UTC. Winter (Paris = UTC+1): 12:10 Paris = 11:10Z.
+# From 28/03/2027 (summer time) move every cron one hour earlier.
+# TikTok stays on Metricool; YouTube has its own workflow (youtube-publish.yml).
+on:
+  schedule:
+    - cron: "48 10 * * *"   # Instagram 12:10 Paris slot
+    - cron: "2 11 * * *"    # second chance for the same slot if the first run was skipped
+  push:
+    paths:
+      - ".github/meta/jobs/**"
+  workflow_dispatch:
+
+concurrency:
+  group: meta-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Find branches with pending jobs
+        id: scan
+        run: |
+          git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*'
+          pending=""
+          for b in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin | grep -E '^(main|claude/.*)$'); do
+            for f in $(git ls-tree --name-only "origin/$b" .github/meta/jobs/ 2>/dev/null | grep '\.json$'); do
+              r=".github/meta/results/$(basename "$f")"
+              if ! git cat-file -e "origin/$b:$r" 2>/dev/null; then pending="$pending $b"; break; fi
+            done
+          done
+          echo "branches=$(echo $pending | xargs)" >> "$GITHUB_OUTPUT"
+          echo "pending:$pending"
+      - uses: actions/setup-python@v5
+        if: steps.scan.outputs.branches != ''
+        with:
+          python-version: "3.12"
+      - if: steps.scan.outputs.branches != ''
+        run: pip install --quiet requests
+      - name: Publish due jobs
+        if: steps.scan.outputs.branches != ''
+        env:
+          TOKEN_CANDIDATES: "META_PUBLISH_TOKEN_OG"
+          META_PUBLISH_TOKEN_OG: ${{ secrets.META_PUBLISH_TOKEN_OG }}
+          BRANCHES: ${{ steps.scan.outputs.branches }}
+        run: |
+          git config --global user.name "quizzle-publish"
+          git config --global user.email "actions@users.noreply.github.com"
+          status=0
+          for b in $BRANCHES; do
+            echo "== branch $b"
+            dir="/tmp/wt-$(echo "$b" | tr '/' '-')"
+            git worktree add --quiet -B "meta-$(basename "$b")" "$dir" "origin/$b"
+            PUBLISH_DIR="$dir/.github/meta" python .github/meta/publish.py || status=1
+            ( cd "$dir"
+              git add .github/meta/results
+              if ! git diff --cached --quiet; then
+                git commit --quiet -m "Meta publish results [skip ci]"
+                for i in 1 2 3; do git pull --quiet --rebase origin "$b" && git push --quiet origin "HEAD:$b" && break; sleep 5; done
+              fi )
+          done
+          exit $status

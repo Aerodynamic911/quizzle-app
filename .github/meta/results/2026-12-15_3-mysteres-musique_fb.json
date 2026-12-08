@@ -1,0 +1,15 @@
+{
+  "job": "2026-12-15_3-mysteres-musique_fb.json",
+  "network": "facebook",
+  "type": "reel",
+  "publish_at": "2026-12-15T11:05:00Z",
+  "started": "2026-12-08T20:02:33Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "fb_video_id": "29371087612554524",
+  "url": "https://www.facebook.com/reel/29371087612554524",
+  "state": "SCHEDULED",
+  "status": "ok",
+  "finished": "2026-12-08T20:02:42Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}
