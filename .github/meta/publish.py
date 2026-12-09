@@ -3,10 +3,16 @@
 
 Run by .github/workflows/meta-publish.yml for every job in .github/meta/jobs/*.json
 that has no result yet in .github/meta/results/.
-Secret (GitHub Actions): META_PUBLISH_TOKEN_<CODE> = Page access token of the
-Quizzle Facebook Page (never expires), app "Channel Publisher". Never print it.
+Secret (GitHub Actions): META_PUBLISH_TOKEN_<CODE>, app "Channel Publisher". Never print it.
+It can be either
+  - a long-lived USER token shared by the 5 brands: the script calls /me/accounts,
+    takes the entry of the Quizzle Page (PAGE_ID) and uses its Page token for every
+    Facebook and Instagram call; or
+  - a Page token of the Quizzle Page (no /me/accounts): used as it is.
 The workflow passes the candidate names in TOKEN_CANDIDATES; the first one that is
 set is used and its NAME (never the value) is written in the result.
+A "check" job writes the Page found, the linked Instagram account, the kind of
+token, its permissions and its expiry; never the token.
 
 Facebook schedules natively (10 min to 29 days ahead): the job is sent as soon as
 it is seen. Instagram has no scheduling in the API: the job waits until its time;
@@ -28,11 +34,12 @@ Job file (JSON):
   "first_comment": "..."                   IG only, optional comment posted right after
 }
 """
-import json, os, sys, time, pathlib, datetime as dt
+import json, os, sys, time, pathlib, urllib.parse, datetime as dt
 import requests
 
 GRAPH = "https://graph.facebook.com/v26.0"
 IG_USERNAME = "quizzle.app"
+PAGE_ID = "1465234773337619"                       # Facebook Page "Quizzle"
 ROOT = pathlib.Path(os.environ.get("PUBLISH_DIR") or pathlib.Path(__file__).resolve().parent)
 JOBS, RESULTS = ROOT / "jobs", ROOT / "results"
 IG_LEAD = int(os.environ.get("IG_LEAD_MIN", "25"))  # IG jobs due within this many minutes are handled now
@@ -42,6 +49,18 @@ NOW = lambda: dt.datetime.now(dt.timezone.utc)
 
 class GraphError(RuntimeError):
     pass
+
+
+PAGE_TASKS = []  # what the user may do on the Page (from /me/accounts)
+SECRETS = []  # every token value seen (user + page): removed from any text written out
+
+
+def mask(text):
+    text = str(text)
+    for v in SECRETS:
+        if v:
+            text = text.replace(v, "***")
+    return text
 
 
 def call(method, path, token, **params):
@@ -59,8 +78,46 @@ def call(method, path, token, **params):
         if r.status_code >= 500 or err.get("is_transient"):
             time.sleep(5 * (attempt + 1)); continue
         msg = f"HTTP {r.status_code} {err.get('type', '')} code {err.get('code', '')}/{err.get('error_subcode', '')}: {err.get('message', body)}"
-        raise GraphError(msg.replace(token, "***"))
+        raise GraphError(mask(msg.replace(token, "***")))
     raise GraphError(f"HTTP {r.status_code} after retries")
+
+
+def page_token(token):
+    """Return (page_token, kind). kind = "user" (Page token taken from /me/accounts) or "page"."""
+    try:
+        res = call("GET", "me/accounts", token, fields="id,name,access_token,instagram_business_account,tasks", limit=100)
+    except GraphError as e:
+        # a Page token has no /me/accounts: use it as it is (identity() checks the Page)
+        if call("GET", "me", token, fields="id").get("id") == PAGE_ID:
+            return token, "page"
+        raise GraphError(f"/me/accounts refused and the token is not a Quizzle Page token: {e}")
+    while True:
+        for acc in res.get("data", []):
+            if acc.get("id") == PAGE_ID:
+                if not acc.get("access_token"):
+                    raise GraphError(f"/me/accounts gives no Page token for {acc.get('name')!r} (missing permission?)")
+                SECRETS.append(acc["access_token"])
+                PAGE_TASKS.extend(acc.get("tasks") or [])
+                return acc["access_token"], "user"
+        nxt = (res.get("paging") or {}).get("next")
+        if not nxt:
+            break
+        u = urllib.parse.urlsplit(nxt)
+        q = urllib.parse.urlencode([kv for kv in urllib.parse.parse_qsl(u.query) if kv[0] != "access_token"])
+        res = call("GET", urllib.parse.urlunsplit(u._replace(query=q)), token)
+    raise GraphError(f"the user token does not manage the Quizzle Page ({PAGE_ID}) in /me/accounts")
+
+
+def token_info(token):
+    """Kind, permissions and expiry of a token (debug_token); never the token itself."""
+    try:
+        d = call("GET", "debug_token", token, input_token=token).get("data", {})
+    except GraphError as e:
+        return {"error": str(e)[:300]}
+    ts = lambda v: "never" if not v else dt.datetime.fromtimestamp(v, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"type": d.get("type"), "app_id": d.get("app_id"), "is_valid": d.get("is_valid"),
+            "scopes": d.get("scopes"), "expires_at": ts(d.get("expires_at")),
+            "data_access_expires_at": ts(d.get("data_access_expires_at"))}
 
 
 def identity(token):
@@ -68,6 +125,8 @@ def identity(token):
     ig = page.get("instagram_business_account") or {}
     if ig.get("username") != IG_USERNAME:
         raise GraphError(f"token page {page.get('name')!r} is not linked to @{IG_USERNAME} (got {ig.get('username')!r})")
+    if page.get("id") != PAGE_ID:
+        raise GraphError(f"token page {page.get('name')!r} ({page.get('id')}) is not the Quizzle Page ({PAGE_ID})")
     return page["id"], page["name"], ig["id"]
 
 
@@ -83,7 +142,7 @@ def fb_reel(token, page_id, job, at):
     r = requests.post(f"https://rupload.facebook.com/video-upload/v26.0/{vid}", timeout=600,
                       headers={"Authorization": f"OAuth {token}", "file_url": job["media_url"]})
     if r.status_code >= 400 or not r.json().get("success"):
-        raise GraphError(f"reel upload failed: HTTP {r.status_code} {r.text[:300]}".replace(token, "***"))
+        raise GraphError(mask(f"reel upload failed: HTTP {r.status_code} {r.text[:300]}".replace(token, "***")))
     for _ in range(60):  # wait until Facebook has the file
         st = call("GET", vid, token, fields="status").get("status", {})
         up = (st.get("uploading_phase") or {}).get("status")
@@ -185,7 +244,7 @@ def due(job):
     return ahead <= IG_LEAD * 60
 
 
-def run(job_path, token, ident):
+def run(job_path, token, ident, kind=None, user_token=None):
     job = json.loads(job_path.read_text())
     res = {"job": job_path.name, "network": job.get("network"), "type": job.get("type"),
            "publish_at": job.get("publish_at"), "started": NOW().strftime("%Y-%m-%dT%H:%M:%SZ")}
@@ -197,7 +256,13 @@ def run(job_path, token, ident):
         at = when(job)
         if job["type"] == "check":
             lim = call("GET", f"{ig_id}/content_publishing_limit", token, fields="quota_usage,config")
-            res.update(page_id=page_id, ig_user_id=ig_id, ig_quota=lim.get("data"))
+            res.update(page_id=page_id, ig_user_id=ig_id, ig_quota=lim.get("data"), token_kind=kind)
+            if kind == "user":
+                res["user_token"] = token_info(user_token)
+                perms = call("GET", "me/permissions", user_token).get("data", [])
+                res["user_permissions"] = sorted(p["permission"] for p in perms if p.get("status") == "granted")
+                res["page_tasks"] = PAGE_TASKS
+            res["page_token"] = token_info(token)
         elif job["network"] == "facebook":
             if at and (at - NOW()).total_seconds() < FB_MIN:
                 at = None  # too close (or past): publish now
@@ -212,7 +277,7 @@ def run(job_path, token, ident):
         res["status"] = "ok"
     except Exception as e:  # noqa: BLE001 - a result file must always be written
         res["status"] = "error"
-        res["error"] = str(e)[:1500]
+        res["error"] = mask(e)[:1500]
     res["finished"] = NOW().strftime("%Y-%m-%dT%H:%M:%SZ")
     return res
 
@@ -236,21 +301,25 @@ def main():
         print("ERROR: no Meta token secret set (looked for: " + ", ".join(names) + ")")
         sys.exit(1)
     token_name = found[0]
-    token = os.environ[token_name].strip()
+    user_token = os.environ[token_name].strip()
+    SECRETS.append(user_token)
     print(f"token secret: {token_name}")
+    token, kind = user_token, None
     try:
+        token, kind = page_token(user_token)
+        print(f"token kind: {kind}")
         ident = identity(token)
     except Exception as e:  # noqa: BLE001
-        ident = e
+        ident = GraphError(mask(e))
     failed = False
     for *_, jp in sorted(todo):  # Facebook and checks first, then Instagram by time
         print(f"job {jp.name}", flush=True)
-        res = run(jp, token, ident)
+        res = run(jp, token, ident, kind, user_token)
         res["token_secret"] = token_name
         (RESULTS / jp.name).write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
         print(json.dumps({k: v for k, v in res.items() if k != "error"}, ensure_ascii=False), flush=True)
         if res["status"] != "ok":
-            print("ERROR: " + res.get("error", ""), flush=True)
+            print("ERROR: " + mask(res.get("error", "")), flush=True)
             failed = True
     sys.exit(1 if failed else 0)
 
