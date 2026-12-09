@@ -1,0 +1,11 @@
+{
+  "job": "2026-12-09_check-new-user-token.json",
+  "network": "facebook",
+  "type": "check",
+  "publish_at": null,
+  "started": "2026-12-09T20:25:16Z",
+  "status": "error",
+  "error": "HTTP 400 OAuthException code 100/: (#100) Tried accessing nonexisting field (instagram_business_account)",
+  "finished": "2026-12-09T20:25:16Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}
