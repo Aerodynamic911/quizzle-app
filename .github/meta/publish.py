@@ -278,6 +278,14 @@ def run(job_path, token, ident, kind=None, user_token=None):
     except Exception as e:  # noqa: BLE001 - a result file must always be written
         res["status"] = "error"
         res["error"] = mask(e)[:1500]
+        if job.get("type") == "check" and user_token:  # say what the secret is (never its value)
+            res["token_kind"] = kind
+            res["secret_token"] = token_info(user_token)
+            try:
+                me = call("GET", "me", user_token, fields="id,name")
+                res["secret_me"] = {"id": me.get("id"), "name": me.get("name")}
+            except Exception as e2:  # noqa: BLE001
+                res["secret_me"] = {"error": mask(e2)[:300]}
     res["finished"] = NOW().strftime("%Y-%m-%dT%H:%M:%SZ")
     return res
 
@@ -311,6 +319,7 @@ def main():
         ident = identity(token)
     except Exception as e:  # noqa: BLE001
         ident = GraphError(mask(e))
+        print("token error: " + mask(e), flush=True)
     failed = False
     for *_, jp in sorted(todo):  # Facebook and checks first, then Instagram by time
         print(f"job {jp.name}", flush=True)
