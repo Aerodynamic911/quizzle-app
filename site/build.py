@@ -20,7 +20,7 @@ LIEN_GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.occitangam
 #   Le code fournisseur (pt) n'est pas secret : il figure dans tous les liens de campagne. Vide = pas de suivi Apple.
 # - Google Play : &referrer=utm_source=<réseau>&utm_medium=social&utm_campaign=reseaux,
 #   lu dans Play Console (Statistiques > Acquisition, canaux suivis UTM) et dans le rapport store_performance du bucket.
-APPLE_PT = ''
+APPLE_PT = '129669221'  # code fournisseur Apple (lu dans App Store Connect le 10/12/2026)
 SITE = 'https://occitangames.com'
 CONTACT = 'contact@occitangames.com'
 # ─────────────────────────────────────────────────────────────────────────────
