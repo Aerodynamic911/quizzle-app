@@ -1,0 +1,10 @@
+name = "meta-cron"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[observability]
+enabled = true
