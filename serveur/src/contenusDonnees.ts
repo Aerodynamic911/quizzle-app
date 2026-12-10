@@ -846,10 +846,809 @@ const NOEL_2026 = {
   ]
 };
 
+// Nouvel an autour du monde (31/12/2026 au 07/01/2027), sans skin
+const NOUVEL_AN_2027 = {
+  "id": "nouvel-an-2027",
+  "debut": "2026-12-31",
+  "fin": "2027-01-07",
+  "emoji": "🎆",
+  "couleur": "#F5B83D",
+  "titre": {
+    "fr": "Nouvel an autour du monde",
+    "en": "New Year Around the World"
+  },
+  "description": {
+    "fr": "20 traditions, fêtes et lieux du Nouvel an à deviner, des douze raisins espagnols au Japon.",
+    "en": "20 New Year traditions, celebrations and places to guess, from Spain’s twelve grapes to Japan."
+  },
+  "etapes": [
+    {
+      "fr": {
+        "id": "nan27-saint-sylvestre",
+        "categorie": "Fête",
+        "reponse": "La Saint-Sylvestre",
+        "alias": [
+          "Saint-Sylvestre",
+          "Saint Sylvestre",
+          "Le réveillon du 31",
+          "Réveillon de la Saint-Sylvestre"
+        ],
+        "indices": [
+          "Je porte le nom d’un pape du IVe siècle.",
+          "Ce pape serait mort un 31 décembre.",
+          "Je tombe le dernier jour de l’année.",
+          "On me fête souvent en dansant jusqu’au bout de la nuit.",
+          "À minuit, tout le monde se souhaite « bonne année ».",
+          "Je suis le nom du réveillon du 31 décembre."
+        ],
+        "anecdote": "Le pape Sylvestre Ier serait mort le 31 décembre 335. C’est pour cela que le dernier jour de l’année porte son nom."
+      },
+      "en": {
+        "c": "Holiday",
+        "r": "New Year’s Eve",
+        "a": [
+          "Saint Sylvester’s Day",
+          "Sylvester",
+          "December 31st"
+        ],
+        "i": [
+          "In France, I’m named after a 4th-century pope.",
+          "That pope is said to have died on December 31st.",
+          "I fall on the last day of the year.",
+          "People often celebrate me by dancing all night.",
+          "At midnight, everyone wishes each other a happy new year.",
+          "I’m the night of December 31st."
+        ],
+        "n": "Pope Sylvester I is said to have died on December 31st, 335. That’s why, in France and many other countries, the last day of the year bears his name."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-douze-raisins",
+        "categorie": "Tradition",
+        "reponse": "Les douze raisins",
+        "alias": [
+          "12 raisins",
+          "Douze raisins",
+          "Les raisins de la chance",
+          "Las uvas de la suerte"
+        ],
+        "indices": [
+          "Je suis une tradition venue d’Espagne.",
+          "À Madrid, on me suit en regardant l’horloge de la Puerta del Sol.",
+          "Il faut aller vite pour ne pas prendre de retard.",
+          "Je compte autant de fruits qu’il y a de mois dans l’année.",
+          "On avale un fruit à chaque coup de minuit.",
+          "Je suis faite de petits grains que l’on mange sur douze coups."
+        ],
+        "anecdote": "Réussir à manger les douze raisins avant la fin des douze coups de minuit porterait chance pour chacun des douze mois de l’année."
+      },
+      "en": {
+        "c": "Tradition",
+        "r": "The twelve grapes",
+        "a": [
+          "12 grapes",
+          "Twelve grapes",
+          "Grapes of luck",
+          "Las uvas de la suerte"
+        ],
+        "i": [
+          "I’m a tradition from Spain.",
+          "In Madrid, people follow me while watching the clock of the Puerta del Sol.",
+          "You have to be quick so you don’t fall behind.",
+          "I count as many fruits as there are months in the year.",
+          "You swallow one fruit at each stroke of midnight.",
+          "I’m made of small round fruits eaten on twelve strokes."
+        ],
+        "n": "Managing to eat all twelve grapes before the twelve strokes of midnight are over is said to bring luck for each of the twelve months of the year."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-big-ben",
+        "categorie": "Lieu",
+        "reponse": "Big Ben",
+        "alias": [
+          "Big ben",
+          "La tour Elizabeth",
+          "Elizabeth Tower",
+          "L’horloge de Westminster"
+        ],
+        "indices": [
+          "Je suis en réalité le surnom d’une cloche, pas d’une tour.",
+          "Ma cloche pèse plus de 13 tonnes.",
+          "Je me dresse au bord de la Tamise.",
+          "Depuis 2012, ma tour porte le nom d’une reine.",
+          "À minuit le 31 décembre, mes coups lancent les feux d’artifice de Londres.",
+          "Je suis la célèbre horloge du palais de Westminster."
+        ],
+        "anecdote": "Le vrai nom de la tour est « Elizabeth Tower » depuis 2012, en l’honneur des 60 ans de règne d’Elizabeth II. « Big Ben » désigne la grosse cloche."
+      },
+      "en": {
+        "c": "Place",
+        "r": "Big Ben",
+        "a": [
+          "Big ben",
+          "Elizabeth Tower",
+          "The Westminster clock"
+        ],
+        "i": [
+          "I’m actually the nickname of a bell, not of a tower.",
+          "My bell weighs more than 13 tonnes.",
+          "I stand on the banks of the Thames.",
+          "Since 2012, my tower has been named after a queen.",
+          "At midnight on December 31st, my chimes start London’s fireworks.",
+          "I’m the famous clock of the Palace of Westminster."
+        ],
+        "n": "Since 2012 the tower has officially been called “Elizabeth Tower”, for Elizabeth II’s 60 years on the throne. “Big Ben” is the name of the great bell."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-boule-times-square",
+        "categorie": "Tradition",
+        "reponse": "La boule de Times Square",
+        "alias": [
+          "Boule de Times Square",
+          "Times Square",
+          "Ball drop",
+          "La descente de la boule"
+        ],
+        "indices": [
+          "Je descends une seule fois par an.",
+          "Je suis couverte de milliers de triangles en cristal.",
+          "Ma première descente date du 31 décembre 1907.",
+          "Je glisse le long d’un mât pendant les 60 dernières secondes de l’année.",
+          "Des centaines de milliers de personnes me regardent depuis la rue à New York.",
+          "Je suis la grosse boule lumineuse qui annonce minuit à Times Square."
+        ],
+        "anecdote": "La tradition est née en 1907, quand les feux d’artifice ont été interdits sur la place. Elle n’a été interrompue que pendant la Seconde Guerre mondiale."
+      },
+      "en": {
+        "c": "Tradition",
+        "r": "The Times Square Ball",
+        "a": [
+          "Times Square ball",
+          "Times Square",
+          "Ball drop",
+          "The ball drop"
+        ],
+        "i": [
+          "I come down only once a year.",
+          "I’m covered in thousands of crystal triangles.",
+          "My first descent took place on December 31st, 1907.",
+          "I slide down a pole during the last 60 seconds of the year.",
+          "Hundreds of thousands of people watch me from the street in New York.",
+          "I’m the big glowing ball that marks midnight in Times Square."
+        ],
+        "n": "The tradition began in 1907, after fireworks were banned in the square. It has only been interrupted during the Second World War."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-hogmanay",
+        "categorie": "Fête",
+        "reponse": "Hogmanay",
+        "alias": [
+          "Hogmanay",
+          "Le Nouvel an écossais",
+          "Hogmanee"
+        ],
+        "indices": [
+          "Mon nom ne ressemble à aucun autre mot anglais.",
+          "Je dure souvent plusieurs jours.",
+          "Chez moi, le premier visiteur après minuit apporte la chance.",
+          "Ce premier visiteur offre parfois du charbon ou du pain.",
+          "Édimbourg organise pour moi une immense fête dans la rue.",
+          "Je suis le nom du Nouvel an en Écosse."
+        ],
+        "anecdote": "La coutume du « first-footing » veut que le premier invité qui franchit la porte après minuit porte chance, surtout s’il est grand et brun."
+      },
+      "en": {
+        "c": "Holiday",
+        "r": "Hogmanay",
+        "a": [
+          "Hogmanay",
+          "Scottish New Year",
+          "Hogmanai"
+        ],
+        "i": [
+          "My name doesn’t look like any other English word.",
+          "I often last several days.",
+          "At my celebration, the first visitor after midnight brings luck.",
+          "That first visitor sometimes brings coal or bread.",
+          "Edinburgh throws a huge street party for me.",
+          "I’m the name of New Year’s Eve in Scotland."
+        ],
+        "n": "The “first-footing” custom says the first guest to cross the threshold after midnight brings luck, especially if they are tall and dark-haired."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-auld-lang-syne",
+        "categorie": "Chanson",
+        "reponse": "Auld Lang Syne",
+        "alias": [
+          "Auld lang syne",
+          "Ce n’est qu’un au revoir",
+          "Ce n'est qu'un au revoir"
+        ],
+        "indices": [
+          "Mon titre veut dire à peu près « le bon vieux temps ».",
+          "Mes paroles ont été écrites par le poète Robert Burns.",
+          "On me chante en se tenant par les bras croisés.",
+          "En France, je suis devenue « Ce n’est qu’un au revoir ».",
+          "Dans les pays anglophones, on me chante juste après minuit le 31 décembre.",
+          "Je suis la chanson écossaise du Nouvel an."
+        ],
+        "anecdote": "Robert Burns a envoyé le texte en 1788 en disant l’avoir recueilli auprès d’un vieil homme. Les scouts l’ont fait connaître en France."
+      },
+      "en": {
+        "c": "Song",
+        "r": "Auld Lang Syne",
+        "a": [
+          "Auld lang syne",
+          "Old Long Since"
+        ],
+        "i": [
+          "My title roughly means “the good old days”.",
+          "My lyrics were written by the poet Robert Burns.",
+          "People sing me holding hands with crossed arms.",
+          "In France, I became “Ce n’est qu’un au revoir”.",
+          "In English-speaking countries, people sing me just after midnight on December 31st.",
+          "I’m the Scottish New Year’s song."
+        ],
+        "n": "Robert Burns sent the text in 1788, saying he had taken it down from an old man. The scouts made it popular in France."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-nouvel-an-chinois",
+        "categorie": "Fête",
+        "reponse": "Le Nouvel An chinois",
+        "alias": [
+          "Nouvel an chinois",
+          "Nouvel An lunaire",
+          "La fête du Printemps",
+          "Fête du printemps"
+        ],
+        "indices": [
+          "Ma date change chaque année, entre fin janvier et fin février.",
+          "On m’appelle aussi la fête du Printemps.",
+          "Les enfants y reçoivent des enveloppes rouges remplies d’argent.",
+          "Des dragons et des lions dansent dans les rues.",
+          "Chaque année, je change d’animal parmi douze.",
+          "Je suis le Nouvel an célébré en Chine."
+        ],
+        "anecdote": "Selon la légende, le monstre Nian avait peur du bruit et de la couleur rouge. D’où les pétards et les décorations rouges partout."
+      },
+      "en": {
+        "c": "Holiday",
+        "r": "Chinese New Year",
+        "a": [
+          "Lunar New Year",
+          "Spring Festival",
+          "Chinese new year"
+        ],
+        "i": [
+          "My date changes every year, between late January and late February.",
+          "I’m also called the Spring Festival.",
+          "Children receive red envelopes filled with money.",
+          "Dragons and lions dance in the streets.",
+          "Every year, I change animal among twelve.",
+          "I’m the New Year celebrated in China."
+        ],
+        "n": "According to legend, the monster Nian was afraid of noise and of the colour red. Hence firecrackers and red decorations everywhere."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-japon",
+        "categorie": "Pays",
+        "reponse": "Le Japon",
+        "alias": [
+          "Japon"
+        ],
+        "indices": [
+          "Chez moi, le 31 décembre s’appelle « Ōmisoka ».",
+          "Ce soir-là, on mange de longues nouilles de sarrasin pour une longue vie.",
+          "Les cloches des temples y sonnent 108 fois à minuit.",
+          "Le 1er janvier, on va prier au sanctuaire pour la première fois de l’année.",
+          "On s’y envoie des cartes de vœux qui arrivent toutes le 1er janvier.",
+          "Je suis le pays du soleil levant."
+        ],
+        "anecdote": "Les 108 coups de cloche du « joya no kane » chassent les 108 désirs qui, selon le bouddhisme, tourmentent les humains."
+      },
+      "en": {
+        "c": "Country",
+        "r": "Japan",
+        "a": [
+          "Japan"
+        ],
+        "i": [
+          "In my country, December 31st is called “Ōmisoka”.",
+          "That evening, people eat long buckwheat noodles for a long life.",
+          "Temple bells ring 108 times at midnight.",
+          "On January 1st, people visit a shrine to pray for the first time of the year.",
+          "People send greeting cards that all arrive on January 1st.",
+          "I’m the Land of the Rising Sun."
+        ],
+        "n": "The 108 bell strokes of “joya no kane” drive away the 108 worldly desires that, according to Buddhism, torment human beings."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-vienne",
+        "categorie": "Lieu",
+        "reponse": "Vienne",
+        "alias": [
+          "Vienne",
+          "Wien",
+          "Le concert de Vienne",
+          "Concert du Nouvel An de Vienne"
+        ],
+        "indices": [
+          "Mon orchestre philharmonique joue chaque 1er janvier.",
+          "Ce concert est diffusé à la télévision dans des dizaines de pays.",
+          "On y entend surtout des valses de la famille Strauss.",
+          "Le public y tape dans ses mains sur la « Marche de Radetzky ».",
+          "Le Danube traverse ma ville.",
+          "Je suis la capitale de l’Autriche."
+        ],
+        "anecdote": "Le concert du Nouvel An se joue dans la grande salle dorée du Musikverein. Les billets sont tirés au sort, tant la demande est forte."
+      },
+      "en": {
+        "c": "Place",
+        "r": "Vienna",
+        "a": [
+          "Vienna",
+          "Wien",
+          "Vienna New Year’s Concert"
+        ],
+        "i": [
+          "My philharmonic orchestra plays every January 1st.",
+          "This concert is broadcast on TV in dozens of countries.",
+          "You mostly hear waltzes by the Strauss family.",
+          "The audience claps along to the “Radetzky March”.",
+          "The Danube flows through my city.",
+          "I’m the capital of Austria."
+        ],
+        "n": "The New Year’s Concert takes place in the golden hall of the Musikverein. Tickets are drawn by lot because demand is so high."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-galette-des-rois",
+        "categorie": "Plat",
+        "reponse": "La galette des rois",
+        "alias": [
+          "Galette des rois",
+          "La galette",
+          "Galette"
+        ],
+        "indices": [
+          "On me partage au début du mois de janvier.",
+          "Je fête l’Épiphanie, le 6 janvier.",
+          "Le plus jeune se cache sous la table pour désigner les parts.",
+          "Dans le Sud, je prends souvent la forme d’une brioche en couronne.",
+          "Je cache une petite fève.",
+          "Celui qui trouve la fève devient roi et porte une couronne."
+        ],
+        "anecdote": "Dans le nord de la France, la galette est fourrée à la frangipane. Dans le Sud, on préfère souvent la brioche des rois aux fruits confits."
+      },
+      "en": {
+        "c": "Dish",
+        "r": "King cake",
+        "a": [
+          "Galette des rois",
+          "King’s cake",
+          "Three Kings cake"
+        ],
+        "i": [
+          "People share me at the start of January.",
+          "I celebrate Epiphany, on January 6th.",
+          "The youngest hides under the table to decide who gets each slice.",
+          "In the south of France, I’m often a ring-shaped brioche.",
+          "I hide a little charm called a “fève”.",
+          "Whoever finds the charm becomes king and wears a crown."
+        ],
+        "n": "In northern France the cake is filled with frangipane. In the south, people often prefer a brioche ring topped with candied fruit."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-champagne",
+        "categorie": "Boisson",
+        "reponse": "Le champagne",
+        "alias": [
+          "Champagne"
+        ],
+        "indices": [
+          "Je viens d’une région du nord-est de la France.",
+          "Seuls les vins de cette région ont droit à mon nom.",
+          "Je suis plein de petites bulles.",
+          "Ma bouteille est sous une forte pression.",
+          "Mon bouchon saute souvent au moment de trinquer.",
+          "Je suis le vin pétillant des grandes fêtes."
+        ],
+        "anecdote": "Dans une bouteille de champagne, la pression est d’environ 6 bars, soit trois fois celle d’un pneu de voiture."
+      },
+      "en": {
+        "c": "Drink",
+        "r": "Champagne",
+        "a": [
+          "Champagne"
+        ],
+        "i": [
+          "I come from a region in north-eastern France.",
+          "Only wines from that region may bear my name.",
+          "I’m full of tiny bubbles.",
+          "My bottle is under high pressure.",
+          "My cork often pops when it’s time to toast.",
+          "I’m the sparkling wine of big celebrations."
+        ],
+        "n": "The pressure inside a champagne bottle is about 6 bar, roughly three times that of a car tyre."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-feu-artifice",
+        "categorie": "Objet",
+        "reponse": "Le feu d’artifice",
+        "alias": [
+          "Feu d'artifice",
+          "Feux d’artifice",
+          "Feux d'artifice",
+          "Feu d’artifice"
+        ],
+        "indices": [
+          "Je suis né en Chine, grâce à la poudre noire.",
+          "Mes couleurs viennent de différents métaux.",
+          "On me tire souvent au-dessus de l’eau.",
+          "Sydney est l’une des premières grandes villes à m’allumer chaque année.",
+          "J’éclaire le ciel au coup de minuit.",
+          "Je suis le spectacle de fusées lumineuses des grandes fêtes."
+        ],
+        "anecdote": "Le rouge vient du strontium, le vert du baryum et le bleu du cuivre. Le bleu est la couleur la plus difficile à réussir."
+      },
+      "en": {
+        "c": "Object",
+        "r": "Fireworks",
+        "a": [
+          "Firework",
+          "Fireworks display"
+        ],
+        "i": [
+          "I was born in China, thanks to black powder.",
+          "My colours come from different metals.",
+          "I’m often launched over water.",
+          "Sydney is one of the first big cities to set me off each year.",
+          "I light up the sky at the stroke of midnight.",
+          "I’m the show of glowing rockets at big celebrations."
+        ],
+        "n": "Red comes from strontium, green from barium and blue from copper. Blue is the hardest colour to get right."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-resolutions",
+        "categorie": "Tradition",
+        "reponse": "Les bonnes résolutions",
+        "alias": [
+          "Bonnes résolutions",
+          "Résolutions",
+          "Les résolutions"
+        ],
+        "indices": [
+          "Les Babyloniens faisaient déjà des promesses à leurs dieux en début d’année.",
+          "Je suis souvent oubliée dès la fin janvier.",
+          "Faire plus de sport est l’une de mes plus célèbres.",
+          "Arrêter de fumer en fait souvent partie.",
+          "On me prend au moment de changer d’année.",
+          "Je suis l’ensemble des engagements que l’on se fixe pour la nouvelle année."
+        ],
+        "anecdote": "Selon plusieurs enquêtes, une grande partie des bonnes résolutions sont abandonnées avant la fin du mois de janvier."
+      },
+      "en": {
+        "c": "Tradition",
+        "r": "New Year’s resolutions",
+        "a": [
+          "Resolutions",
+          "New Year resolutions",
+          "Resolution"
+        ],
+        "i": [
+          "The Babylonians already made promises to their gods at the start of the year.",
+          "I’m often forgotten by the end of January.",
+          "Exercising more is one of my most famous kinds.",
+          "Quitting smoking is often one of them.",
+          "People make me when the year changes.",
+          "I’m the set of commitments you make for the new year."
+        ],
+        "n": "According to several surveys, many New Year’s resolutions are given up before the end of January."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-calendrier-gregorien",
+        "categorie": "Objet",
+        "reponse": "Le calendrier grégorien",
+        "alias": [
+          "Calendrier grégorien",
+          "Calendrier gregorien",
+          "Le calendrier"
+        ],
+        "indices": [
+          "Je porte le nom d’un pape.",
+          "J’ai été adopté en 1582.",
+          "Pour me mettre en place, on a sauté dix jours d’un coup.",
+          "Je prévois une année bissextile presque tous les quatre ans.",
+          "Je fais commencer l’année le 1er janvier.",
+          "Je suis le calendrier utilisé dans la plupart des pays du monde."
+        ],
+        "anecdote": "En 1582, le jeudi 4 octobre a été suivi directement du vendredi 15 octobre, pour rattraper le retard du calendrier julien."
+      },
+      "en": {
+        "c": "Object",
+        "r": "The Gregorian calendar",
+        "a": [
+          "Gregorian calendar",
+          "The calendar"
+        ],
+        "i": [
+          "I’m named after a pope.",
+          "I was adopted in 1582.",
+          "To introduce me, ten days were skipped at once.",
+          "I add a leap year almost every four years.",
+          "I make the year start on January 1st.",
+          "I’m the calendar used in most countries of the world."
+        ],
+        "n": "In 1582, Thursday October 4th was directly followed by Friday October 15th, to catch up with the drift of the Julian calendar."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-janus",
+        "categorie": "Personnage",
+        "reponse": "Janus",
+        "alias": [
+          "Janus"
+        ],
+        "indices": [
+          "Je suis un dieu de la Rome antique.",
+          "Je veille sur les portes et les passages.",
+          "Les portes de mon temple restaient ouvertes en temps de guerre.",
+          "J’ai deux visages : l’un regarde le passé, l’autre l’avenir.",
+          "Je protège les commencements.",
+          "Le mois de janvier porte mon nom."
+        ],
+        "anecdote": "Janvier vient du latin « Januarius », le mois de Janus. Il a été placé en tête de l’année par les Romains."
+      },
+      "en": {
+        "c": "Character",
+        "r": "Janus",
+        "a": [
+          "Janus"
+        ],
+        "i": [
+          "I’m a god of ancient Rome.",
+          "I watch over doors and passages.",
+          "The doors of my temple stayed open in times of war.",
+          "I have two faces: one looks to the past, the other to the future.",
+          "I protect beginnings.",
+          "The month of January is named after me."
+        ],
+        "n": "January comes from the Latin “Januarius”, the month of Janus. The Romans placed it at the start of the year."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-tet",
+        "categorie": "Fête",
+        "reponse": "Le Têt",
+        "alias": [
+          "Têt",
+          "Tet",
+          "Tết",
+          "Le Nouvel an vietnamien",
+          "Nouvel an vietnamien"
+        ],
+        "indices": [
+          "Mon nom complet veut dire « fête du premier matin ».",
+          "Je tombe presque toujours le même jour que le Nouvel an chinois.",
+          "On décore les maisons de branches de pêcher ou d’abricotier jaune.",
+          "On y prépare un gâteau de riz gluant carré, enveloppé de feuilles.",
+          "Je suis la plus grande fête de l’année au Vietnam.",
+          "Je suis le Nouvel an vietnamien."
+        ],
+        "anecdote": "Le bánh chưng, gâteau de riz carré, représenterait la Terre. Sa préparation peut demander une nuit entière de cuisson."
+      },
+      "en": {
+        "c": "Holiday",
+        "r": "Tết",
+        "a": [
+          "Tet",
+          "Tết",
+          "Vietnamese New Year"
+        ],
+        "i": [
+          "My full name means “festival of the first morning”.",
+          "I almost always fall on the same day as Chinese New Year.",
+          "Homes are decorated with peach or yellow apricot blossom branches.",
+          "People make a square sticky rice cake wrapped in leaves.",
+          "I’m the biggest holiday of the year in Vietnam.",
+          "I’m the Vietnamese New Year."
+        ],
+        "n": "The bánh chưng, a square rice cake, is said to represent the Earth. Cooking it can take a whole night."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-norouz",
+        "categorie": "Fête",
+        "reponse": "Norouz",
+        "alias": [
+          "Norouz",
+          "Nowruz",
+          "Nouruz",
+          "Le Nouvel an perse",
+          "Nouvel an iranien"
+        ],
+        "indices": [
+          "Mon nom veut dire « nouveau jour ».",
+          "Je tombe à l’équinoxe de printemps, vers le 20 ou 21 mars.",
+          "On me fête depuis plus de 3 000 ans.",
+          "Ma table porte sept choses dont le nom commence par la lettre S en persan.",
+          "Je suis inscrit au patrimoine immatériel de l’UNESCO.",
+          "Je suis le Nouvel an iranien."
+        ],
+        "anecdote": "La table « Haft-sin » réunit sept éléments, comme l’ail, la pomme ou le vinaigre. Elle est souvent complétée par un miroir et des poissons rouges."
+      },
+      "en": {
+        "c": "Holiday",
+        "r": "Nowruz",
+        "a": [
+          "Norouz",
+          "Nowruz",
+          "Persian New Year",
+          "Iranian New Year"
+        ],
+        "i": [
+          "My name means “new day”.",
+          "I fall on the spring equinox, around March 20th or 21st.",
+          "I’ve been celebrated for more than 3,000 years.",
+          "My table holds seven things whose names start with the letter S in Persian.",
+          "I’m on UNESCO’s list of intangible cultural heritage.",
+          "I’m the Iranian New Year."
+        ],
+        "n": "The “Haft-sin” table brings together seven items, such as garlic, apples or vinegar. A mirror and goldfish are often added."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-kiribati",
+        "categorie": "Lieu",
+        "reponse": "Les Kiribati",
+        "alias": [
+          "Kiribati",
+          "Kiritimati",
+          "L’île Christmas",
+          "Île Christmas"
+        ],
+        "indices": [
+          "Je suis un pays fait d’îles, au milieu du Pacifique.",
+          "Je suis à cheval sur l’équateur.",
+          "En 1995, j’ai déplacé la ligne de changement de date chez moi.",
+          "Mon île de Kiritimati est la première terre habitée à passer à la nouvelle année.",
+          "Je fête minuit plus de dix heures avant la France.",
+          "Je suis le pays qui entre le premier dans la nouvelle année."
+        ],
+        "anecdote": "Avant 1995, la ligne de changement de date coupait le pays en deux : ses îles n’étaient pas le même jour. Le pays a choisi de tout mettre du même côté."
+      },
+      "en": {
+        "c": "Place",
+        "r": "Kiribati",
+        "a": [
+          "Kiribati",
+          "Kiritimati",
+          "Christmas Island"
+        ],
+        "i": [
+          "I’m a country made of islands, in the middle of the Pacific.",
+          "I straddle the equator.",
+          "In 1995, I moved the International Date Line around my territory.",
+          "My island of Kiritimati is the first inhabited land to reach the new year.",
+          "I celebrate midnight more than ten hours before France.",
+          "I’m the country that enters the new year first."
+        ],
+        "n": "Before 1995, the date line cut the country in two: its islands were not on the same day. The country chose to put everything on the same side."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-roch-hachana",
+        "categorie": "Fête",
+        "reponse": "Roch Hachana",
+        "alias": [
+          "Roch Hachana",
+          "Rosh Hashana",
+          "Rosh Hashanah",
+          "Le Nouvel an juif",
+          "Nouvel an juif"
+        ],
+        "indices": [
+          "Mon nom veut dire « tête de l’année » en hébreu.",
+          "Je tombe en septembre ou en octobre.",
+          "On y fait sonner une corne de bélier, le shofar.",
+          "On y trempe des morceaux de pomme dans du miel.",
+          "C’est pour souhaiter une année douce.",
+          "Je suis le Nouvel an juif."
+        ],
+        "anecdote": "La pomme trempée dans le miel exprime le vœu d’une « année douce ». On mange aussi parfois une grenade, pour souhaiter beaucoup de bonnes actions."
+      },
+      "en": {
+        "c": "Holiday",
+        "r": "Rosh Hashanah",
+        "a": [
+          "Rosh Hashana",
+          "Roch Hachana",
+          "Jewish New Year"
+        ],
+        "i": [
+          "My name means “head of the year” in Hebrew.",
+          "I fall in September or October.",
+          "A ram’s horn called the shofar is blown.",
+          "People dip pieces of apple in honey.",
+          "It’s to wish for a sweet year.",
+          "I’m the Jewish New Year."
+        ],
+        "n": "Apple dipped in honey expresses the wish for a “sweet year”. Some people also eat a pomegranate, to wish for many good deeds."
+      }
+    },
+    {
+      "fr": {
+        "id": "nan27-gui",
+        "categorie": "Nature",
+        "reponse": "Le gui",
+        "alias": [
+          "Gui",
+          "Une branche de gui"
+        ],
+        "indices": [
+          "Je pousse sur les branches d’autres arbres, sans toucher le sol.",
+          "Mes petites boules sont blanches et collantes.",
+          "Les druides me cueillaient avec une serpe d’or, raconte Pline l’Ancien.",
+          "On m’accroche au-dessus des portes en fin d’année.",
+          "En France, on s’embrasse sous moi à minuit le 31 décembre.",
+          "On dit « Au … l’an neuf » pour me souhaiter une bonne année."
+        ],
+        "anecdote": "L’expression « Au gui l’an neuf » remonterait aux Gaulois. Le gui reste vert en hiver, ce qui en faisait un symbole de vie."
+      },
+      "en": {
+        "c": "Nature",
+        "r": "Mistletoe",
+        "a": [
+          "Mistletoe",
+          "A sprig of mistletoe"
+        ],
+        "i": [
+          "I grow on the branches of other trees, without touching the ground.",
+          "My little berries are white and sticky.",
+          "Druids picked me with a golden sickle, says Pliny the Elder.",
+          "People hang me above doors at the end of the year.",
+          "In France, people kiss under me at midnight on December 31st.",
+          "The French say “Au gui l’an neuf” to wish a happy new year."
+        ],
+        "n": "The French saying “Au gui l’an neuf” is said to date back to the Gauls. Mistletoe stays green in winter, which made it a symbol of life."
+      }
+    }
+  ]
+};
+
 // Le grand froid (janvier 2027) : skin « skieur » à gagner
 const HIVER_2027 = {
   "id": "hiver-2027",
-  "debut": "2027-01-01",
+  "debut": "2027-01-08",
   "fin": "2027-01-31",
   "emoji": "❄️",
   "couleur": "#4FA3E0",
@@ -2379,6 +3178,7 @@ const CARNAVAL_2027 = {
 
 export const EVENEMENTS_SERVEUR: EvenementServeur[] = [
   NOEL_2026 as unknown as EvenementServeur,
+  NOUVEL_AN_2027 as unknown as EvenementServeur,
   HIVER_2027 as unknown as EvenementServeur,
   CARNAVAL_2027 as unknown as EvenementServeur,
 ];
