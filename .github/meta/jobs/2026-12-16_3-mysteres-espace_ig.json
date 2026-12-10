@@ -1,9 +1,9 @@
 {
   "network": "instagram",
   "type": "reel",
-  "media_url": "https://static.metricool.com/planner/202612/8306076-file-16299896095793738201.mp4",
-  "caption": "Spécial espace 🚀 3 mystères, 3 indices chacun. Combien vous en trouvez ? Votre score en commentaire 👇\n\nUn mystère par jour dans Quizzle, gratuit. Lien dans la bio 🔗\n\n🎵 Musique : Solauw – Liftoff\n#quiz #culturegenerale #espace #devinette #quizzle",
+  "media_url": "https://raw.githubusercontent.com/Aerodynamic911/quizzle-app/refs/heads/claude/3-indices/media/3-indices/apollo-11.mp4",
+  "caption": "Saurez-vous trouver la réponse en 3 indices ? 🚀 Dites-nous votre réponse en commentaire 👇\n\nUn mystère par jour dans Quizzle, gratuit. Lien dans la bio 🔗\n\n#quiz #culturegenerale #espace #devinette #quizzle",
   "share_to_feed": true,
   "publish_at": "2026-12-16T11:10:00Z",
-  "metricool_id": 455340916
+  "note": "3 indices apollo-11 à la place du 3 mystères (test un jour sur deux)"
 }

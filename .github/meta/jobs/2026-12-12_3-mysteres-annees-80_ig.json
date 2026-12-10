@@ -1,9 +1,9 @@
 {
   "network": "instagram",
   "type": "reel",
-  "media_url": "https://static.metricool.com/planner/202612/8306076-file-6353176664976910575.mp4",
-  "caption": "Spécial années 80 🕹️ 3 mystères, 3 indices chacun. Combien vous en trouvez ? Votre score en commentaire 👇\n\nUn mystère par jour dans Quizzle, gratuit. Lien dans la bio 🔗\n\n🎵 Musique : Solauw – Liftoff\n#quiz #culturegenerale #annees80 #devinette #quizzle",
+  "media_url": "https://raw.githubusercontent.com/Aerodynamic911/quizzle-app/refs/heads/claude/3-indices/media/3-indices/roi-lion.mp4",
+  "caption": "Saurez-vous trouver la réponse en 3 indices ? 🎬 Dites-nous votre réponse en commentaire 👇\n\nUn mystère par jour dans Quizzle, gratuit. Lien dans la bio 🔗\n\n#quiz #culturegenerale #cinema #devinette #quizzle",
   "share_to_feed": true,
   "publish_at": "2026-12-12T11:10:00Z",
-  "metricool_id": 455340220
+  "note": "3 indices roi-lion à la place du 3 mystères (test un jour sur deux)"
 }
