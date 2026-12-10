@@ -1,0 +1,7 @@
+{
+  "network": "instagram",
+  "type": "reel",
+  "dry_run": true,
+  "media_url": "https://raw.githubusercontent.com/Aerodynamic911/quizzle-app/refs/heads/claude/3-indices/media/3-indices/roi-lion.mp4",
+  "caption": "test"
+}

@@ -212,6 +212,8 @@ def ig_publish(token, ig_id, job, at):
     else:
         raise GraphError(f"unknown type {t}")
     ig_wait(token, cid)
+    if job.get("dry_run"):  # test only: Instagram accepted the file, nothing is published
+        return {"state": "DRY_RUN_OK", "container_id": cid}
     if at:  # Instagram cannot schedule: wait for the exact time
         delay = (at - NOW()).total_seconds()
         if delay > 0:
@@ -236,7 +238,7 @@ def ig_publish(token, ig_id, job, at):
 def due(job):
     """True if the job must be handled in this run."""
     at = when(job)
-    if job.get("type") == "check" or at is None:
+    if job.get("type") in ("check", "delete") or at is None:
         return True
     ahead = (at - NOW()).total_seconds()
     if job["network"] == "facebook":
@@ -263,6 +265,11 @@ def run(job_path, token, ident, kind=None, user_token=None):
                 res["user_permissions"] = sorted(p["permission"] for p in perms if p.get("status") == "granted")
                 res["page_tasks"] = PAGE_TASKS
             res["page_token"] = token_info(token)
+        elif job["type"] == "delete":  # remove a scheduled (or published) Facebook video/post of the Page
+            if job["network"] != "facebook":
+                raise GraphError("delete is only supported for facebook")
+            res["deleted_id"] = job["object_id"]
+            res["graph"] = call("DELETE", job["object_id"], token)
         elif job["network"] == "facebook":
             if at and (at - NOW()).total_seconds() < FB_MIN:
                 at = None  # too close (or past): publish now
