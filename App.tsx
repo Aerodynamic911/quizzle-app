@@ -4,6 +4,7 @@ import { AppState, Linking, Share, StyleSheet, View } from 'react-native';
 import { sauvegarderSiBesoin } from './src/game/sauvegarde';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { ObserveRoot, useObserve } from 'expo-observe';
 import { EVENEMENTS, NB_ETAPES, evenementEnCours } from './src/data/evenements';
 import { NB_VUS_GARDES, choisirMystereAventure, essaisAventure, essaisEtape, mystereParId, tousLesMysteres } from './src/game/aventure';
 import { LIEN_PARTAGE } from './src/game/partage';
@@ -106,7 +107,7 @@ type Ecran =
   | { nom: 'evenement'; id: string }
   | { nom: 'etape'; id: string; etape: number };
 
-export default function App() {
+function App() {
   return (
     <SafeAreaProvider>
       <Application />
@@ -114,11 +115,19 @@ export default function App() {
   );
 }
 
+// Expo Observe : temps de démarrage, erreurs JavaScript non gérées et plantages natifs, envoyés au tableau de bord Expo.
+export default ObserveRoot.wrap(App);
+
 function Application() {
   const insets = useSafeAreaInsets();
   const [pret, setPret] = useState(false);
   // L'écran de chargement reste affiché au moins ce temps, même si les données sont prêtes plus tôt.
   const [delaiEcoule, setDelaiEcoule] = useState(false);
+  const { markInteractive } = useObserve();
+  // L'appli est utilisable quand l'écran de chargement disparaît : Expo Observe mesure ce temps.
+  useEffect(() => {
+    if (pret && delaiEcoule) markInteractive();
+  }, [pret, delaiEcoule, markInteractive]);
   const [stats, setStats] = useState<Stats>(STATS_VIDES);
   const [jour, setJour] = useState<EtatDuJour | null>(null);
   const [prefs, setPrefs] = useState<Preferences>(PREFERENCES_PAR_DEFAUT);
