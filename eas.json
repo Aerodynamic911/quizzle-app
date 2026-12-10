@@ -1,6 +1,6 @@
 {
   "cli": {
-    "version": ">= 16.0.0",
+    "version": ">= 28.3.0",
     "appVersionSource": "remote"
   },
   "build": {
@@ -20,7 +20,12 @@
     "production": {
       "autoIncrement": true,
       "ios": {
-        "image": "macos-tahoe-26.6-xcode-27.2"
+        "image": "macos-tahoe-26.6-xcode-27.2",
+        "uploadDebugSymbols": true
+      },
+      "uploadSourceMaps": true,
+      "android": {
+        "uploadDebugSymbols": true
       }
     }
   },
