@@ -8,10 +8,19 @@ import json
 import math
 from datetime import date
 import os
+import html as _html
+import urllib.parse
 
 # ── À renseigner à la publication ────────────────────────────────────────────
 LIEN_APP_STORE = 'https://apps.apple.com/fr/app/quizzle/id6826238020'
 LIEN_GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.occitangames.quizzle'    # ex. https://play.google.com/store/apps/details?id=com.occitangames.quizzle
+# Suivi des installations venues des réseaux (pages /jouer/<réseau>/) :
+# - App Store : lien de campagne ?pt=<code fournisseur>&ct=<campagne>&mt=8, lu dans App Store Connect
+#   (Analyses > Acquisition > Campagnes) et dans le rapport « App Downloads Detailed » (champ Campaign).
+#   Le code fournisseur (pt) n'est pas secret : il figure dans tous les liens de campagne. Vide = pas de suivi Apple.
+# - Google Play : &referrer=utm_source=<réseau>&utm_medium=social&utm_campaign=reseaux,
+#   lu dans Play Console (Statistiques > Acquisition, canaux suivis UTM) et dans le rapport store_performance du bucket.
+APPLE_PT = '129669221'  # code fournisseur Apple (lu dans App Store Connect le 10/12/2026)
 SITE = 'https://occitangames.com'
 CONTACT = 'contact@occitangames.com'
 # ─────────────────────────────────────────────────────────────────────────────
@@ -56,14 +65,33 @@ def mot_marque(texte='QUIZZLE'):
     return ('<svg class="mot-marque" viewBox="-24 0 688 190" role="img" aria-label="Quizzle"><defs>%s</defs>%s</svg>' % (''.join(defs), ''.join(corps)))
 
 
-def boutiques(t):
+def html_attr(lien):
+    return _html.escape(lien, quote=True) if lien else lien
+
+
+def liens_suivis(source):
+    """(lien App Store, lien Google Play) marqués avec le réseau d'origine, pour les pages /jouer/."""
+    campagne = 'jouer-' + (source or 'general')
+    apple = LIEN_APP_STORE
+    if apple and APPLE_PT:
+        apple += ('&' if '?' in apple else '?') + f'pt={APPLE_PT}&ct={campagne}&mt=8'
+    play = LIEN_GOOGLE_PLAY
+    if play:
+        play += '&referrer=' + urllib.parse.quote(f'utm_source={source or "jouer"}&utm_medium=social&utm_campaign=reseaux', safe='')
+    return apple, play
+
+
+def boutiques(t, apple=None, play=None):
+    apple = LIEN_APP_STORE if apple is None else apple
+    play = LIEN_GOOGLE_PLAY if play is None else play
+
     def un(lien, nom, sous):
         if lien:
             return '<a class="boutique" href="%s" rel="noopener"><small>%s</small><strong>%s</strong></a>' % (lien, sous, nom)
         return '<span class="boutique" aria-disabled="true"><small>%s</small><strong>%s</strong></span>' % (t['bientot'], nom)
     return '<div class="boutiques">%s%s</div>' % (
-        un(LIEN_APP_STORE, 'App Store', t['dispo_ios']),
-        un(LIEN_GOOGLE_PLAY, 'Google Play', t['dispo_android']))
+        un(html_attr(apple), 'App Store', t['dispo_ios']),
+        un(html_attr(play), 'Google Play', t['dispo_android']))
 
 
 TEXTES = {
@@ -626,6 +654,7 @@ def page_jouer(source=''):
     t = dict(TEXTES['fr'], racine=racine, url_conf=racine + 'confidentialite', url_ment=racine + 'mentions-legales')
     t_en = TEXTES['en']
     chemin = 'jouer/' + (source + '/' if source else '')
+    apple, play = liens_suivis(source)
     titre = 'Quizzle : téléchargez le jeu des mystères, gratuit'
     desc = 'Six indices, une seule réponse. Quizzle est gratuit, sans pub, et créé en famille. Téléchargez-le sur iPhone et Android.'
     html = ouverture_page(t, titre, desc, 'en/', chemin, noindex=True)
@@ -634,7 +663,7 @@ def page_jouer(source=''):
 {mot_marque()}
 <h1><span data-l="fr">Téléchargez Quizzle</span><span data-l="en" hidden>Download Quizzle</span></h1>
 <p class="chapeau" style="margin:14px auto 22px"><span data-l="fr">Six indices, une seule réponse. Gratuit, sans pub, créé en famille.</span><span data-l="en" hidden>Six clues, one answer. Free, no ads, made by a family.</span></p>
-<div id="telecharger" style="display:flex;justify-content:center">{boutiques(t)}</div>
+<div id="telecharger" style="display:flex;justify-content:center">{boutiques(t, apple, play)}</div>
 <p class="note" style="margin-top:16px"><span data-l="fr">{t['note_dispo']}</span><span data-l="en" hidden>{t_en['note_dispo']}</span></p>
 </div></main>
 <script>
@@ -645,7 +674,7 @@ def page_jouer(source=''):
   var langue = ((navigator.language || 'fr') + '').slice(0, 2) === 'fr' ? 'fr' : 'en';
   var nodes = document.querySelectorAll('[data-l]');
   for (var i = 0; i < nodes.length; i++) nodes[i].hidden = nodes[i].getAttribute('data-l') !== langue;
-  var apple = {json.dumps(LIEN_APP_STORE)}, play = {json.dumps(LIEN_GOOGLE_PLAY)};
+  var apple = {json.dumps(apple)}, play = {json.dumps(play)};
   var cible = ios && apple ? apple : (android && play ? play : '');
   if (cible) location.replace(cible);
 }})();
