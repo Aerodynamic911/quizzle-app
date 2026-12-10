@@ -1,0 +1,15 @@
+{
+  "job": "2026-12-12_3-indices-roi-lion_fb.json",
+  "network": "facebook",
+  "type": "reel",
+  "publish_at": "2026-12-12T11:05:00Z",
+  "started": "2026-12-10T18:01:01Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "fb_video_id": "1875967980490160",
+  "url": "https://www.facebook.com/reel/1875967980490160",
+  "state": "SCHEDULED",
+  "status": "ok",
+  "finished": "2026-12-10T18:01:14Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}

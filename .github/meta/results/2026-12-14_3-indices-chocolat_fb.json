@@ -1,0 +1,15 @@
+{
+  "job": "2026-12-14_3-indices-chocolat_fb.json",
+  "network": "facebook",
+  "type": "reel",
+  "publish_at": "2026-12-14T11:05:00Z",
+  "started": "2026-12-10T18:01:14Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "fb_video_id": "1340789421509956",
+  "url": "https://www.facebook.com/reel/1340789421509956",
+  "state": "SCHEDULED",
+  "status": "ok",
+  "finished": "2026-12-10T18:01:26Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}

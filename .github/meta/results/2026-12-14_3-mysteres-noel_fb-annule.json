@@ -1,0 +1,16 @@
+{
+  "job": "2026-12-14_3-mysteres-noel_fb-annule.json",
+  "network": "facebook",
+  "type": "delete",
+  "publish_at": null,
+  "started": "2026-12-10T18:00:47Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "deleted_id": "1782890336135473",
+  "graph": {
+    "success": true
+  },
+  "status": "ok",
+  "finished": "2026-12-10T18:00:52Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}

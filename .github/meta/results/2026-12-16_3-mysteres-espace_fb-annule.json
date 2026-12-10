@@ -1,0 +1,16 @@
+{
+  "job": "2026-12-16_3-mysteres-espace_fb-annule.json",
+  "network": "facebook",
+  "type": "delete",
+  "publish_at": null,
+  "started": "2026-12-10T18:00:52Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "deleted_id": "1447923300656489",
+  "graph": {
+    "success": true
+  },
+  "status": "ok",
+  "finished": "2026-12-10T18:00:57Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}

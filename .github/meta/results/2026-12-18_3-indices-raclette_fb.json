@@ -1,0 +1,15 @@
+{
+  "job": "2026-12-18_3-indices-raclette_fb.json",
+  "network": "facebook",
+  "type": "reel",
+  "publish_at": "2026-12-18T11:05:00Z",
+  "started": "2026-12-10T18:01:37Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "fb_video_id": "1479910213537627",
+  "url": "https://www.facebook.com/reel/1479910213537627",
+  "state": "SCHEDULED",
+  "status": "ok",
+  "finished": "2026-12-10T18:01:50Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}
