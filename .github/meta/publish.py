@@ -21,7 +21,7 @@ the workflow runs a few minutes before each posting slot and publishes on time.
 Job file (JSON):
 {
   "network": "facebook" | "instagram",
-  "type": "reel" | "photo" | "carousel" | "check",
+  "type": "reel" | "photo" | "carousel" | "check" | "update",   update (facebook): "fb_video_id" + "caption" (+ "title")
   "media_url": "https://...mp4",           reel (public URL)
   "image_urls": ["https://...jpg", ...],   photo (1) / carousel (2-20 on IG, JPEG on IG)
   "caption": "...",                        text of the post (FB: description of the reel / message)
@@ -263,6 +263,13 @@ def run(job_path, token, ident, kind=None, user_token=None):
                 res["user_permissions"] = sorted(p["permission"] for p in perms if p.get("status") == "granted")
                 res["page_tasks"] = PAGE_TASKS
             res["page_token"] = token_info(token)
+        elif job["type"] == "update" and job["network"] == "facebook":
+            # change the text of a reel already sent (scheduled or published)
+            params = {"description": job["caption"]}
+            if job.get("title"):
+                params["title"] = job["title"]
+            call("POST", job["fb_video_id"], token, **params)
+            res.update(fb_video_id=job["fb_video_id"], updated=True)
         elif job["network"] == "facebook":
             if at and (at - NOW()).total_seconds() < FB_MIN:
                 at = None  # too close (or past): publish now
