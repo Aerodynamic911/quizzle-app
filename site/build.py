@@ -896,6 +896,14 @@ GUIDES = [
      'Devinettes pour enfants : bien choisir et bien animer',
      'Conseils pour proposer des devinettes aux enfants : quels thèmes, combien d’indices, comment aider sans donner la réponse. Exemples avec réponses.',
      'Devinettes pour enfants : bien choisir et bien animer'),
+    ('jeux-culture-generale-en-famille', 'Jeux de culture générale en famille',
+     'Jeux de culture générale en famille : 5 idées faciles à organiser',
+     'Cinq façons de jouer à un jeu de culture générale en famille, de 8 à 99 ans : équipes, tours de parole, énigmes à indices. Sans matériel.',
+     'Jeux de culture générale en famille : 5 idées'),
+    ('quiz-de-noel', 'Quiz de Noël',
+     'Quiz de Noël : jouer aux énigmes en famille pendant les fêtes',
+     'Idées pour animer un quiz de Noël en famille : énigmes à indices, équipes, lots symboliques, thèmes de fête et de table. Exemples avec réponses.',
+     'Quiz de Noël : jouer aux énigmes en famille pendant les fêtes'),
 ]
 
 EXEMPLES_HUB = ['baleine-bleue', 'raclette', 'ampoule']
@@ -1011,8 +1019,48 @@ TEXTE_ENFANTS = """<p class="chapeau-page">Une devinette, c’est un petit jeu d
 <p>Quizzle est conseillé à partir de 13 ans : pour les plus jeunes, jouez avec eux et lisez les indices à voix haute.</p>
 """
 
+
+TEXTE_FAMILLE = """<p class="chapeau-page">Un jeu de culture générale réunit facilement plusieurs générations autour de la table : pas de plateau, pas de règles compliquées, juste des questions. Voici cinq façons d’y jouer en famille, avec ou sans appli.</p>
+<h2>1. Les énigmes à indices</h2>
+<p>Un joueur lit des indices un par un, du plus vague au plus précis. Les autres cherchent la réponse. Ce format convient à tous les âges : un enfant peut deviner dès le troisième indice, un adulte dès le premier. Retrouvez des exemples dans nos <a href="../">devinettes avec réponses</a> et les <a href="../regles-qui-suis-je/">règles du « Qui suis-je ? »</a>.</p>
+<h2>2. Équipes mélangées</h2>
+<p>Formez des équipes qui mélangent les âges : un enfant avec un grand-parent, un ado avec un parent. Chacun apporte ce qu’il connaît, et les générations découvrent leurs domaines respectifs : jeux vidéo d’un côté, cinéma ou chansons d’autrefois de l’autre.</p>
+<h2>3. Un thème par manche</h2>
+<p>Choisissez un thème à chaque manche : animaux, cuisine, musique, géographie… Chacun peut ainsi briller sur son sujet préféré. Nos pages par thème sont faites pour ça, par exemple les <a href="../animaux/">animaux</a>, la <a href="../musique/">musique</a> ou le <a href="../sport-et-jeux/">sport et les jeux</a>.</p>
+<h2>4. Le tour de table</h2>
+<p>À chaque indice, c’est une personne différente qui a le droit de répondre. Les plus timides ou les plus jeunes participent sans être devancés par les plus rapides.</p>
+<h2>5. Le défi entre amis ou entre cousins</h2>
+<p>Chacun joue la même énigme de son côté, puis on compare qui a trouvé avec le moins d’indices. L’appli Quizzle propose un mode « Défier un ami » qui fait exactement cela.</p>
+<h2>Quelques conseils</h2>
+<ul>
+<li>Lisez l’anecdote qui suit chaque réponse : elle donne souvent lieu à une discussion.</li>
+<li>Gardez un ton léger : l’objectif est de passer un bon moment, pas de départager.</li>
+<li>Faites des manches courtes, de 5 à 10 énigmes, pour que tout le monde reste attentif.</li>
+</ul>
+"""
+
+TEXTE_NOEL = """<p class="chapeau-page">Entre le repas et le dessert, un quiz de Noël est une façon simple d’occuper toute la tablée. Pas besoin de matériel : quelques énigmes, une feuille pour les points et une bonne dose de bonne humeur.</p>
+<h2>Préparer le jeu en 10 minutes</h2>
+<ul>
+<li>Choisissez 10 à 15 énigmes de thèmes variés, pour que chaque génération ait sa chance.</li>
+<li>Désignez un meneur qui lit les indices un par un. Il peut changer à chaque manche.</li>
+<li>Notez les scores sur une feuille : points pour celui qui trouve, d’autant plus nombreux qu’il y avait peu d’indices lus.</li>
+</ul>
+<h2>Des thèmes qui marchent bien pendant les fêtes</h2>
+<p>La table de fête invite aux sujets gourmands : nos <a href="../cuisine/">devinettes sur la cuisine</a> (raclette, fondue, chocolat, macaron…) sont un bon point de départ. Pour les cinéphiles, les <a href="../cinema-series-bd/">énigmes cinéma, séries et BD</a> lancent des discussions sans fin. Et pour les plus jeunes, les <a href="../animaux/">animaux</a> restent un classique.</p>
+<h2>Jouer en équipes autour de la table</h2>
+<p>Deux ou trois équipes de composition mixte, une réponse par indice et par équipe : le jeu reste vif et personne ne reste sur la touche. Les enfants peuvent être « secrétaires » et noter les scores.</p>
+<h2>Des lots, mais symboliques</h2>
+<p>Une papillote, une clémentine ou le privilège de choisir le film du soir suffisent. Le but est de rire ensemble.</p>
+<h2>Un événement dans l’appli</h2>
+<p>Si vous préférez jouer sur téléphone, l’appli Quizzle propose en décembre un événement « Noël autour du monde », en plus du mystère du jour. Les énigmes de l’événement sont à découvrir dans l’appli. Pour jouer sans écran, tout ce dont vous avez besoin se trouve dans nos <a href="../">devinettes avec réponses</a>.</p>
+<p>Pour aller plus loin, lisez aussi nos idées de <a href="../jeux-culture-generale-en-famille/">jeux de culture générale en famille</a>.</p>
+"""
+
 EXEMPLES_GUIDES = {
     'regles-qui-suis-je': (TEXTE_REGLES, ['cleopatre', 'microscope', 'macaron']),
+    'jeux-culture-generale-en-famille': (TEXTE_FAMILLE, ['mario', 'raclette', 'dauphin']),
+    'quiz-de-noel': (TEXTE_NOEL, ['chocolat', 'fondue-savoyarde', 'macaron']),
     'devinettes-pour-enfants': (TEXTE_ENFANTS, ['hérisson'.replace('é', 'e'), 'chocolat', 'dauphin']),
 }
 
