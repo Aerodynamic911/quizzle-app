@@ -1,0 +1,14 @@
+{
+  "job": "2026-12-16_3-indices-apollo-11_fb-defi.json",
+  "network": "facebook",
+  "type": "update",
+  "publish_at": null,
+  "started": "2026-12-12T14:48:00Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "fb_video_id": "1713904907047583",
+  "updated": true,
+  "status": "ok",
+  "finished": "2026-12-12T14:48:01Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}
