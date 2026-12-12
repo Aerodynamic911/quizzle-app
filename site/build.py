@@ -190,6 +190,18 @@ TEXTES = {
 }
 
 
+def avis_liens(t):
+    """Petite phrase invitant à laisser un avis (sans contrepartie), avec liens directs vers les pages d'avis."""
+    if not (LIEN_APP_STORE and LIEN_GOOGLE_PLAY):
+        return ''
+    avis_apple = LIEN_APP_STORE.split('?')[0] + '?action=write-review'
+    if t['lang'] == 'fr':
+        return (f'<p class="note" style="margin-top:14px">Vous aimez Quizzle ? Un avis nous aide beaucoup : '
+                f'<a href="{avis_apple}" rel="noopener">sur l’App Store</a> · <a href="{LIEN_GOOGLE_PLAY}" rel="noopener">sur Google Play</a>.</p>')
+    return (f'<p class="note" style="margin-top:14px">Enjoying Quizzle? A review helps us a lot: '
+            f'<a href="{avis_apple}" rel="noopener">on the App Store</a> · <a href="{LIEN_GOOGLE_PLAY}" rel="noopener">on Google Play</a>.</p>')
+
+
 def ouverture_page(t, titre, description, chemin_autre, canon, noindex=False):
     r = t['racine']
     autre = 'fr' if t['lang'] == 'en' else 'en'
@@ -362,6 +374,7 @@ def page_accueil(t):
 <h2>{t['fin_h']}</h2>
 <p>{t['fin_p']}</p>
 {boutiques(t)}
+{avis_liens(t)}
 </div>
 <img class="final-mascotte" src="{r}img/mascotte.svg" alt="" width="300" height="279" loading="lazy">
 </div></div></section>
