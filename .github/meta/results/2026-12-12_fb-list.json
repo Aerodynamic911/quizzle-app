@@ -1,0 +1,163 @@
+{
+  "job": "2026-12-12_fb-list.json",
+  "network": "facebook",
+  "type": "list",
+  "publish_at": null,
+  "started": "2026-12-12T14:32:51Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "listing": {
+    "video_reels": [
+      {
+        "id": "1875967980490160",
+        "sched": null,
+        "created": "2026-12-10T18:01:01+0000",
+        "d": "Saurez-vous trouver la réponse en 3 indices ? 🎬 Dites-nous v"
+      },
+      {
+        "id": "1704527237973376",
+        "sched": null,
+        "created": "2026-12-08T20:02:05+0000",
+        "d": "🎄 Spécial Noël : 3 mystères, 3 indices chacun. Combien vous "
+      },
+      {
+        "id": "1722961992821379",
+        "sched": null,
+        "created": "2026-12-08T20:01:58+0000",
+        "d": "🐾 Spécial animaux : 3 mystères, 3 indices chacun. Combien vo"
+      },
+      {
+        "id": "1705318714941801",
+        "sched": null,
+        "created": "2026-12-08T20:01:51+0000",
+        "d": "🎮 Spécial jeux vidéo : 3 mystères, 3 indices chacun. Combien"
+      },
+      {
+        "id": "1404611721557479",
+        "sched": null,
+        "created": "2026-12-08T11:06:27+0000",
+        "d": "🎬 Spécial animation : 3 mystères, 3 indices chacun. Combien "
+      },
+      {
+        "id": "1022526696946027",
+        "sched": null,
+        "created": "2026-12-07T11:08:45+0000",
+        "d": "📼 Spécial nostalgie : 3 mystères, 3 indices chacun. Combien "
+      },
+      {
+        "id": "1144077428259256",
+        "sched": null,
+        "created": "2026-12-06T11:06:21+0000",
+        "d": "🎄 Spécial Noël : 3 mystères, 3 indices chacun. Combien vous "
+      },
+      {
+        "id": "1115820834793626",
+        "sched": null,
+        "created": "2026-12-04T11:07:01+0000",
+        "d": "Saurez-vous trouver la réponse en 3 indices ? Dites-nous vot"
+      },
+      {
+        "id": "1467302064817548",
+        "sched": null,
+        "created": "2026-12-03T11:08:48+0000",
+        "d": "90 secondes pour trouver un maximum de mystères ⚡ Vous ferie"
+      },
+      {
+        "id": "4157025731271983",
+        "sched": null,
+        "created": "2026-12-01T11:07:12+0000",
+        "d": "Saurez-vous trouver la réponse en 3 indices ? Dites-nous vot"
+      },
+      {
+        "id": "4727440160863297",
+        "sched": null,
+        "created": "2026-11-28T11:05:24+0000",
+        "d": "Saurez-vous trouver la réponse en 3 indices ? Dites-nous vot"
+      },
+      {
+        "id": "3820370738111743",
+        "sched": null,
+        "created": "2026-11-25T15:31:35+0000",
+        "d": "Quizzle 1.4 est là ! 🛡️ Les clans, ☁️ la sauvegarde de votre"
+      }
+    ],
+    "scheduled_posts": "HTTP 400 OAuthException code 12/: (#12) deprecate_post_aggregated_fields_for_attachement is deprecated for versions v3.3 and higher",
+    "videos": [
+      {
+        "id": "1875967980490160",
+        "sched": null,
+        "created": "2026-12-10T18:01:01+0000",
+        "d": "Saurez-vous trouver la réponse en 3 indices ? 🎬 Dites-nous v"
+      },
+      {
+        "id": "1704527237973376",
+        "sched": null,
+        "created": "2026-12-08T20:02:05+0000",
+        "d": "🎄 Spécial Noël : 3 mystères, 3 indices chacun. Combien vous "
+      },
+      {
+        "id": "1722961992821379",
+        "sched": null,
+        "created": "2026-12-08T20:01:58+0000",
+        "d": "🐾 Spécial animaux : 3 mystères, 3 indices chacun. Combien vo"
+      },
+      {
+        "id": "1705318714941801",
+        "sched": null,
+        "created": "2026-12-08T20:01:51+0000",
+        "d": "🎮 Spécial jeux vidéo : 3 mystères, 3 indices chacun. Combien"
+      },
+      {
+        "id": "1404611721557479",
+        "sched": null,
+        "created": "2026-12-08T11:06:27+0000",
+        "d": "🎬 Spécial animation : 3 mystères, 3 indices chacun. Combien "
+      },
+      {
+        "id": "1022526696946027",
+        "sched": null,
+        "created": "2026-12-07T11:08:45+0000",
+        "d": "📼 Spécial nostalgie : 3 mystères, 3 indices chacun. Combien "
+      },
+      {
+        "id": "1144077428259256",
+        "sched": null,
+        "created": "2026-12-06T11:06:21+0000",
+        "d": "🎄 Spécial Noël : 3 mystères, 3 indices chacun. Combien vous "
+      },
+      {
+        "id": "1115820834793626",
+        "sched": null,
+        "created": "2026-12-04T11:07:01+0000",
+        "d": "Saurez-vous trouver la réponse en 3 indices ? Dites-nous vot"
+      },
+      {
+        "id": "1467302064817548",
+        "sched": null,
+        "created": "2026-12-03T11:08:48+0000",
+        "d": "90 secondes pour trouver un maximum de mystères ⚡ Vous ferie"
+      },
+      {
+        "id": "4157025731271983",
+        "sched": null,
+        "created": "2026-12-01T11:07:12+0000",
+        "d": "Saurez-vous trouver la réponse en 3 indices ? Dites-nous vot"
+      },
+      {
+        "id": "4727440160863297",
+        "sched": null,
+        "created": "2026-11-28T11:05:24+0000",
+        "d": "Saurez-vous trouver la réponse en 3 indices ? Dites-nous vot"
+      },
+      {
+        "id": "3820370738111743",
+        "sched": null,
+        "created": "2026-11-25T15:31:35+0000",
+        "d": "Quizzle 1.4 est là ! 🛡️ Les clans, ☁️ la sauvegarde de votre"
+      }
+    ]
+  },
+  "status": "ok",
+  "finished": "2026-12-12T14:32:53Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}
