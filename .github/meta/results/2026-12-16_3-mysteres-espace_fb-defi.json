@@ -1,0 +1,13 @@
+{
+  "job": "2026-12-16_3-mysteres-espace_fb-defi.json",
+  "network": "facebook",
+  "type": "update",
+  "publish_at": null,
+  "started": "2026-12-12T13:58:36Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "status": "error",
+  "error": "HTTP 400 GraphMethodException code 100/33: Unsupported post request. Object with ID '1447923300656489' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+  "finished": "2026-12-12T13:58:36Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}

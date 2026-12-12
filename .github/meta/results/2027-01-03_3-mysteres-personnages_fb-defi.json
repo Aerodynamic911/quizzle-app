@@ -1,0 +1,14 @@
+{
+  "job": "2027-01-03_3-mysteres-personnages_fb-defi.json",
+  "network": "facebook",
+  "type": "update",
+  "publish_at": null,
+  "started": "2026-12-12T13:58:52Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "fb_video_id": "2158440094767000",
+  "updated": true,
+  "status": "ok",
+  "finished": "2026-12-12T13:58:53Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}

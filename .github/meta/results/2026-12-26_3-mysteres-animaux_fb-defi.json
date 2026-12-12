@@ -1,0 +1,14 @@
+{
+  "job": "2026-12-26_3-mysteres-animaux_fb-defi.json",
+  "network": "facebook",
+  "type": "update",
+  "publish_at": null,
+  "started": "2026-12-12T13:58:43Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "fb_video_id": "1893984745073918",
+  "updated": true,
+  "status": "ok",
+  "finished": "2026-12-12T13:58:45Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}
