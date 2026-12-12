@@ -263,6 +263,16 @@ def run(job_path, token, ident, kind=None, user_token=None):
                 res["user_permissions"] = sorted(p["permission"] for p in perms if p.get("status") == "granted")
                 res["page_tasks"] = PAGE_TASKS
             res["page_token"] = token_info(token)
+        elif job["type"] == "list" and job["network"] == "facebook":
+            # diagnostic: reels/posts of the Page and their state
+            out = {}
+            for edge in ("video_reels", "scheduled_posts", "videos"):
+                try:
+                    d = call("GET", f"{page_id}/{edge}", token, fields="id,description,created_time,scheduled_publish_time", limit="60")
+                    out[edge] = [{"id": x.get("id"), "sched": x.get("scheduled_publish_time"), "created": x.get("created_time"), "d": (x.get("description") or "")[:60]} for x in d.get("data", [])]
+                except Exception as e:  # noqa: BLE001
+                    out[edge] = str(mask(e))[:200]
+            res["listing"] = out
         elif job["type"] == "update" and job["network"] == "facebook":
             # change the text of a reel already sent (scheduled or published)
             params = {"description": job["caption"]}
