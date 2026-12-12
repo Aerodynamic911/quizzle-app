@@ -886,13 +886,40 @@ def page_theme(theme, liste):
     return html
 
 
+GUIDES = [
+    # (adresse, titre court, titre de page, description, H1)
+    ('regles-qui-suis-je', 'Règles du « Qui suis-je ? »',
+     'Qui suis-je ? Règles du jeu et variantes pour jouer à plusieurs',
+     'Comment jouer à « Qui suis-je ? » avec des indices : règles, décompte des points, variantes pour la famille, les amis ou la classe.',
+     'Jouer à « Qui suis-je ? » : règles et variantes'),
+    ('devinettes-pour-enfants', 'Devinettes pour enfants',
+     'Devinettes pour enfants : bien choisir et bien animer',
+     'Conseils pour proposer des devinettes aux enfants : quels thèmes, combien d’indices, comment aider sans donner la réponse. Exemples avec réponses.',
+     'Devinettes pour enfants : bien choisir et bien animer'),
+]
+
+EXEMPLES_HUB = ['baleine-bleue', 'raclette', 'ampoule']
+
+
+def trouver_enigme(par_theme, ident):
+    for liste in par_theme.values():
+        for e in liste:
+            if e['id'] == ident:
+                return e
+    return None
+
+
+def liste_guides(prefixe=''):
+    return ''.join(f'<li><a href="{prefixe}{g[0]}/">{g[1]}</a></li>' for g in GUIDES)
+
+
 def page_hub(par_theme):
     total = sum(len(v) for v in par_theme.values())
-    titre = 'Énigmes et devinettes de culture générale avec réponses'
-    desc = (f'{total} énigmes « Qui suis-je ? » en six indices, avec les réponses : personnages, animaux, '
-            'géographie, cinéma, sciences, histoire… Gratuit.')
+    titre = f'Devinettes avec réponses : {total} énigmes « Qui suis-je ? »'
+    desc = (f'{total} devinettes avec réponses : énigmes « Qui suis-je ? » en six indices, du plus vague au plus précis. '
+            'Animaux, cinéma, géographie, histoire… Jouez gratuitement.')
     ld = ld_fil([('Quizzle', ''), ('Énigmes', 'enigmes/')])
-    html, t = tete_enigmes(titre, esc(desc), 'enigmes/', ld)
+    html, t = tete_enigmes(esc(titre), esc(desc), 'enigmes/', ld)
     cartes = ''
     for th in THEMES:
         if th[0] not in par_theme:
@@ -900,18 +927,94 @@ def page_hub(par_theme):
         ex = esc(max(par_theme[th[0]], key=lambda e: len(e['indices'][0]))['indices'][0]).rstrip('.')
         cartes += (f'<li><a class="theme-carte" href="{th[0]}/"><strong>{th[1]}</strong>'
                    f'<span>{len(par_theme[th[0]])} énigmes</span><em>« {ex}… »</em></a></li>\n')
+    exemples = ''.join(carte_enigme(e, i + 1) for i, e in enumerate(
+        [x for x in (trouver_enigme(par_theme, i) for i in EXEMPLES_HUB) if x]))
     html += ('<main id="contenu" class="page enigmes"><div class="conteneur">\n'
              '<nav class="fil" aria-label="Fil d’Ariane"><a href="../">Accueil</a> › Énigmes</nav>\n'
-             '<h1>Énigmes et devinettes de culture générale</h1>\n'
-             f'<p class="chapeau-page">{total} énigmes « Qui suis-je ? » avec leurs réponses. Chaque énigme se joue en six indices, '
+             '<h1>Devinettes avec réponses : énigmes « Qui suis-je ? »</h1>\n'
+             f'<p class="chapeau-page">{total} énigmes avec leurs réponses, à jouer seul, en famille ou entre amis. Chaque énigme se joue en six indices, '
              'du plus vague au plus précis : moins il vous en faut, plus vous êtes fort. Choisissez un thème.</p>\n'
-             f'<ul class="themes">{cartes}</ul>\n<h2>Comment jouer ?</h2>\n'
+             f'<ul class="themes">{cartes}</ul>\n'
+             '<h2>Trois énigmes pour essayer</h2>\n<p class="regle">Lisez les indices un par un, puis ouvrez la réponse.</p>\n'
+             + exemples +
+             '<h2>Comment jouer ?</h2>\n'
              '<p>Lisez le premier indice et proposez une réponse. Pas trouvé ? Passez à l’indice suivant. Au sixième, '
              'la réponse devient presque évidente. Sous chaque énigme, un bouton « Voir la réponse » donne la solution et une anecdote.</p>\n'
              '<p>À plusieurs, chacun annonce sa réponse à voix haute : le premier qui trouve marque autant de points '
-             'qu’il restait d’indices.</p>\n' + bloc_appli(t) + '</div></main>\n')
+             'qu’il restait d’indices.</p>\n'
+             '<h2>Questions fréquentes</h2>\n'
+             '<h3>Où trouver des devinettes avec réponses ?</h3>\n'
+             '<p>Sur cette page : chaque thème rassemble ses énigmes, et la réponse se trouve sous chacune, avec une anecdote. '
+             'Dans l’appli Quizzle, un nouveau mystère vous attend chaque jour.</p>\n'
+             '<h3>À quel âge peut-on jouer ?</h3>\n'
+             '<p>Les énigmes vont des plus simples aux plus pointues. Pour les enfants, lisez notre '
+             '<a href="devinettes-pour-enfants/">guide des devinettes pour enfants</a>.</p>\n'
+             '<h3>Comment jouer à plusieurs ?</h3>\n'
+             '<p>Les <a href="regles-qui-suis-je/">règles du « Qui suis-je ? »</a> expliquent le décompte des points et plusieurs variantes.</p>\n'
+             f'<h2>Guides</h2>\n<ul class="themes-liens">{liste_guides()}</ul>\n'
+             + bloc_appli(t) + '</div></main>\n')
     html += pied(t)
     return html
+
+
+def page_guide(g, par_theme, corps, exemples_ids):
+    adr, court, titre, desc, h1 = g
+    canon = f'enigmes/{adr}/'
+    ld = ld_fil([('Quizzle', ''), ('Énigmes', 'enigmes/'), (court, canon)])
+    html, t = tete_enigmes(esc(titre), esc(desc), canon, ld)
+    exemples = ''.join(carte_enigme(e, i + 1) for i, e in enumerate(
+        [x for x in (trouver_enigme(par_theme, i) for i in exemples_ids) if x]))
+    autres = ''.join(f'<li><a href="../{th[0]}/">{th[1]}</a></li>' for th in THEMES if th[0] in THEMES_PRESENTS)
+    html += ('<main id="contenu" class="page enigmes"><div class="conteneur">\n'
+             f'<nav class="fil" aria-label="Fil d’Ariane"><a href="../../">Accueil</a> › <a href="../">Énigmes</a> › {court}</nav>\n'
+             f'<h1>{h1}</h1>\n' + corps
+             + '<h2>Essayez avec trois énigmes</h2>\n' + exemples + bloc_appli(t)
+             + f'<h2>Les énigmes par thème</h2>\n<ul class="themes-liens">{autres}</ul>\n</div></main>\n')
+    html += pied(t)
+    return html
+
+
+TEXTE_REGLES = """<p class="chapeau-page">« Qui suis-je ? » est un jeu d’indices : une personne, un animal ou un objet se cache derrière quelques phrases, et il faut le deviner le plus vite possible. Voici les règles pour y jouer à deux ou en groupe, et quelques variantes.</p>
+<h2>Le principe</h2>
+<p>Un meneur lit les indices un par un, du plus vague au plus précis. Les joueurs peuvent proposer une réponse après chaque indice. Plus la réponse arrive tôt, plus elle rapporte de points : c’est ce qui rend le jeu intéressant, car il faut oser parier avant d’être sûr.</p>
+<h2>Le décompte des points</h2>
+<p>Pour jouer à la maison, une règle simple fonctionne bien avec six indices : une bonne réponse après le premier indice vaut 6 points, après le deuxième 5 points, et ainsi de suite jusqu’à 1 point pour le sixième.</p>
+<p>Pour éviter de tout proposer au hasard, vous pouvez décider qu’un joueur qui se trompe doit attendre l’indice suivant avant de retenter.</p>
+<h2>Jouer à plusieurs : trois variantes</h2>
+<ul>
+<li><strong>En équipes :</strong> chaque équipe a le droit à une seule réponse par indice. On se concerte à voix basse.</li>
+<li><strong>Chacun son tour :</strong> à chaque indice, c’est un joueur différent qui a la parole. Pratique pour que les plus timides participent.</li>
+<li><strong>Le meneur tournant :</strong> celui qui trouve devient le prochain meneur et choisit l’énigme suivante.</li>
+</ul>
+<h2>Jouer en classe ou en famille</h2>
+<p>Choisissez un thème que tout le monde connaît : les animaux, la cuisine ou les personnages célèbres marchent bien avec des enfants. Pour des adultes, les thèmes histoire, sciences ou cinéma donnent des débats plus animés. Après chaque réponse, l’anecdote « Le saviez-vous ? » lance souvent une conversation.</p>
+<h2>Besoin d’énigmes toutes prêtes ?</h2>
+<p>Notre page <a href="../">devinettes avec réponses</a> propose plusieurs dizaines d’énigmes en six indices, rangées par thème. Et l’appli Quizzle vous donne un nouveau mystère chaque jour, avec des défis entre amis.</p>
+"""
+
+TEXTE_ENFANTS = """<p class="chapeau-page">Une devinette, c’est un petit jeu de logique qui plaît aux enfants dès qu’ils savent écouter une phrase et en tirer une idée. Voici comment les choisir, les poser, et aider sans donner la réponse.</p>
+<h2>Choisir des thèmes proches des enfants</h2>
+<p>Les animaux, les plats qu’ils connaissent et les objets du quotidien fonctionnent bien : l’enfant peut s’appuyer sur ce qu’il a déjà vu. Évitez au début les énigmes qui demandent des dates ou des noms de personnages historiques.</p>
+<h2>Des indices un par un</h2>
+<p>Le format « six indices » est adapté : le premier indice est volontairement vague, les derniers sont presque une réponse. L’enfant ne se retrouve jamais bloqué, puisqu’un nouvel indice arrive après chaque essai.</p>
+<h2>Comment aider sans donner la réponse</h2>
+<ul>
+<li>Relisez l’indice lentement, en insistant sur le mot clé.</li>
+<li>Posez une question : « Est-ce que ça vit dans l’eau, d’après toi ? »</li>
+<li>Proposez deux possibilités et laissez l’enfant choisir.</li>
+<li>Valorisez la tentative, même quand la réponse est fausse.</li>
+</ul>
+<h2>Jouer ensemble plutôt que tester</h2>
+<p>Le plus agréable est de jouer en équipe : l’adulte et l’enfant cherchent ensemble, ou deux enfants s’associent. Les règles complètes sont dans notre guide <a href="../regles-qui-suis-je/">Qui suis-je ? : règles et variantes</a>.</p>
+<h2>Plus de devinettes avec réponses</h2>
+<p>Retrouvez toutes nos <a href="../animaux/">devinettes sur les animaux</a>, nos <a href="../cuisine/">devinettes sur la cuisine</a> et l’ensemble des <a href="../">devinettes avec réponses</a>. Chaque réponse s’accompagne d’une anecdote à raconter à voix haute.</p>
+<p>Quizzle est conseillé à partir de 13 ans : pour les plus jeunes, jouez avec eux et lisez les indices à voix haute.</p>
+"""
+
+EXEMPLES_GUIDES = {
+    'regles-qui-suis-je': (TEXTE_REGLES, ['cleopatre', 'microscope', 'macaron']),
+    'devinettes-pour-enfants': (TEXTE_ENFANTS, ['hérisson'.replace('é', 'e'), 'chocolat', 'dauphin']),
+}
 
 
 if __name__ == '__main__':
@@ -948,6 +1051,10 @@ if __name__ == '__main__':
             if _th[0] in _themes:
                 ecrire(f'enigmes/{_th[0]}/index.html', page_theme(_th, _themes[_th[0]]))
                 urls_enigmes.append(f'enigmes/{_th[0]}/')
+        for _g in GUIDES:
+            _corps, _ex = EXEMPLES_GUIDES[_g[0]]
+            ecrire(f'enigmes/{_g[0]}/index.html', page_guide(_g, _themes, _corps, _ex))
+            urls_enigmes.append(f'enigmes/{_g[0]}/')
     # sitemap et robots
     urls = ['', 'en/', 'confidentialite', 'en/privacy', 'mentions-legales', 'en/legal'] + urls_enigmes
     ecrire('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}/{u}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
