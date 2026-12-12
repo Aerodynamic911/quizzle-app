@@ -136,7 +136,7 @@ TEXTES = {
         p2_t='Des jokers', p2_p='Un indice offert, sans compter comme un essai.',
         p3_t='Des glaçons', p3_p='Ils gardent votre série au frais si vous manquez un jour.',
         p4_t='Des cartes à collectionner', p4_p='Elles récompensent votre progression.',
-        fin_h='Prêt à deviner ?', fin_p='Quizzle est disponible sur iPhone et sur Android. Aucun compte n’est nécessaire pour jouer : le pseudo et la sauvegarde avec Google ou Apple sont facultatifs.',
+        fin_h='Prêt à deviner ?', fin_defi='<strong>Un mystère trop dur ? Défie un ami.</strong> Dans l’appli, touche « Défier un ami » : ton ami reçoit le même mystère et tu gagnes +1 joker.', fin_p='Quizzle est disponible sur iPhone et sur Android. Aucun compte n’est nécessaire pour jouer : le pseudo et la sauvegarde avec Google ou Apple sont facultatifs.',
         pied_pub='Quizzle est un jeu édité par Occitan Games.', conf='Confidentialité', ment='Mentions légales', contact='Contact',
         url_conf='confidentialite', url_ment='mentions-legales', url_home='',
         indice='Indice',
@@ -182,7 +182,7 @@ TEXTES = {
         p2_t='Jokers', p2_p='A free clue that does not count as an attempt.',
         p3_t='Ice cubes', p3_p='They keep your streak on ice if you miss a day.',
         p4_t='Collectible cards', p4_p='They reward your progress.',
-        fin_h='Ready to guess?', fin_p='Quizzle is available on iPhone and Android. No account is needed to play: the nickname and the backup with Google or Apple are optional.',
+        fin_h='Ready to guess?', fin_defi='<strong>Stuck on a mystery? Challenge a friend.</strong> In the app, tap “Challenge a friend”: they get the same mystery and you win +1 joker.', fin_p='Quizzle is available on iPhone and Android. No account is needed to play: the nickname and the backup with Google or Apple are optional.',
         pied_pub='Quizzle is a game published by Occitan Games.', conf='Privacy', ment='Legal notice', contact='Contact',
         url_conf='privacy', url_ment='legal', url_home='',
         indice='Clue',
@@ -373,6 +373,7 @@ def page_accueil(t):
 <div>
 <h2>{t['fin_h']}</h2>
 <p>{t['fin_p']}</p>
+<p>{t['fin_defi']}</p>
 {boutiques(t)}
 {avis_liens(t)}
 </div>
@@ -846,7 +847,8 @@ def bloc_appli(t):
     return ('<aside class="appel-appli">\n<h2>Un nouveau mystère chaque jour</h2>\n'
             '<p>Ces énigmes viennent de <strong>Quizzle</strong>, le quiz de culture générale en six indices. '
             'Dans l’appli : un mystère du jour, une aventure de plus de 300 énigmes, des défis entre amis '
-            'et des événements à thème. Gratuit, sans pub.</p>\n' + boutiques(t) + '\n</aside>\n')
+            'et des événements à thème. Gratuit, sans pub.</p>\n'
+            '<p><strong>Tu as trouvé ? Défie un ami dans Quizzle :</strong> même énigme, mêmes indices, et +1 joker pour toi.</p>\n' + boutiques(t) + '\n</aside>\n')
 
 
 def carte_enigme(e, n):
