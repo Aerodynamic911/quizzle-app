@@ -862,9 +862,14 @@ def page_theme(theme, liste):
     adr, court, h1, intro, _ = theme
     n = len(liste)
     titre = f'Devinettes {court[0].lower() + court[1:]} : {n} énigmes avec réponses'
-    desc = f'{n} devinettes en six indices, avec les réponses et une anecdote. {intro}'
-    if len(desc) > 160:
-        desc = desc[:157].rsplit(' ', 1)[0] + '…'
+    base = f'{n} devinettes en six indices, avec réponses et anecdotes. '
+    # phrases complètes seulement (plus de coupure au milieu d'une phrase dans Google)
+    desc = base.strip()
+    for phrase in [p.strip() + '.' for p in intro.replace('?', '?.').split('.') if p.strip()]:
+        phrase = phrase.replace('?.', '?')
+        if len(base) + len(phrase) <= 160:
+            desc = base + phrase
+            break
     canon = f'enigmes/{adr}/'
     ld = ld_fil([('Quizzle', ''), ('Énigmes', 'enigmes/'), (court, canon)])
     html, t = tete_enigmes(esc(titre), esc(desc), canon, ld)
