@@ -1,0 +1,16 @@
+{
+  "job": "2026-12-19_3-indices-nokia-3310_fb-cadrage-annule.json",
+  "network": "facebook",
+  "type": "delete",
+  "publish_at": null,
+  "started": "2026-12-12T15:31:22Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "deleted_id": "1854349959165023",
+  "graph": {
+    "success": true
+  },
+  "status": "ok",
+  "finished": "2026-12-12T15:31:26Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}
