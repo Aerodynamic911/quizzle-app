@@ -1,0 +1,16 @@
+{
+  "job": "2026-12-19_3-mysteres-gourmand_fb-annule.json",
+  "network": "facebook",
+  "type": "delete",
+  "publish_at": null,
+  "started": "2026-12-12T13:16:40Z",
+  "page": "Quizzle",
+  "instagram": "@quizzle.app",
+  "deleted_id": "1155728534117087",
+  "graph": {
+    "success": true
+  },
+  "status": "ok",
+  "finished": "2026-12-12T13:16:43Z",
+  "token_secret": "META_PUBLISH_TOKEN_OG"
+}
