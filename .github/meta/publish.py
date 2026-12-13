@@ -14,6 +14,10 @@ set is used and its NAME (never the value) is written in the result.
 A "check" job writes the Page found, the linked Instagram account, the kind of
 token, its permissions and its expiry; never the token.
 
+Instagram is NOT published from here any more (since 13/12/2026): the Cloudflare Worker
+workers/meta-cron does it through the Graph API. Here an Instagram job only runs as a manual
+backup: set IG_JOB to its file name (workflow_dispatch input "ig_job").
+
 Facebook schedules natively (10 min to 29 days ahead): the job is sent as soon as
 it is seen. Instagram has no scheduling in the API: the job waits until its time;
 the workflow runs a few minutes before each posting slot and publishes on time.
@@ -233,8 +237,12 @@ def ig_publish(token, ig_id, job, at):
 
 
 # ---------------- driver ----------------
-def due(job):
+def due(job, name=""):
     """True if the job must be handled in this run."""
+    # Instagram is published by the Cloudflare Worker (workers/meta-cron), not here.
+    # Manual fallback only: IG_JOB=<job file name> (workflow_dispatch input ig_job).
+    if job.get("network") == "instagram" and job.get("type") != "check" and os.environ.get("IG_JOB", "") != name:
+        return False
     at = when(job)
     if job.get("type") == "check" or at is None:
         return True
@@ -306,7 +314,7 @@ def main():
         if (RESULTS / jp.name).exists():
             continue
         job = json.loads(jp.read_text())
-        if due(job):
+        if due(job, jp.name):
             todo.append(((job.get("network") == "instagram" and job.get("type") != "check"), when(job) or NOW(), jp.name, jp))
         else:
             print(f"later: {jp.name} ({job.get('publish_at')})")

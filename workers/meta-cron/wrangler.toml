@@ -1,0 +1,19 @@
+name = "meta-cron"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# État des publications Instagram (verrou anti-doublon). La migration crée la classe au déploiement.
+[[durable_objects.bindings]]
+name = "STATE"
+class_name = "PublishState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PublishState"]
+
+[observability]
+enabled = true

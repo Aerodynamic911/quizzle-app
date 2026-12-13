@@ -3,24 +3,19 @@ name: Meta publish (Quizzle)
 # Publishes job files in .github/meta/jobs/ (Facebook Page + Instagram) that have
 # no result yet in .github/meta/results/, on main and on every claude/* branch.
 # Facebook posts are scheduled at Facebook as soon as the job is seen.
-# Instagram cannot be scheduled through the API: the runs below start ~20 min
-# before each posting slot and publish at the exact time.
-# Times are UTC. Winter (Paris = UTC+1): 12:10 Paris = 11:10Z.
-# From 28/03/2027 (summer time) move every cron one hour earlier.
+# Instagram is published by the Cloudflare Worker workers/meta-cron (no GitHub schedule,
+# GitHub runs were too often late). Here Instagram only runs as a manual backup (input ig_job).
 # TikTok stays on Metricool; YouTube has its own workflow (youtube-publish.yml).
 on:
-  schedule:
-    # GitHub often starts scheduled runs late or skips them: several tries,
-    # the first run that starts waits until 12:10 (IG_LEAD_MIN below).
-    - cron: "5 10 * * *"
-    - cron: "25 10 * * *"
-    - cron: "45 10 * * *"
-    - cron: "58 10 * * *"
-    - cron: "7 11 * * *"    # last chance: publishes a few minutes late
   push:
     paths:
       - ".github/meta/jobs/**"
   workflow_dispatch:
+    inputs:
+      ig_job:
+        description: "Secours manuel Instagram : nom exact du fichier job (ex. 2026-12-14_3-mysteres-noel_ig.json). Vide = rien pour Instagram."
+        required: false
+        default: ""
 
 concurrency:
   group: meta-publish
@@ -63,6 +58,7 @@ jobs:
           META_PUBLISH_TOKEN_OG: ${{ secrets.META_PUBLISH_TOKEN_OG }}
           BRANCHES: ${{ steps.scan.outputs.branches }}
           IG_LEAD_MIN: "75"
+          IG_JOB: ${{ github.event.inputs.ig_job }}
         run: |
           git config --global user.name "quizzle-publish"
           git config --global user.email "actions@users.noreply.github.com"

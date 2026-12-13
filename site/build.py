@@ -8,10 +8,19 @@ import json
 import math
 from datetime import date
 import os
+import html as _html
+import urllib.parse
 
 # ── À renseigner à la publication ────────────────────────────────────────────
 LIEN_APP_STORE = 'https://apps.apple.com/fr/app/quizzle/id6826238020'
 LIEN_GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.occitangames.quizzle'    # ex. https://play.google.com/store/apps/details?id=com.occitangames.quizzle
+# Suivi des installations venues des réseaux (pages /jouer/<réseau>/) :
+# - App Store : lien de campagne ?pt=<code fournisseur>&ct=<campagne>&mt=8, lu dans App Store Connect
+#   (Analyses > Acquisition > Campagnes) et dans le rapport « App Downloads Detailed » (champ Campaign).
+#   Le code fournisseur (pt) n'est pas secret : il figure dans tous les liens de campagne. Vide = pas de suivi Apple.
+# - Google Play : &referrer=utm_source=<réseau>&utm_medium=social&utm_campaign=reseaux,
+#   lu dans Play Console (Statistiques > Acquisition, canaux suivis UTM) et dans le rapport store_performance du bucket.
+APPLE_PT = '129669221'  # code fournisseur Apple (lu dans App Store Connect le 10/12/2026)
 SITE = 'https://occitangames.com'
 CONTACT = 'contact@occitangames.com'
 # ─────────────────────────────────────────────────────────────────────────────
@@ -56,14 +65,33 @@ def mot_marque(texte='QUIZZLE'):
     return ('<svg class="mot-marque" viewBox="-24 0 688 190" role="img" aria-label="Quizzle"><defs>%s</defs>%s</svg>' % (''.join(defs), ''.join(corps)))
 
 
-def boutiques(t):
+def html_attr(lien):
+    return _html.escape(lien, quote=True) if lien else lien
+
+
+def liens_suivis(source):
+    """(lien App Store, lien Google Play) marqués avec le réseau d'origine, pour les pages /jouer/."""
+    campagne = 'jouer-' + (source or 'general')
+    apple = LIEN_APP_STORE
+    if apple and APPLE_PT:
+        apple += ('&' if '?' in apple else '?') + f'pt={APPLE_PT}&ct={campagne}&mt=8'
+    play = LIEN_GOOGLE_PLAY
+    if play:
+        play += '&referrer=' + urllib.parse.quote(f'utm_source={source or "jouer"}&utm_medium=social&utm_campaign=reseaux', safe='')
+    return apple, play
+
+
+def boutiques(t, apple=None, play=None):
+    apple = LIEN_APP_STORE if apple is None else apple
+    play = LIEN_GOOGLE_PLAY if play is None else play
+
     def un(lien, nom, sous):
         if lien:
             return '<a class="boutique" href="%s" rel="noopener"><small>%s</small><strong>%s</strong></a>' % (lien, sous, nom)
         return '<span class="boutique" aria-disabled="true"><small>%s</small><strong>%s</strong></span>' % (t['bientot'], nom)
     return '<div class="boutiques">%s%s</div>' % (
-        un(LIEN_APP_STORE, 'App Store', t['dispo_ios']),
-        un(LIEN_GOOGLE_PLAY, 'Google Play', t['dispo_android']))
+        un(html_attr(apple), 'App Store', t['dispo_ios']),
+        un(html_attr(play), 'Google Play', t['dispo_android']))
 
 
 TEXTES = {
@@ -85,7 +113,7 @@ TEXTES = {
         m2_h='L’aventure', m2_p='Une carte au trésor, huit décors et des niveaux sans fin. Tous les 30 niveaux, vous gagnez un nouveau titre.', m2_t='Nouveau titre',
         m3_h='Les événements', m3_p='Chaque mois, une aventure à thème en 20 étapes, avec une carte à collectionner à la clé.', m3_t='20 étapes',
         ages_h='Des énigmes pour chaque génération',
-        nouv_tag='Nouveau', nouv_ban='Version 1.4 : amis, clans, sauvegarde et événements à thème', nouv_h='Nouveau dans la version 1.4', nouv_p='Jouez entre amis, créez votre clan, sauvegardez votre progression et profitez d’un événement à thème chaque mois.',
+        nouv_tag='Nouveau', nouv_ban='Version 1.5 : amis, clans, sauvegarde et événements à thème', nouv_h='Nouveau dans la version 1.5', nouv_p='Jouez entre amis, créez votre clan, sauvegardez votre progression et profitez d’un événement à thème chaque mois.',
         n1_t='Un pseudo, un code ami', n1_p='Créez votre pseudo (facultatif) et partagez votre code ami. Ajoutez vos amis en quelques secondes.',
         n2_t='Le résultat du jour de vos amis', n2_p='Voyez qui a trouvé le mystère du jour, en combien d’essais, et réagissez avec un emoji.',
         n3_t='Défis, revanches et notifications', n3_p='Lancez un défi à un ami. En cas de revanche, vous jouez une autre énigme que celle que vous connaissez déjà. Des notifications vous préviennent d’une demande d’ami ou d’un défi ; vous les désactivez quand vous voulez.',
@@ -108,7 +136,7 @@ TEXTES = {
         p2_t='Des jokers', p2_p='Un indice offert, sans compter comme un essai.',
         p3_t='Des glaçons', p3_p='Ils gardent votre série au frais si vous manquez un jour.',
         p4_t='Des cartes à collectionner', p4_p='Elles récompensent votre progression.',
-        fin_h='Prêt à deviner ?', fin_p='Quizzle est disponible sur iPhone et sur Android. Aucun compte n’est nécessaire pour jouer : le pseudo et la sauvegarde avec Google ou Apple sont facultatifs.',
+        fin_h='Prêt à deviner ?', fin_defi='<strong>Un mystère trop dur ? Défie un ami.</strong> Dans l’appli, touche « Défier un ami » : ton ami reçoit le même mystère et tu gagnes +1 joker.', fin_p='Quizzle est disponible sur iPhone et sur Android. Aucun compte n’est nécessaire pour jouer : le pseudo et la sauvegarde avec Google ou Apple sont facultatifs.',
         pied_pub='Quizzle est un jeu édité par Occitan Games.', conf='Confidentialité', ment='Mentions légales', contact='Contact',
         url_conf='confidentialite', url_ment='mentions-legales', url_home='',
         indice='Indice',
@@ -131,7 +159,7 @@ TEXTES = {
         m2_h='The adventure', m2_p='A treasure map, eight settings and endless levels. Every 30 levels, you earn a new title.', m2_t='New title',
         m3_h='The events', m3_p='Every month, a themed adventure in 20 steps, with a collectible card at the end.', m3_t='20 steps',
         ages_h='Riddles for every generation',
-        nouv_tag='New', nouv_ban='Version 1.4: friends, clans, backup and themed events', nouv_h='New in version 1.4', nouv_p='Play with friends, create your clan, back up your progress and enjoy a themed event every month.',
+        nouv_tag='New', nouv_ban='Version 1.5: friends, clans, backup and themed events', nouv_h='New in version 1.5', nouv_p='Play with friends, create your clan, back up your progress and enjoy a themed event every month.',
         n1_t='A nickname, a friend code', n1_p='Create your nickname (optional) and share your friend code. Add your friends in a few seconds.',
         n2_t='Your friends’ daily results', n2_p='See who solved the daily mystery, in how many attempts, and react with an emoji.',
         n3_t='Challenges, rematches and notifications', n3_p='Challenge a friend. For a rematch, you get a different riddle from the one you already know. Notifications tell you about a friend request or a challenge; you can turn them off at any time.',
@@ -154,12 +182,24 @@ TEXTES = {
         p2_t='Jokers', p2_p='A free clue that does not count as an attempt.',
         p3_t='Ice cubes', p3_p='They keep your streak on ice if you miss a day.',
         p4_t='Collectible cards', p4_p='They reward your progress.',
-        fin_h='Ready to guess?', fin_p='Quizzle is available on iPhone and Android. No account is needed to play: the nickname and the backup with Google or Apple are optional.',
+        fin_h='Ready to guess?', fin_defi='<strong>Stuck on a mystery? Challenge a friend.</strong> In the app, tap “Challenge a friend”: they get the same mystery and you win +1 joker.', fin_p='Quizzle is available on iPhone and Android. No account is needed to play: the nickname and the backup with Google or Apple are optional.',
         pied_pub='Quizzle is a game published by Occitan Games.', conf='Privacy', ment='Legal notice', contact='Contact',
         url_conf='privacy', url_ment='legal', url_home='',
         indice='Clue',
     ),
 }
+
+
+def avis_liens(t):
+    """Petite phrase invitant à laisser un avis (sans contrepartie), avec liens directs vers les pages d'avis."""
+    if not (LIEN_APP_STORE and LIEN_GOOGLE_PLAY):
+        return ''
+    avis_apple = LIEN_APP_STORE.split('?')[0] + '?action=write-review'
+    if t['lang'] == 'fr':
+        return (f'<p class="note" style="margin-top:14px">Vous aimez Quizzle ? Un avis nous aide beaucoup : '
+                f'<a href="{avis_apple}" rel="noopener">sur l’App Store</a> · <a href="{LIEN_GOOGLE_PLAY}" rel="noopener">sur Google Play</a>.</p>')
+    return (f'<p class="note" style="margin-top:14px">Enjoying Quizzle? A review helps us a lot: '
+            f'<a href="{avis_apple}" rel="noopener">on the App Store</a> · <a href="{LIEN_GOOGLE_PLAY}" rel="noopener">on Google Play</a>.</p>')
 
 
 def ouverture_page(t, titre, description, chemin_autre, canon, noindex=False):
@@ -333,7 +373,9 @@ def page_accueil(t):
 <div>
 <h2>{t['fin_h']}</h2>
 <p>{t['fin_p']}</p>
+<p>{t['fin_defi']}</p>
 {boutiques(t)}
+{avis_liens(t)}
 </div>
 <img class="final-mascotte" src="{r}img/mascotte.svg" alt="" width="300" height="279" loading="lazy">
 </div></div></section>
@@ -626,6 +668,7 @@ def page_jouer(source=''):
     t = dict(TEXTES['fr'], racine=racine, url_conf=racine + 'confidentialite', url_ment=racine + 'mentions-legales')
     t_en = TEXTES['en']
     chemin = 'jouer/' + (source + '/' if source else '')
+    apple, play = liens_suivis(source)
     titre = 'Quizzle : téléchargez le jeu des mystères, gratuit'
     desc = 'Six indices, une seule réponse. Quizzle est gratuit, sans pub, et créé en famille. Téléchargez-le sur iPhone et Android.'
     html = ouverture_page(t, titre, desc, 'en/', chemin, noindex=True)
@@ -634,7 +677,7 @@ def page_jouer(source=''):
 {mot_marque()}
 <h1><span data-l="fr">Téléchargez Quizzle</span><span data-l="en" hidden>Download Quizzle</span></h1>
 <p class="chapeau" style="margin:14px auto 22px"><span data-l="fr">Six indices, une seule réponse. Gratuit, sans pub, créé en famille.</span><span data-l="en" hidden>Six clues, one answer. Free, no ads, made by a family.</span></p>
-<div id="telecharger" style="display:flex;justify-content:center">{boutiques(t)}</div>
+<div id="telecharger" style="display:flex;justify-content:center">{boutiques(t, apple, play)}</div>
 <p class="note" style="margin-top:16px"><span data-l="fr">{t['note_dispo']}</span><span data-l="en" hidden>{t_en['note_dispo']}</span></p>
 </div></main>
 <script>
@@ -645,7 +688,7 @@ def page_jouer(source=''):
   var langue = ((navigator.language || 'fr') + '').slice(0, 2) === 'fr' ? 'fr' : 'en';
   var nodes = document.querySelectorAll('[data-l]');
   for (var i = 0; i < nodes.length; i++) nodes[i].hidden = nodes[i].getAttribute('data-l') !== langue;
-  var apple = {json.dumps(LIEN_APP_STORE)}, play = {json.dumps(LIEN_GOOGLE_PLAY)};
+  var apple = {json.dumps(apple)}, play = {json.dumps(play)};
   var cible = ios && apple ? apple : (android && play ? play : '');
   if (cible) location.replace(cible);
 }})();
@@ -804,7 +847,8 @@ def bloc_appli(t):
     return ('<aside class="appel-appli">\n<h2>Un nouveau mystère chaque jour</h2>\n'
             '<p>Ces énigmes viennent de <strong>Quizzle</strong>, le quiz de culture générale en six indices. '
             'Dans l’appli : un mystère du jour, une aventure de plus de 300 énigmes, des défis entre amis '
-            'et des événements à thème. Gratuit, sans pub.</p>\n' + boutiques(t) + '\n</aside>\n')
+            'et des événements à thème. Gratuit, sans pub.</p>\n'
+            '<p><strong>Tu as trouvé ? Défie un ami dans Quizzle :</strong> même énigme, mêmes indices, et +1 joker pour toi.</p>\n' + boutiques(t) + '\n</aside>\n')
 
 
 def carte_enigme(e, n):
@@ -820,9 +864,14 @@ def page_theme(theme, liste):
     adr, court, h1, intro, _ = theme
     n = len(liste)
     titre = f'Devinettes {court[0].lower() + court[1:]} : {n} énigmes avec réponses'
-    desc = f'{n} devinettes en six indices, avec les réponses et une anecdote. {intro}'
-    if len(desc) > 160:
-        desc = desc[:157].rsplit(' ', 1)[0] + '…'
+    base = f'{n} devinettes en six indices, avec réponses et anecdotes. '
+    # phrases complètes seulement (plus de coupure au milieu d'une phrase dans Google)
+    desc = base.strip()
+    for phrase in [p.strip() + '.' for p in intro.replace('?', '?.').split('.') if p.strip()]:
+        phrase = phrase.replace('?.', '?')
+        if len(base) + len(phrase) <= 160:
+            desc = base + phrase
+            break
     canon = f'enigmes/{adr}/'
     ld = ld_fil([('Quizzle', ''), ('Énigmes', 'enigmes/'), (court, canon)])
     html, t = tete_enigmes(esc(titre), esc(desc), canon, ld)
@@ -839,13 +888,48 @@ def page_theme(theme, liste):
     return html
 
 
+GUIDES = [
+    # (adresse, titre court, titre de page, description, H1)
+    ('regles-qui-suis-je', 'Règles du « Qui suis-je ? »',
+     'Qui suis-je ? Règles du jeu et variantes pour jouer à plusieurs',
+     'Comment jouer à « Qui suis-je ? » avec des indices : règles, décompte des points, variantes pour la famille, les amis ou la classe.',
+     'Jouer à « Qui suis-je ? » : règles et variantes'),
+    ('devinettes-pour-enfants', 'Devinettes pour enfants',
+     'Devinettes pour enfants : bien choisir et bien animer',
+     'Conseils pour proposer des devinettes aux enfants : quels thèmes, combien d’indices, comment aider sans donner la réponse. Exemples avec réponses.',
+     'Devinettes pour enfants : bien choisir et bien animer'),
+    ('jeux-culture-generale-en-famille', 'Jeux de culture générale en famille',
+     'Jeux de culture générale en famille : 5 idées faciles à organiser',
+     'Cinq façons de jouer à un jeu de culture générale en famille, de 8 à 99 ans : équipes, tours de parole, énigmes à indices. Sans matériel.',
+     'Jeux de culture générale en famille : 5 idées'),
+    ('quiz-de-noel', 'Quiz de Noël',
+     'Quiz de Noël : jouer aux énigmes en famille pendant les fêtes',
+     'Idées pour animer un quiz de Noël en famille : énigmes à indices, équipes, lots symboliques, thèmes de fête et de table. Exemples avec réponses.',
+     'Quiz de Noël : jouer aux énigmes en famille pendant les fêtes'),
+]
+
+EXEMPLES_HUB = ['baleine-bleue', 'raclette', 'ampoule']
+
+
+def trouver_enigme(par_theme, ident):
+    for liste in par_theme.values():
+        for e in liste:
+            if e['id'] == ident:
+                return e
+    return None
+
+
+def liste_guides(prefixe=''):
+    return ''.join(f'<li><a href="{prefixe}{g[0]}/">{g[1]}</a></li>' for g in GUIDES)
+
+
 def page_hub(par_theme):
     total = sum(len(v) for v in par_theme.values())
-    titre = 'Énigmes et devinettes de culture générale avec réponses'
-    desc = (f'{total} énigmes « Qui suis-je ? » en six indices, avec les réponses : personnages, animaux, '
-            'géographie, cinéma, sciences, histoire… Gratuit.')
+    titre = f'Devinettes avec réponses : {total} énigmes « Qui suis-je ? »'
+    desc = (f'{total} devinettes avec réponses : énigmes « Qui suis-je ? » en six indices, du plus vague au plus précis. '
+            'Animaux, cinéma, géographie, histoire… Jouez gratuitement.')
     ld = ld_fil([('Quizzle', ''), ('Énigmes', 'enigmes/')])
-    html, t = tete_enigmes(titre, esc(desc), 'enigmes/', ld)
+    html, t = tete_enigmes(esc(titre), esc(desc), 'enigmes/', ld)
     cartes = ''
     for th in THEMES:
         if th[0] not in par_theme:
@@ -853,18 +937,134 @@ def page_hub(par_theme):
         ex = esc(max(par_theme[th[0]], key=lambda e: len(e['indices'][0]))['indices'][0]).rstrip('.')
         cartes += (f'<li><a class="theme-carte" href="{th[0]}/"><strong>{th[1]}</strong>'
                    f'<span>{len(par_theme[th[0]])} énigmes</span><em>« {ex}… »</em></a></li>\n')
+    exemples = ''.join(carte_enigme(e, i + 1) for i, e in enumerate(
+        [x for x in (trouver_enigme(par_theme, i) for i in EXEMPLES_HUB) if x]))
     html += ('<main id="contenu" class="page enigmes"><div class="conteneur">\n'
              '<nav class="fil" aria-label="Fil d’Ariane"><a href="../">Accueil</a> › Énigmes</nav>\n'
-             '<h1>Énigmes et devinettes de culture générale</h1>\n'
-             f'<p class="chapeau-page">{total} énigmes « Qui suis-je ? » avec leurs réponses. Chaque énigme se joue en six indices, '
+             '<h1>Devinettes avec réponses : énigmes « Qui suis-je ? »</h1>\n'
+             f'<p class="chapeau-page">{total} énigmes avec leurs réponses, à jouer seul, en famille ou entre amis. Chaque énigme se joue en six indices, '
              'du plus vague au plus précis : moins il vous en faut, plus vous êtes fort. Choisissez un thème.</p>\n'
-             f'<ul class="themes">{cartes}</ul>\n<h2>Comment jouer ?</h2>\n'
+             f'<ul class="themes">{cartes}</ul>\n'
+             '<h2>Trois énigmes pour essayer</h2>\n<p class="regle">Lisez les indices un par un, puis ouvrez la réponse.</p>\n'
+             + exemples +
+             '<h2>Comment jouer ?</h2>\n'
              '<p>Lisez le premier indice et proposez une réponse. Pas trouvé ? Passez à l’indice suivant. Au sixième, '
              'la réponse devient presque évidente. Sous chaque énigme, un bouton « Voir la réponse » donne la solution et une anecdote.</p>\n'
              '<p>À plusieurs, chacun annonce sa réponse à voix haute : le premier qui trouve marque autant de points '
-             'qu’il restait d’indices.</p>\n' + bloc_appli(t) + '</div></main>\n')
+             'qu’il restait d’indices.</p>\n'
+             '<h2>Questions fréquentes</h2>\n'
+             '<h3>Où trouver des devinettes avec réponses ?</h3>\n'
+             '<p>Sur cette page : chaque thème rassemble ses énigmes, et la réponse se trouve sous chacune, avec une anecdote. '
+             'Dans l’appli Quizzle, un nouveau mystère vous attend chaque jour.</p>\n'
+             '<h3>À quel âge peut-on jouer ?</h3>\n'
+             '<p>Les énigmes vont des plus simples aux plus pointues. Pour les enfants, lisez notre '
+             '<a href="devinettes-pour-enfants/">guide des devinettes pour enfants</a>.</p>\n'
+             '<h3>Comment jouer à plusieurs ?</h3>\n'
+             '<p>Les <a href="regles-qui-suis-je/">règles du « Qui suis-je ? »</a> expliquent le décompte des points et plusieurs variantes.</p>\n'
+             f'<h2>Guides</h2>\n<ul class="themes-liens">{liste_guides()}</ul>\n'
+             + bloc_appli(t) + '</div></main>\n')
     html += pied(t)
     return html
+
+
+def page_guide(g, par_theme, corps, exemples_ids):
+    adr, court, titre, desc, h1 = g
+    canon = f'enigmes/{adr}/'
+    ld = ld_fil([('Quizzle', ''), ('Énigmes', 'enigmes/'), (court, canon)])
+    html, t = tete_enigmes(esc(titre), esc(desc), canon, ld)
+    exemples = ''.join(carte_enigme(e, i + 1) for i, e in enumerate(
+        [x for x in (trouver_enigme(par_theme, i) for i in exemples_ids) if x]))
+    autres = ''.join(f'<li><a href="../{th[0]}/">{th[1]}</a></li>' for th in THEMES if th[0] in THEMES_PRESENTS)
+    html += ('<main id="contenu" class="page enigmes"><div class="conteneur">\n'
+             f'<nav class="fil" aria-label="Fil d’Ariane"><a href="../../">Accueil</a> › <a href="../">Énigmes</a> › {court}</nav>\n'
+             f'<h1>{h1}</h1>\n' + corps
+             + '<h2>Essayez avec trois énigmes</h2>\n' + exemples + bloc_appli(t)
+             + f'<h2>Les énigmes par thème</h2>\n<ul class="themes-liens">{autres}</ul>\n</div></main>\n')
+    html += pied(t)
+    return html
+
+
+TEXTE_REGLES = """<p class="chapeau-page">« Qui suis-je ? » est un jeu d’indices : une personne, un animal ou un objet se cache derrière quelques phrases, et il faut le deviner le plus vite possible. Voici les règles pour y jouer à deux ou en groupe, et quelques variantes.</p>
+<h2>Le principe</h2>
+<p>Un meneur lit les indices un par un, du plus vague au plus précis. Les joueurs peuvent proposer une réponse après chaque indice. Plus la réponse arrive tôt, plus elle rapporte de points : c’est ce qui rend le jeu intéressant, car il faut oser parier avant d’être sûr.</p>
+<h2>Le décompte des points</h2>
+<p>Pour jouer à la maison, une règle simple fonctionne bien avec six indices : une bonne réponse après le premier indice vaut 6 points, après le deuxième 5 points, et ainsi de suite jusqu’à 1 point pour le sixième.</p>
+<p>Pour éviter de tout proposer au hasard, vous pouvez décider qu’un joueur qui se trompe doit attendre l’indice suivant avant de retenter.</p>
+<h2>Jouer à plusieurs : trois variantes</h2>
+<ul>
+<li><strong>En équipes :</strong> chaque équipe a le droit à une seule réponse par indice. On se concerte à voix basse.</li>
+<li><strong>Chacun son tour :</strong> à chaque indice, c’est un joueur différent qui a la parole. Pratique pour que les plus timides participent.</li>
+<li><strong>Le meneur tournant :</strong> celui qui trouve devient le prochain meneur et choisit l’énigme suivante.</li>
+</ul>
+<h2>Jouer en classe ou en famille</h2>
+<p>Choisissez un thème que tout le monde connaît : les animaux, la cuisine ou les personnages célèbres marchent bien avec des enfants. Pour des adultes, les thèmes histoire, sciences ou cinéma donnent des débats plus animés. Après chaque réponse, l’anecdote « Le saviez-vous ? » lance souvent une conversation.</p>
+<h2>Besoin d’énigmes toutes prêtes ?</h2>
+<p>Notre page <a href="../">devinettes avec réponses</a> propose plusieurs dizaines d’énigmes en six indices, rangées par thème. Et l’appli Quizzle vous donne un nouveau mystère chaque jour, avec des défis entre amis.</p>
+"""
+
+TEXTE_ENFANTS = """<p class="chapeau-page">Une devinette, c’est un petit jeu de logique qui plaît aux enfants dès qu’ils savent écouter une phrase et en tirer une idée. Voici comment les choisir, les poser, et aider sans donner la réponse.</p>
+<h2>Choisir des thèmes proches des enfants</h2>
+<p>Les animaux, les plats qu’ils connaissent et les objets du quotidien fonctionnent bien : l’enfant peut s’appuyer sur ce qu’il a déjà vu. Évitez au début les énigmes qui demandent des dates ou des noms de personnages historiques.</p>
+<h2>Des indices un par un</h2>
+<p>Le format « six indices » est adapté : le premier indice est volontairement vague, les derniers sont presque une réponse. L’enfant ne se retrouve jamais bloqué, puisqu’un nouvel indice arrive après chaque essai.</p>
+<h2>Comment aider sans donner la réponse</h2>
+<ul>
+<li>Relisez l’indice lentement, en insistant sur le mot clé.</li>
+<li>Posez une question : « Est-ce que ça vit dans l’eau, d’après toi ? »</li>
+<li>Proposez deux possibilités et laissez l’enfant choisir.</li>
+<li>Valorisez la tentative, même quand la réponse est fausse.</li>
+</ul>
+<h2>Jouer ensemble plutôt que tester</h2>
+<p>Le plus agréable est de jouer en équipe : l’adulte et l’enfant cherchent ensemble, ou deux enfants s’associent. Les règles complètes sont dans notre guide <a href="../regles-qui-suis-je/">Qui suis-je ? : règles et variantes</a>.</p>
+<h2>Plus de devinettes avec réponses</h2>
+<p>Retrouvez toutes nos <a href="../animaux/">devinettes sur les animaux</a>, nos <a href="../cuisine/">devinettes sur la cuisine</a> et l’ensemble des <a href="../">devinettes avec réponses</a>. Chaque réponse s’accompagne d’une anecdote à raconter à voix haute.</p>
+<p>Quizzle est conseillé à partir de 13 ans : pour les plus jeunes, jouez avec eux et lisez les indices à voix haute.</p>
+"""
+
+
+TEXTE_FAMILLE = """<p class="chapeau-page">Un jeu de culture générale réunit facilement plusieurs générations autour de la table : pas de plateau, pas de règles compliquées, juste des questions. Voici cinq façons d’y jouer en famille, avec ou sans appli.</p>
+<h2>1. Les énigmes à indices</h2>
+<p>Un joueur lit des indices un par un, du plus vague au plus précis. Les autres cherchent la réponse. Ce format convient à tous les âges : un enfant peut deviner dès le troisième indice, un adulte dès le premier. Retrouvez des exemples dans nos <a href="../">devinettes avec réponses</a> et les <a href="../regles-qui-suis-je/">règles du « Qui suis-je ? »</a>.</p>
+<h2>2. Équipes mélangées</h2>
+<p>Formez des équipes qui mélangent les âges : un enfant avec un grand-parent, un ado avec un parent. Chacun apporte ce qu’il connaît, et les générations découvrent leurs domaines respectifs : jeux vidéo d’un côté, cinéma ou chansons d’autrefois de l’autre.</p>
+<h2>3. Un thème par manche</h2>
+<p>Choisissez un thème à chaque manche : animaux, cuisine, musique, géographie… Chacun peut ainsi briller sur son sujet préféré. Nos pages par thème sont faites pour ça, par exemple les <a href="../animaux/">animaux</a>, la <a href="../musique/">musique</a> ou le <a href="../sport-et-jeux/">sport et les jeux</a>.</p>
+<h2>4. Le tour de table</h2>
+<p>À chaque indice, c’est une personne différente qui a le droit de répondre. Les plus timides ou les plus jeunes participent sans être devancés par les plus rapides.</p>
+<h2>5. Le défi entre amis ou entre cousins</h2>
+<p>Chacun joue la même énigme de son côté, puis on compare qui a trouvé avec le moins d’indices. L’appli Quizzle propose un mode « Défier un ami » qui fait exactement cela.</p>
+<h2>Quelques conseils</h2>
+<ul>
+<li>Lisez l’anecdote qui suit chaque réponse : elle donne souvent lieu à une discussion.</li>
+<li>Gardez un ton léger : l’objectif est de passer un bon moment, pas de départager.</li>
+<li>Faites des manches courtes, de 5 à 10 énigmes, pour que tout le monde reste attentif.</li>
+</ul>
+"""
+
+TEXTE_NOEL = """<p class="chapeau-page">Entre le repas et le dessert, un quiz de Noël est une façon simple d’occuper toute la tablée. Pas besoin de matériel : quelques énigmes, une feuille pour les points et une bonne dose de bonne humeur.</p>
+<h2>Préparer le jeu en 10 minutes</h2>
+<ul>
+<li>Choisissez 10 à 15 énigmes de thèmes variés, pour que chaque génération ait sa chance.</li>
+<li>Désignez un meneur qui lit les indices un par un. Il peut changer à chaque manche.</li>
+<li>Notez les scores sur une feuille : points pour celui qui trouve, d’autant plus nombreux qu’il y avait peu d’indices lus.</li>
+</ul>
+<h2>Des thèmes qui marchent bien pendant les fêtes</h2>
+<p>La table de fête invite aux sujets gourmands : nos <a href="../cuisine/">devinettes sur la cuisine</a> (raclette, fondue, chocolat, macaron…) sont un bon point de départ. Pour les cinéphiles, les <a href="../cinema-series-bd/">énigmes cinéma, séries et BD</a> lancent des discussions sans fin. Et pour les plus jeunes, les <a href="../animaux/">animaux</a> restent un classique.</p>
+<h2>Jouer en équipes autour de la table</h2>
+<p>Deux ou trois équipes de composition mixte, une réponse par indice et par équipe : le jeu reste vif et personne ne reste sur la touche. Les enfants peuvent être « secrétaires » et noter les scores.</p>
+<h2>Des lots, mais symboliques</h2>
+<p>Une papillote, une clémentine ou le privilège de choisir le film du soir suffisent. Le but est de rire ensemble.</p>
+<h2>Un événement dans l’appli</h2>
+<p>Si vous préférez jouer sur téléphone, l’appli Quizzle propose en décembre un événement « Noël autour du monde », en plus du mystère du jour. Les énigmes de l’événement sont à découvrir dans l’appli. Pour jouer sans écran, tout ce dont vous avez besoin se trouve dans nos <a href="../">devinettes avec réponses</a>.</p>
+<p>Pour aller plus loin, lisez aussi nos idées de <a href="../jeux-culture-generale-en-famille/">jeux de culture générale en famille</a>.</p>
+"""
+
+EXEMPLES_GUIDES = {
+    'regles-qui-suis-je': (TEXTE_REGLES, ['cleopatre', 'microscope', 'macaron']),
+    'jeux-culture-generale-en-famille': (TEXTE_FAMILLE, ['mario', 'raclette', 'dauphin']),
+    'quiz-de-noel': (TEXTE_NOEL, ['chocolat', 'fondue-savoyarde', 'macaron']),
+    'devinettes-pour-enfants': (TEXTE_ENFANTS, ['hérisson'.replace('é', 'e'), 'chocolat', 'dauphin']),
+}
 
 
 if __name__ == '__main__':
@@ -901,6 +1101,10 @@ if __name__ == '__main__':
             if _th[0] in _themes:
                 ecrire(f'enigmes/{_th[0]}/index.html', page_theme(_th, _themes[_th[0]]))
                 urls_enigmes.append(f'enigmes/{_th[0]}/')
+        for _g in GUIDES:
+            _corps, _ex = EXEMPLES_GUIDES[_g[0]]
+            ecrire(f'enigmes/{_g[0]}/index.html', page_guide(_g, _themes, _corps, _ex))
+            urls_enigmes.append(f'enigmes/{_g[0]}/')
     # sitemap et robots
     urls = ['', 'en/', 'confidentialite', 'en/privacy', 'mentions-legales', 'en/legal'] + urls_enigmes
     ecrire('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}/{u}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
