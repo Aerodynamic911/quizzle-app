@@ -23,6 +23,17 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<style>
+/* Mise en page 404 en ligne : reste correcte même si style.css est encore en cache (max-age 24 h) */
+.page-404 .conteneur { text-align: center; max-width: 36rem; }
+.mascotte-404 { width: min(180px, 46%); height: auto; margin: 16px auto 0; filter: drop-shadow(0 14px 20px rgba(0,0,0,0.45)); }
+.code-404 { font-family: var(--titre); font-size: clamp(4.5rem, 20vw, 8rem); line-height: 1; color: var(--accent); margin: 8px 0 0; text-shadow: 0 6px 0 var(--violet-fonce); }
+.page-404 h1 { margin-top: 6px; }
+.actions-404 { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+.actions-404 .btn { text-decoration: none; display: inline-block; }
+.en-404 { margin-top: 28px; font-size: 0.95rem; color: var(--texte-2); }
+.en-404 a { color: var(--accent); }
+</style>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
