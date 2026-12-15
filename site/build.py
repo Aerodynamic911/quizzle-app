@@ -625,6 +625,31 @@ def page_texte(t, contenu, canon, chemin_autre):
     return html
 
 
+def page_404():
+    """Page 404 générique (servie par Cloudflare pour toute adresse inconnue) : chemins absolus, car l'adresse demandée peut être à n'importe quelle profondeur."""
+    t = dict(TEXTES['fr'], racine='/', url_conf='/confidentialite', url_ment='/mentions-legales')
+    html = ouverture_page(t, 'Page introuvable — Quizzle', 'Cette page n’existe pas (ou plus). Retrouvez Quizzle, le quiz de culture générale en six indices.', 'en/', '404', noindex=True)
+    html = html.replace('<link rel="canonical" href="%s/404">\n' % SITE, '').replace(
+        '<link rel="alternate" hreflang="fr" href="%s/404">\n' % SITE, '').replace(
+        '<link rel="alternate" hreflang="en" href="%s/en/">\n' % SITE, '').replace(
+        '<link rel="alternate" hreflang="x-default" href="%s/404">\n' % SITE, '')
+    html += '''<header class="entete"><div class="conteneur">
+<a class="marque" href="/"><img src="/img/favicon.png" alt="" width="34" height="34">Quizzle</a>
+<nav class="nav" aria-label="Navigation"><a class="lien-nav" href="/enigmes/">Énigmes</a><a class="langue" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
+</div></header>
+<main id="contenu" class="page page-404"><div class="conteneur">
+<img class="mascotte-404" src="/img/mascotte.svg" alt="" width="180" height="168">
+<p class="code-404" aria-hidden="true">404</p>
+<h1>Cette page est introuvable</h1>
+<p>Même avec six indices, impossible de la trouver : elle n’existe pas, ou plus. Retournez à l’accueil ou lancez une énigme.</p>
+<div class="actions-404"><a class="btn" href="/">Retour à l’accueil</a><a class="btn btn-2" href="/enigmes/">Voir les énigmes</a></div>
+<p class="en-404" lang="en">Page not found. <a href="/en/">Back to the English home page</a>.</p>
+</div></main>
+'''
+    html += pied(t)
+    return html
+
+
 def page_lien():
     """Lien universel /quizzle : envoie chacun vers son store (iPhone, Android) ; sinon, page avec les deux boutons.
     C'est cette adresse que l'appli met dans ses messages de partage : elle ne change jamais, seule cette page évolue."""
@@ -1086,6 +1111,7 @@ if __name__ == '__main__':
            '/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n'
            '/img/*\n  Cache-Control: public, max-age=604800\n'
            '/assets/*\n  Cache-Control: public, max-age=86400\n')
+    ecrire('404.html', page_404())
     ecrire('confidentialite.html', page_texte(fr, PRIVACY['fr'], 'confidentialite', 'en/privacy'))
     ecrire('en/privacy.html', page_texte(en, PRIVACY['en'], 'en/privacy', 'confidentialite'))
     ecrire('mentions-legales.html', page_texte(fr, LEGAL['fr'], 'mentions-legales', 'en/legal'))
