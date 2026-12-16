@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [triggers]
-crons = ["*/5 * * * *"]
+crons = []  # désactivé le 16/12/2026 : Instagram est publié par le Worker quizzle-publication (quizzle-stats)
 
 # État des publications Instagram (verrou anti-doublon). La migration crée la classe au déploiement.
 [[durable_objects.bindings]]
