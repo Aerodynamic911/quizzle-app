@@ -2,11 +2,9 @@ name: YouTube publish (Quizzle)
 
 # Processes job files in .github/publish/jobs/ that have no result yet in
 # .github/publish/results/, on main and on every claude/* branch.
-# Pushes made by Claude do not start workflows, so this runs every hour
-# (and can be started by hand with "Run workflow").
+# Plus de cron GitHub : le Worker Cloudflare quizzle-publication lance ce workflow
+# toutes les heures à :17 (dispatch). Peut aussi être lancé à la main.
 on:
-  schedule:
-    - cron: "17 * * * *"
   push:
     paths:
       - ".github/publish/jobs/**"
