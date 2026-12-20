@@ -153,11 +153,48 @@ async function listerAmis(env: Env, url: URL, joueur: Joueur): Promise<Response>
   });
 }
 
+
+/** Lundi (AAAA-MM-JJ) de la semaine du jour donne. */
+function lundiDe(jour: string): string {
+  const d = new Date(`${jour}T12:00:00Z`);
+  const n = (d.getUTCDay() + 6) % 7; // lundi = 0
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Classement de la semaine (lundi a dimanche) entre moi et mes amis acceptes : total des scores et jours joues (1.6.0). */
+async function classementSemaine(env: Env, url: URL, joueur: Joueur): Promise<Response> {
+  const param = url.searchParams.get('jour');
+  const debut = lundiDe(param && JOUR.test(param) ? param : jourParis());
+  const fin = new Date(`${debut}T12:00:00Z`);
+  fin.setUTCDate(fin.getUTCDate() + 6);
+  const finJour = fin.toISOString().slice(0, 10);
+  const { results } = await env.DB.prepare(
+    `SELECT j.id AS id, ${NOM_AFFICHE} AS nom, COALESCE(SUM(r.score), 0) AS total, COUNT(r.jour) AS jours, COALESCE(SUM(CASE WHEN r.score > 0 THEN 1 ELSE 0 END), 0) AS trouves
+     FROM joueurs j
+     LEFT JOIN resultats r ON r.joueur_id = j.id AND r.jour >= ?2 AND r.jour <= ?3
+     WHERE (j.id = ?1 OR j.id IN (
+       SELECT CASE WHEN a.joueur_a = ?1 THEN a.joueur_b ELSE a.joueur_a END FROM amities a
+       WHERE (a.joueur_a = ?1 OR a.joueur_b = ?1) AND a.statut = 'acceptee' AND NOT ${BLOQUE}
+     ))
+     GROUP BY j.id ORDER BY total DESC, trouves DESC, nom COLLATE NOCASE LIMIT 60`,
+  )
+    .bind(joueur.id, debut, finJour)
+    .all<{ id: string; nom: string; total: number; jours: number; trouves: number }>();
+  return json({
+    debut,
+    fin: finJour,
+    classement: results.map((r) => ({ id: r.id, nom: r.nom, moi: r.id === joueur.id, total: r.total, jours: r.jours, trouves: r.trouves })),
+  });
+}
+
 export async function routeSociale(requete: Request, env: Env, url: URL, joueur: Joueur): Promise<Response | null> {
   const { pathname } = url;
   const methode = requete.method;
 
   if (methode === 'POST' && pathname === '/v1/resultats') return enregistrerResultat(requete, env, joueur);
+
+  if (methode === 'GET' && pathname === '/v1/amis/classement') return classementSemaine(env, url, joueur);
 
   if (pathname === '/v1/amis') {
     if (methode === 'POST') return demanderAmi(requete, env, joueur);
