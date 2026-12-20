@@ -450,6 +450,17 @@ function Application() {
     });
   }
 
+  /** « Invite un ami » : des jokers (tout de suite pour l'invité, au prochain passage pour l'invitant). */
+  function jokersInvitation(n: number) {
+    if (n <= 0) return;
+    setStats((st) => {
+      const s = { ...st, jokers: st.jokers + n };
+      sauverStats(s);
+      setTimeout(() => setRecompenses((l) => [...l, { type: 'bonus' as const, bonus: { origine: 'invitation' as const, serie: 1, jokers: n } }]), 600);
+      return s;
+    });
+  }
+
   /** Bandeau de l'accueil ou fin de partie : ouvre la page d'avis du store, puis on ne propose plus. */
   function donnerMonAvis() {
     Linking.openURL(LIEN_AVIS).catch(() => {});
@@ -639,6 +650,7 @@ function Application() {
           alertes={alertes}
           onAlertes={actualiserAlertes}
           invitation={ecran.invitation}
+          onJokersInvitation={jokersInvitation}
           key={ecran.invitation ? `amis-${ecran.invitation.type}-${ecran.invitation.code}` : `amis-${ecran.onglet ?? ''}`}
         />
       )}

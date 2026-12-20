@@ -29,6 +29,8 @@ import { langue, localiser, tr } from '../i18n';
 import { couleurs, rayon } from '../theme';
 import DefiAmiModal from '../ui/DefiAmiModal';
 import CarteDefi from '../ui/CarteDefi';
+import CarteResultat from '../ui/CarteResultat';
+import { fonctionActive } from '../game/reglages';
 import { partagerAvecImage } from '../game/partageImage';
 import { useEcranCompact } from '../ui/useEcranCompact';
 import EffetsJeu, { EffetEnCours, TypeEffet } from '../ui/EffetsJeu';
@@ -134,6 +136,7 @@ export default function Game({
   const [saisie, setSaisie] = useState('');
   const [defiAmiOuvert, setDefiAmiOuvert] = useState(false);
   const carteDefi = useRef<ViewInstance>(null);
+  const carteResultat = useRef<ViewInstance>(null);
   const [message, setMessage] = useState('');
   const [encouragement, setEncouragement] = useState('');
   const [consolation] = useState(() => auHasard(langue() === 'en' ? CONSOLATIONS_EN : CONSOLATIONS));
@@ -282,10 +285,14 @@ export default function Game({
     const phrase = gagne
       ? tr('🎉 J’ai trouvé ! Score : {s}/{m}', '🎉 I got it! Score: {s}/{m}', { s: score, m: maxEssais })
       : tr('😅 Celle-là m’a résisté… Et vous, vous la trouvez ?', '😅 This one beat me… Can you get it?');
+    const message = messagePartage(`🧠 ${entete}\n${phrase}\n${carres}\n${tr('🟩 trouvé · 🟨 passé · 🟥 raté', '🟩 found · 🟨 skipped · 🟥 missed')}`);
     try {
-      const r = await Share.share({
-        message: messagePartage(`🧠 ${entete}\n${phrase}\n${carres}\n${tr('🟩 trouvé · 🟨 passé · 🟥 raté', '🟩 found · 🟨 skipped · 🟥 missed')}`),
-      });
+      // 1.6.0 : image du résultat + texte avec lien (réglage « partageResultat » ; sinon texte seul comme avant).
+      if (fonctionActive('partageResultat') && !image && !sansDefi) {
+        if (await partagerAvecImage(carteResultat, message)) onPartage?.();
+        return;
+      }
+      const r = await Share.share({ message });
       if (r.action === Share.sharedAction) onPartage?.();
     } catch {
       // Partage annulé : rien à faire.
@@ -400,6 +407,7 @@ export default function Game({
                   </Text>
                 </TouchableOpacity>
                 <CarteDefi ref={carteDefi} categorie={mystere.categorie} indices={mystere.indices.slice(0, 2)} gagne={gagne} essais={propositions.length} />
+                <CarteResultat ref={carteResultat} entete={libellePartage ?? (numero ? `Quizzle ${tr('n°', 'No.')}${numero}` : 'Quizzle')} phrase={gagne ? tr('🎉 Trouvé ! Score : {s}/{m}', '🎉 Found it! Score: {s}/{m}', { s: score, m: maxEssais }) : tr('😅 Celui-là m’a résisté…', '😅 This one beat me…')} carres={propositions.map((p) => (p === PASSE ? '🟨' : estCorrect(mystere, p) ? '🟩' : '🟥')).join('') + '⬛'.repeat(Math.max(0, maxEssais - propositions.length))} />
               </>
             )}
             <TouchableOpacity style={[styles.bouton, !image && !sansDefi && styles.boutonSecondaire, !image && !sansDefi && styles.boutonDefi]} onPress={partager} activeOpacity={0.85}>
