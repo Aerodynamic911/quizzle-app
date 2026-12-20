@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
+import { Linking, Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { MAX_ESSAIS } from '../game/engine';
 import { PALIERS_JOURS, PALIERS_VICTOIRES, prochainPalier } from '../game/bonus';
 import { Stats } from '../game/storage';
@@ -44,6 +44,9 @@ interface Props {
   onQuetes: () => void;
   onSprint: () => void;
   /** Bandeau « Donner mon avis » (une fois le joueur lancé, tant qu'il ne l'a pas écarté). */
+  /** Bandeau d'information du serveur (réglages.messages), fermable. */
+  message?: { id: string; titre: string; texte: string; lien?: string } | null;
+  onFermerMessage?: (id: string) => void;
   avisVisible: boolean;
   onAvis: () => void;
   onFermerAvis: () => void;
@@ -83,6 +86,8 @@ export default function Home({
   quetesARecuperer,
   onQuetes,
   onSprint,
+  message,
+  onFermerMessage,
   avisVisible,
   onAvis,
   onFermerAvis,
@@ -233,6 +238,23 @@ export default function Home({
           />
         </View>
       </View>
+
+      {message && (
+        <View style={styles.bandeauAvis}>
+          <TouchableOpacity
+            style={styles.bandeauAvisCorps}
+            onPress={() => message.lien && Linking.openURL(message.lien).catch(() => {})}
+            activeOpacity={message.lien ? 0.85 : 1}
+            accessibilityRole={message.lien ? 'link' : 'text'}
+          >
+            <Text style={styles.bandeauAvisTexte}>{message.titre}</Text>
+            <Text style={styles.bandeauAvisAction}>{message.texte}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => onFermerMessage?.(message.id)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityRole="button" accessibilityLabel={tr('Fermer', 'Close')}>
+            <Text style={styles.bandeauAvisFermer}>✕</Text>
+          </TouchableOpacity>
+        </View>
+      )}
 
       {afficherAvis && (
         <View style={styles.bandeauAvis}>

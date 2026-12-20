@@ -26,7 +26,7 @@ export const PALIERS_VICTOIRES: Palier[] = [
 ];
 
 export interface Bonus {
-  origine: 'jours' | 'victoires' | 'partages' | 'defi' | 'defiEnvoye' | 'merci' | 'invitation';
+  origine: 'jours' | 'victoires' | 'partages' | 'defi' | 'defiEnvoye' | 'merci' | 'invitation' | 'defiSemaine';
   serie: number;
   jokers: number;
   /** Pièces offertes en plus des jokers (cadeau de fidélité). */

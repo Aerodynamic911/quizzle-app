@@ -11,11 +11,14 @@ interface Props {
   cle: string;
   imagesDispo: boolean;
   onReclamer: (id: string) => void;
+  /** Défi de la semaine du serveur (absent s'il n'y en a pas). */
+  defi?: Quete | null;
+  onReclamerDefi?: () => void;
   onRetour: () => void;
 }
 
 /** Les quêtes : 3 objectifs par jour, un bonus quand ils sont tous faits, et une grande quête par semaine. */
-export default function Quetes({ etat, cle, imagesDispo, onReclamer, onRetour }: Props) {
+export default function Quetes({ etat, cle, imagesDispo, onReclamer, defi, onReclamerDefi, onRetour }: Props) {
   const jour = quetesDuJour(etat, cle, imagesDispo);
   const semaine = queteDeLaSemaine(etat, cle);
   const faites = jour.filter((q) => q.reclamee).length;
@@ -54,6 +57,13 @@ export default function Quetes({ etat, cle, imagesDispo, onReclamer, onRetour }:
 
         <Text style={[styles.section, styles.sectionSemaine]}>{tr('Quête de la semaine', 'Weekly quest')}</Text>
         <CarteQuete quete={semaine} onReclamer={() => onReclamer(semaine.id)} grande />
+
+        {defi && onReclamerDefi && (
+          <>
+            <Text style={[styles.section, styles.sectionSemaine]}>{tr('Défi de la semaine', 'Weekly challenge')}</Text>
+            <CarteQuete quete={defi} onReclamer={onReclamerDefi} grande />
+          </>
+        )}
 
         <Text style={styles.note}>
           {tr(

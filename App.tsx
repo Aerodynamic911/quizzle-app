@@ -50,7 +50,11 @@ import { SkinContext } from './src/ui/SkinContext';
 import RecompenseModal, { Recompense } from './src/ui/RecompenseModal';
 import NouveautesModal from './src/ui/NouveautesModal';
 import { chargerContenusLocaux, rafraichirContenus } from './src/game/contenus';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { pingQuotidien } from './src/game/ping';
+import { DEFI_SEMAINE_VIDE, EtatDefiSemaine, avancerDefiSemaine, chargerDefiSemaine, defiVersQuete, reclamerDefiSemaine, sauverDefiSemaine } from './src/game/defiSemaine';
+import { messageDuJour } from './src/game/reglages';
+import { planifierRappel } from './src/game/rappel';
 import { chargerPaquetLocal, rafraichirPaquet, telechargerImagesManquantes } from './src/game/paquet';
 import { paquetActuel } from './src/data/contenuServeur';
 import { etatVersion, noterRappelVu, rappelDejaVuAujourdhui } from './src/game/versionMin';
@@ -132,6 +136,10 @@ function Application() {
   const [collection, setCollection] = useState<string[]>([]);
   const [recompenses, setRecompenses] = useState<Recompense[]>([]);
   const [quetes, setQuetes] = useState<EtatQuetes>(QUETES_VIDES);
+  // Défi de la semaine (fourni par le serveur) et bandeau d'accueil du serveur déjà fermé.
+  const [defiSem, setDefiSem] = useState<EtatDefiSemaine>(DEFI_SEMAINE_VIDE);
+  const defiSemRef = useRef<EtatDefiSemaine>(DEFI_SEMAINE_VIDE);
+  const [messageFerme, setMessageFerme] = useState<string | null>(null);
   const quetesRef = useRef<EtatQuetes>(QUETES_VIDES);
   const imagesDispo = imagesDisponibles();
   const imagesVues = useRef<string[]>([]);
@@ -175,6 +183,11 @@ function Application() {
       setEtatAvis(await chargerEtatAvis());
       setFermeturesAvis(await chargerFermetures());
       setQuetes(qu);
+      chargerDefiSemaine().then((d) => {
+        defiSemRef.current = d;
+        setDefiSem(d);
+      });
+      AsyncStorage.getItem('quizzle.messageFerme.v1').then((m) => setMessageFerme(m)).catch(() => {});
       // Skins d'événement mérités mais absents (événement terminé avant que son skin n'existe) : ils sont remis au joueur.
       const skinsDus = skinsDEvenementDus(s.skins, (id) => evenementDe(pr, id).faites >= NB_ETAPES);
       if (skinsDus.length) {
@@ -313,6 +326,15 @@ function Application() {
   // L'état du jour n'est valable que pour la date courante.
   const jourCourant = jour && jour.cle === cle ? jour : null;
 
+  // Rappel doux de la série : reprogrammé au lancement, au retour au premier plan et quand la partie du jour change.
+  useEffect(() => {
+    if (!pret) return;
+    const planifier = () => planifierRappel(serieAffichee(stats, cle), !!jourCourant?.gagnee);
+    planifier();
+    const abo = AppState.addEventListener('change', (e) => e === 'active' && planifier());
+    return () => abo.remove();
+  }, [pret, stats.serie, stats.dernierJourGagne, jourCourant?.gagnee, cle]);
+
   function progression(propositions: string[]) {
     const etat: EtatDuJour = { cle, id: mystereJour.id, propositions, terminee: false, gagnee: false };
     setJour(etat);
@@ -387,6 +409,32 @@ function Application() {
     quetesRef.current = suivant;
     setQuetes(suivant);
     sauverQuetes(suivant);
+    const d = avancerDefiSemaine(defiSemRef.current, cle, evt);
+    if (d !== defiSemRef.current) {
+      defiSemRef.current = d;
+      setDefiSem(d);
+      sauverDefiSemaine(d);
+    }
+  }
+
+  /** Récupère les jokers du défi de la semaine. */
+  function reclamerDefi() {
+    const r = reclamerDefiSemaine(defiSemRef.current, cle);
+    if (!r) return;
+    defiSemRef.current = r.etat;
+    setDefiSem(r.etat);
+    sauverDefiSemaine(r.etat);
+    if (r.jokers > 0) {
+      const s2 = { ...stats, jokers: stats.jokers + r.jokers };
+      setStats(s2);
+      sauverStats(s2);
+      setRecompenses((l) => [...l, { type: 'bonus' as const, bonus: { origine: 'defiSemaine' as const, serie: 1, jokers: r.jokers } }]);
+    }
+  }
+
+  function fermerMessage(id: string) {
+    setMessageFerme(id);
+    AsyncStorage.setItem('quizzle.messageFerme.v1', id).catch(() => {});
   }
 
   function reclamerQuete(id: string) {
@@ -618,13 +666,18 @@ function Application() {
           avisVisible={LIEN_AVIS !== '' && bandeauAvisVisible(stats, etatAvis, fermeturesAvis, cleDuJour())}
           onAvis={donnerMonAvis}
           onFermerAvis={fermerBandeauAvis}
+          message={(() => {
+            const m = messageDuJour(cle);
+            return m && m.id !== messageFerme ? { id: m.id, titre: tr(m.titre.fr, m.titre.en), texte: tr(m.texte.fr, m.texte.en), lien: m.lien } : null;
+          })()}
+          onFermerMessage={fermerMessage}
           onVraiFaux={() => setEcran({ nom: 'vf' })}
           onImage={imagesDispo ? () => lancerImage(0) : undefined}
         />
       )}
 
       {ecran.nom === 'preferences' && (
-        <PreferencesEcran prefs={prefs} onChange={changerPreferences} onRetour={() => setEcran({ nom: 'accueil' })} onProfil={() => setEcran({ nom: 'profil', retour: 'preferences' })} onRestaure={() => { chargerTout(); }} />
+        <PreferencesEcran musiqueActive={musique.actif} onToggleMusique={musique.basculer} onRappelChange={() => planifierRappel(serieAffichee(stats, cle), !!jourCourant?.gagnee)} prefs={prefs} onChange={changerPreferences} onRetour={() => setEcran({ nom: 'accueil' })} onProfil={() => setEcran({ nom: 'profil', retour: 'preferences' })} onRestaure={() => { chargerTout(); }} />
       )}
 
       {ecran.nom === 'profil' && (
@@ -905,6 +958,8 @@ function Application() {
           cle={cle}
           imagesDispo={imagesDispo}
           onReclamer={reclamerQuete}
+          defi={defiVersQuete(defiSem, cle, (d) => tr(d.fr, d.en))}
+          onReclamerDefi={reclamerDefi}
           onRetour={() => setEcran({ nom: 'accueil' })}
         />
       )}
