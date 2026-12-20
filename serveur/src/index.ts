@@ -10,6 +10,7 @@ import { routeNotifications } from './notifPush';
 import { routeDefis } from './defis';
 import { routeContenus } from './contenus';
 import { routePaquet } from './paquet';
+import { enregistrerVisite, purgerVisites, routeActifs } from './actifs';
 import { routeGroupes } from './groupes';
 import { routeSociale } from './social';
 import {
@@ -121,7 +122,7 @@ async function supprimerJoueur(env: Env, joueur: Joueur): Promise<Response> {
 
 // --- Routes ------------------------------------------------------------------------------
 export default {
-  async fetch(requete: Request, env: Env): Promise<Response> {
+  async fetch(requete: Request, env: Env, ctx: { waitUntil(promesse: Promise<unknown>): void }): Promise<Response> {
     const url = new URL(requete.url);
     const { pathname } = url;
     const methode = requete.method;
@@ -136,7 +137,11 @@ export default {
     }
 
     // Contenus publies par le serveur (evenements) : publics, sans compte.
-    if (pathname === '/v1/contenus') return routeContenus(requete, env, jourParis());
+    if (pathname === '/v1/contenus') {
+      ctx.waitUntil(enregistrerVisite(requete, env)); // comptage anonyme des appareils actifs (voir actifs.ts)
+      return routeContenus(requete, env, jourParis());
+    }
+    if (pathname === '/v1/actifs') return routeActifs(requete, env);
     // Paquet de contenu (1.5.0 et suivantes) : enigmes, Vrai ou faux, images, calendrier, version minimale.
     if (pathname === '/v1/paquet') return routePaquet(requete, env);
 
@@ -172,5 +177,6 @@ export default {
   // Rappel quotidien (declenche par le cron de wrangler.jsonc).
   async scheduled(_evenement: unknown, env: Env): Promise<void> {
     await rappelModeration(env);
+    await purgerVisites(env);
   },
 };
