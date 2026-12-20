@@ -8,7 +8,7 @@ import { EVENEMENTS, NB_ETAPES, evenementEnCours } from './src/data/evenements';
 import { NB_VUS_GARDES, choisirMystereAventure, essaisAventure, essaisEtape, mystereParId, tousLesMysteres } from './src/game/aventure';
 import { LIEN_PARTAGE } from './src/game/partage';
 import { lireLien } from './src/game/liens';
-import { Bonus, CADEAU_MERCI, PARTIES_CADEAU_MERCI } from './src/game/bonus';
+import { Bonus, CADEAU_MERCI } from './src/game/bonus';
 import { DELAI_AVIS_MS, DetailMoment, MomentAvis, EtatAvis, FermeturesBandeau, bandeauAvisVisible, boutonAvisVisible, chargerEtatAvis, chargerFermetures, demanderAvisNatif, doitDemanderAvis, partiesJouees, sauverEtatAvis, sauverFermetures } from './src/game/avis';
 import { LIEN_AVIS } from './src/config';
 import { enregistrerDefiEnvoye, enregistrerDefiGagne, enregistrerPartage, lireCode } from './src/game/social';
@@ -50,6 +50,7 @@ import { SkinContext } from './src/ui/SkinContext';
 import RecompenseModal, { Recompense } from './src/ui/RecompenseModal';
 import NouveautesModal from './src/ui/NouveautesModal';
 import { chargerContenusLocaux, rafraichirContenus } from './src/game/contenus';
+import { pingQuotidien } from './src/game/ping';
 import { chargerPaquetLocal, rafraichirPaquet, telechargerImagesManquantes } from './src/game/paquet';
 import { paquetActuel } from './src/data/contenuServeur';
 import { etatVersion, noterRappelVu, rappelDejaVuAujourdhui } from './src/game/versionMin';
@@ -249,6 +250,7 @@ function Application() {
         .then(async (nouveau) => {
           if (nouveau) setVersionContenus((v) => v + 1);
           await verifierVersion();
+          pingQuotidien(); // après le paquet : les réglages peuvent couper le ping
           // Les nouvelles images se téléchargent en arrière-plan ; elles ne sont proposées qu'une fois sur le téléphone.
           if (await telechargerImagesManquantes(paquetActuel().images)) setVersionContenus((v) => v + 1);
         })
@@ -353,7 +355,7 @@ function Application() {
     const bonus = extra.bonus ? [...partie.bonus, extra.bonus] : [...partie.bonus];
     // Cadeau de remerciement pour les joueurs fidèles : une seule fois, sans lien avec les avis.
     const jouees = partiesJouees(nouvellesStats);
-    if (!nouvellesStats.cadeauMerci && jouees >= PARTIES_CADEAU_MERCI) {
+    if (!nouvellesStats.cadeauMerci && jouees >= CADEAU_MERCI.parties) {
       nouvellesStats = {
         ...nouvellesStats,
         cadeauMerci: true,

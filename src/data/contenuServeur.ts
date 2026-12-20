@@ -41,6 +41,8 @@ export interface Paquet {
   masques: { enigmes: string[]; vraiFaux: string[]; images: string[] };
   calendrier: Record<string, string | Partial<Record<TrancheAge, string>>>;
   versionMin: { rappel: string; blocage: string; message?: { fr: string; en: string } };
+  /** Réglages à distance (1.6.0), lus par src/game/reglages.ts. */
+  reglages?: unknown;
 }
 
 /** Version du format comprise par cette appli. Un paquet d'un format plus récent est ignoré (on garde le précédent). */

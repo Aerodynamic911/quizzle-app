@@ -34,8 +34,7 @@ export interface Bonus {
 }
 
 /** Cadeau de remerciement, offert une seule fois après autant de parties jouées (tous modes). Sans lien avec les avis. */
-export const PARTIES_CADEAU_MERCI = 25;
-export const CADEAU_MERCI = { jokers: 1, pieces: 100 };
+export const CADEAU_MERCI = { parties: 25, jokers: 1, pieces: 100 };
 
 /** Bonus gagnés quand une série atteint exactement un palier (`null` = série non concernée). */
 export function bonusAttribues(serieJours: number | null, serieVictoires: number | null): Bonus[] {
