@@ -13,10 +13,12 @@
 // L'appli envoie l'ETag recu la derniere fois : si rien n'a change, le serveur repond 304 sans contenu.
 
 import { type Env, erreur } from './commun';
+import { reglagesPropres, type Reglages } from './reglages';
 import calendrierBrut from '../contenu/calendrier.json';
 import enigmesBrutes from '../contenu/enigmes.json';
 import imagesBrutes from '../contenu/images.json';
 import masquesBruts from '../contenu/masques.json';
+import reglagesBruts from '../contenu/reglages.json';
 import versionMinBrute from '../contenu/version-min.json';
 import vraiFauxBruts from '../contenu/vrai-faux.json';
 
@@ -76,6 +78,8 @@ export interface Paquet {
   masques: Masques;
   calendrier: Calendrier;
   versionMin: VersionMin;
+  /** Reglages a distance (1.6.0) : textes, bonus, demande de note, rappel, defi de la semaine, interrupteurs, musique. */
+  reglages: Reglages;
 }
 
 // --- Controles de forme (le script du depot fait en plus les controles de fond : doublons, appli, traduction) ---
@@ -159,6 +163,7 @@ export function construirePaquet(): Paquet {
     },
     calendrier: calendrierPropre(calendrierBrut),
     versionMin: { rappel: versionPropre(vm.rappel), blocage: versionPropre(vm.blocage) },
+    reglages: reglagesPropres(reglagesBruts),
   };
 }
 

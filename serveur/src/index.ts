@@ -11,6 +11,8 @@ import { routeDefis } from './defis';
 import { routeContenus } from './contenus';
 import { routePaquet } from './paquet';
 import { enregistrerVisite, purgerVisites, routeActifs } from './actifs';
+import { routeInvitation } from './invitation';
+import { routePing } from './ping';
 import { routeGroupes } from './groupes';
 import { routeSociale } from './social';
 import {
@@ -142,6 +144,8 @@ export default {
       return routeContenus(requete, env, jourParis());
     }
     if (pathname === '/v1/actifs') return routeActifs(requete, env);
+    if (pathname === '/v1/ping') return routePing(requete, env);
+    if (pathname.startsWith('/v1/invitation/')) return routeInvitation(requete, env);
     // Paquet de contenu (1.5.0 et suivantes) : enigmes, Vrai ou faux, images, calendrier, version minimale.
     if (pathname === '/v1/paquet') return routePaquet(requete, env);
 
