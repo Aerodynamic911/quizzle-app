@@ -7,6 +7,7 @@ import { couleurs, rayon } from '../theme';
 import FondAnime from '../ui/FondAnime';
 import AmisBloc from './AmisBloc';
 import DefisBloc from './DefisBloc';
+import ClassementBloc from './ClassementBloc';
 import GroupesBloc from './GroupesBloc';
 import InvitationBloc from './InvitationBloc';
 
@@ -117,6 +118,7 @@ export default function EntreAmisEcran({ onRetour, jour, onglet: ongletInitial, 
               ))}
             </View>
 
+            {onglet === 'amis' && <ClassementBloc jour={jour} />}
             {onglet === 'amis' && (
               <AmisBloc codeAmi={profil.codeAmi} jour={jour} onChange={onAlertes} codeInitial={invitation?.type === 'ami' ? invitation.code : undefined} />
             )}

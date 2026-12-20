@@ -54,7 +54,7 @@ import { chargerContenusLocaux, rafraichirContenus } from './src/game/contenus';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { pingQuotidien } from './src/game/ping';
 import { DEFI_SEMAINE_VIDE, EtatDefiSemaine, avancerDefiSemaine, chargerDefiSemaine, defiVersQuete, reclamerDefiSemaine, sauverDefiSemaine } from './src/game/defiSemaine';
-import { messageDuJour } from './src/game/reglages';
+import { messageDuJour, pisteDEvenement } from './src/game/reglages';
 import { planifierRappel } from './src/game/rappel';
 import { chargerPaquetLocal, rafraichirPaquet, telechargerImagesManquantes } from './src/game/paquet';
 import { paquetActuel } from './src/data/contenuServeur';
@@ -68,7 +68,7 @@ import ProfilEcran from './src/screens/Profil';
 import { DefiEnLigne, envoyerResultat, repondreDefi } from './src/game/serveur';
 import { AUCUNE_ALERTE, Alertes, compterAlertes } from './src/game/alertes';
 import { rafraichirNotifications, surToucheNotification } from './src/game/notifications';
-import { useMusique } from './src/audio/musique';
+import { pisteDuJour, useMusique } from './src/audio/musique';
 import Home from './src/screens/Home';
 import Quetes from './src/screens/Quetes';
 import Sprint, { piecesSprint } from './src/screens/Sprint';
@@ -165,7 +165,7 @@ function Application() {
   const [miseAJour, setMiseAJour] = useState<'rappel' | 'blocage' | null>(null);
   // La langue est appliquée avant chaque affichage : tous les écrans se rafraîchissent avec ce composant.
   definirLangue(prefs.langue);
-  const musique = useMusique();
+  const musique = useMusique(pret ? pisteDuJour(Math.floor(Date.now() / 86_400_000), pisteDEvenement(evenementEnCours().id)) : 'ambiance', pret);
   // Les bruitages suivent le bouton son de l'accueil.
   useEffect(() => definirEffetsActifs(musique.actif), [musique.actif]);
 

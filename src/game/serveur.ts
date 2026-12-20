@@ -198,6 +198,27 @@ export async function lireAmis(jour: string): Promise<ListeAmis | null> {
   return r.status === 200 ? (r.donnees as ListeAmis) : null;
 }
 
+export interface LigneClassement {
+  id: string;
+  nom: string;
+  moi: boolean;
+  total: number;
+  jours: number;
+  trouves: number;
+}
+
+/** Classement de la semaine (lundi à dimanche) entre moi et mes amis (1.6.0) ; `null` sans profil ou hors ligne. */
+export async function lireClassementSemaine(jour: string): Promise<{ debut: string; fin: string; classement: LigneClassement[] } | null> {
+  try {
+    const compte = await compteLocal();
+    if (!compte) return null;
+    const r = await appeler('/v1/amis/classement?jour=' + encodeURIComponent(jour), 'GET', compte);
+    return r.status === 200 ? r.donnees : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function demanderAmi(
   code: string,
 ): Promise<{ ok: true; statut: 'demande' | 'acceptee' } | { ok: false; erreur: ErreurAmi }> {
