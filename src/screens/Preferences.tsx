@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
-import { Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Linking, Switch, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { CREDITS_IMAGES } from '../data/imagesCredits';
 import { IMAGES, creditsImagesServeur } from '../data/images';
 import { LIEN_AVIS } from '../config';
 import { Difficulte, Langue, Preferences, TrancheAge } from '../game/preferences';
+import { activerRappel, couperRappel, rappelActive } from '../game/rappel';
+import { fonctionActive } from '../game/reglages';
 import { tr } from '../i18n';
 import { couleurs, rayon } from '../theme';
 import FondAnime from '../ui/FondAnime';
@@ -16,6 +18,11 @@ interface Props {
   onProfil: () => void;
   /** Une sauvegarde vient d'être restaurée : l'appli recharge ses données. */
   onRestaure: () => void;
+  /** Musique d'ambiance allumée, et bouton pour la couper. */
+  musiqueActive: boolean;
+  onToggleMusique: () => void;
+  /** Le rappel de série vient d'être allumé ou coupé : il faut le reprogrammer. */
+  onRappelChange: () => void;
 }
 
 interface Choix<T> {
@@ -45,8 +52,25 @@ const ages = (): Choix<TrancheAge>[] => [
   { valeur: 'a50', titre: tr('50 ans et plus', '50 and over') },
 ];
 
-export default function PreferencesEcran({ prefs, onChange, onRetour, onProfil, onRestaure }: Props) {
+export default function PreferencesEcran({ prefs, onChange, onRetour, onProfil, onRestaure, musiqueActive, onToggleMusique, onRappelChange }: Props) {
   const [creditsOuverts, setCreditsOuverts] = useState(false);
+  const [rappel, setRappel] = useState(false);
+  const [rappelRefuse, setRappelRefuse] = useState(false);
+  useEffect(() => {
+    rappelActive().then(setRappel);
+  }, []);
+  async function basculerRappel(v: boolean) {
+    setRappelRefuse(false);
+    if (v) {
+      const ok = await activerRappel();
+      setRappel(ok);
+      setRappelRefuse(!ok);
+    } else {
+      await couperRappel();
+      setRappel(false);
+    }
+    onRappelChange();
+  }
   return (
     <View style={styles.racine}>
       <FondAnime />
@@ -63,6 +87,26 @@ export default function PreferencesEcran({ prefs, onChange, onRetour, onProfil, 
           {LANGUES.map((c) => (
             <Ligne key={c.valeur} choix={c} actif={prefs.langue === c.valeur} onPress={() => onChange({ ...prefs, langue: c.valeur })} />
           ))}
+        </Section>
+
+        <Section titre={tr('Son et rappel', 'Sound and reminder')}>
+          <View style={styles.ligneInterrupteur}>
+            <Text style={styles.libelleInterrupteur}>🎵 {tr("Musique d'ambiance", 'Background music')}</Text>
+            <Switch value={musiqueActive} onValueChange={onToggleMusique} trackColor={{ true: couleurs.accent }} accessibilityLabel={tr("Musique d'ambiance", 'Background music')} />
+          </View>
+          {fonctionActive('rappelSerie') && (
+            <>
+              <View style={styles.ligneInterrupteur}>
+                <Text style={styles.libelleInterrupteur}>🔥 {tr('Rappel de ma série', 'Streak reminder')}</Text>
+                <Switch value={rappel} onValueChange={basculerRappel} trackColor={{ true: couleurs.accent }} accessibilityLabel={tr('Rappel de ma série', 'Streak reminder')} />
+              </View>
+              <Text style={styles.note}>
+                {rappelRefuse
+                  ? tr('Les notifications sont refusées : autorisez-les dans les réglages du téléphone.', 'Notifications are turned off: allow them in your phone settings.')
+                  : tr('Une notification par jour au maximum, le soir, seulement si vous avez une série en cours et pas encore trouvé le mystère du jour.', 'At most one notification a day, in the evening, only if you have a streak going and have not solved the daily mystery yet.')}
+              </Text>
+            </>
+          )}
         </Section>
 
         <Section titre={tr('Difficulté', 'Difficulty')}>
@@ -228,6 +272,8 @@ const styles = StyleSheet.create({
   ligneTitre: { color: couleurs.texte, fontSize: 16, fontWeight: '600' },
   ligneDetail: { color: couleurs.texteSecondaire, fontSize: 13, marginTop: 2 },
   note: { color: couleurs.texteSecondaire, fontSize: 12, lineHeight: 17, marginTop: 8 },
+  ligneInterrupteur: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8 },
+  libelleInterrupteur: { color: couleurs.texte, fontSize: 15, fontWeight: '600', flex: 1, paddingRight: 12 },
   boutonAvis: { backgroundColor: couleurs.accent, borderRadius: rayon, paddingVertical: 13, alignItems: 'center', marginTop: 12 },
   boutonAvisTexte: { color: '#1B1B1B', fontSize: 16, fontWeight: '800' },
 });
