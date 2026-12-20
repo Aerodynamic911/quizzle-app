@@ -8,6 +8,7 @@ import FondAnime from '../ui/FondAnime';
 import AmisBloc from './AmisBloc';
 import DefisBloc from './DefisBloc';
 import GroupesBloc from './GroupesBloc';
+import InvitationBloc from './InvitationBloc';
 
 export type OngletSocial = 'amis' | 'clans' | 'defis';
 
@@ -29,10 +30,12 @@ interface Props {
   onAlertes?: () => void;
   /** Ouvert par un lien d'invitation : code prérempli dans l'onglet Amis ou Clans. */
   invitation?: { type: 'ami' | 'clan'; code: string };
+  /** Jokers gagnés avec un code d'invitation (« Invite un ami »). */
+  onJokersInvitation?: (jokers: number) => void;
 }
 
 /** Écran « Entre amis » : amis, clans et défis, accessibles depuis l'accueil (sortis du profil en 1.4.2). */
-export default function EntreAmisEcran({ onRetour, jour, onglet: ongletInitial, onRelever, onLancerDefi, onCode, onPseudo, alertes = AUCUNE_ALERTE, onAlertes, invitation }: Props) {
+export default function EntreAmisEcran({ onRetour, jour, onglet: ongletInitial, onRelever, onLancerDefi, onCode, onPseudo, alertes = AUCUNE_ALERTE, onAlertes, invitation, onJokersInvitation }: Props) {
   const [onglet, setOnglet] = useState<OngletSocial>(
     invitation ? (invitation.type === 'clan' ? 'clans' : 'amis') : ongletInitial ?? (alertes.amis === 0 && alertes.defis > 0 ? 'defis' : 'amis'),
   );
@@ -93,6 +96,7 @@ export default function EntreAmisEcran({ onRetour, jour, onglet: ongletInitial, 
               </TouchableOpacity>
             </View>
             <CodeDefi onCode={onCode} />
+            {onJokersInvitation && <InvitationBloc onJokers={onJokersInvitation} />}
           </>
         ) : (
           <>
@@ -135,6 +139,7 @@ export default function EntreAmisEcran({ onRetour, jour, onglet: ongletInitial, 
                 <CodeDefi onCode={onCode} />
               </>
             )}
+            {onglet === 'amis' && onJokersInvitation && <InvitationBloc onJokers={onJokersInvitation} />}
           </>
         )}
       </ScrollView>

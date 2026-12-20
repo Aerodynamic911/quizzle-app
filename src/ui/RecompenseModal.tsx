@@ -157,7 +157,8 @@ export default function RecompenseModal({
               {recompense.bonus.origine === "partages" ||
               recompense.bonus.origine === "defi" ||
               recompense.bonus.origine === "defiEnvoye" ||
-              recompense.bonus.origine === "merci"
+              recompense.bonus.origine === "merci" ||
+              recompense.bonus.origine === "invitation"
                 ? `🎁 ${tr("Merci !", "Thank you!")}`
                 : `🔥 ${tr("Bonus de série !", "Streak bonus!")}`}
             </Text>
@@ -196,6 +197,11 @@ export default function RecompenseModal({
                             "Merci d’avoir défié un ami ! Un nouveau joker vous attend demain.",
                             "Thanks for challenging a friend! Another joker awaits you tomorrow.",
                           )
+                        : recompense.bonus.origine === "invitation"
+                          ? tr(
+                              "Merci d’avoir fait découvrir Quizzle à un ami !",
+                              "Thanks for introducing a friend to Quizzle!",
+                            )
                         : recompense.bonus.origine === "merci"
                           ? tr(
                               "Merci de jouer à Quizzle ! Déjà {n} parties : voici un petit cadeau.",
