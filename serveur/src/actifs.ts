@@ -7,6 +7,7 @@
 
 import { sha256 } from './auth';
 import { type Env, erreur, json, jourParis } from './commun';
+import { purgerPings, resumerPings } from './ping';
 
 const CONSERVATION_JOURS = 120;
 const FENETRE_JOURS = 60;
@@ -16,6 +17,7 @@ let tableCreee = false;
 
 async function creerTable(env: Env): Promise<void> {
   if (tableCreee) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS pings (jour TEXT NOT NULL, empreinte TEXT NOT NULL, os TEXT NOT NULL, version TEXT NOT NULL, PRIMARY KEY (jour, empreinte)) WITHOUT ROWID').run();
   await env.DB.prepare(
     'CREATE TABLE IF NOT EXISTS visites (jour TEXT NOT NULL, empreinte TEXT NOT NULL, PRIMARY KEY (jour, empreinte)) WITHOUT ROWID',
   ).run();
@@ -49,6 +51,7 @@ export function decalerJour(jour: string, delta: number): string {
 export async function purgerVisites(env: Env): Promise<void> {
   await creerTable(env);
   await env.DB.prepare('DELETE FROM visites WHERE jour < ?').bind(decalerJour(jourParis(), -CONSERVATION_JOURS)).run();
+  await purgerPings(env, decalerJour(jourParis(), -CONSERVATION_JOURS));
 }
 
 interface Ligne {
@@ -118,7 +121,10 @@ export async function routeActifs(requete: Request, env: Env): Promise<Response>
   const { results } = await env.DB.prepare('SELECT jour, empreinte FROM visites WHERE jour >= ?')
     .bind(decalerJour(aujourdhui, -CONSERVATION_JOURS))
     .all<Ligne>();
-  const reponse = json(calculerActifs(results ?? [], aujourdhui));
+  const { results: pings } = await env.DB.prepare('SELECT jour, empreinte, os, version FROM pings WHERE jour >= ?')
+    .bind(decalerJour(aujourdhui, -CONSERVATION_JOURS))
+    .all<{ jour: string; empreinte: string; os: string; version: string }>();
+  const reponse = json({ ...calculerActifs(results ?? [], aujourdhui), ping: resumerPings(pings ?? [], aujourdhui, decalerJour) });
   reponse.headers.set('Cache-Control', 'no-store');
   return reponse;
 }
