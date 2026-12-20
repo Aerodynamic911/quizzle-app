@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as StoreReview from "expo-store-review";
+import { AVIS, fonctionActive } from "./reglages";
 import type { Stats } from "./storage";
 
 /**
@@ -12,20 +13,10 @@ import type { Stats } from "./storage";
  */
 export type MomentAvis = "victoire" | "sprint" | "vraifaux";
 
-/** Parties jouées (tous modes) avant la première demande : pas dès la première partie. */
-const PARTIES_MIN = 3;
-/** Victoires d'affilée qui déclenchent la demande après une partie gagnée. */
-const SERIE_VICTOIRES_MIN = 3;
-/** Mystère trouvé en autant d'essais ou moins : un moment de fierté. */
-const ESSAIS_MAX_FIERTE = 2;
-/** Sprints terminés avant que la fin d'un Sprint déclenche la demande. */
-const SPRINTS_MIN = 2;
 /** Part de bonnes réponses au Vrai ou faux qui déclenche la demande. */
 const VF_TAUX_MIN = 0.8;
 /** Jours minimum entre deux demandes. */
-export const JOURS_ENTRE_DEMANDES = 45;
-/** Demandes au plus sur la vie de l'appareil. */
-const DEMANDES_MAX = 6;
+export const JOURS_ENTRE_DEMANDES = 45; // valeur réelle : AVIS.joursEntreDemandes
 /** Délai après la fin de la partie, pour laisser le joueur voir son résultat (et le récap du Sprint). */
 export const DELAI_AVIS_MS = 6000;
 
@@ -61,18 +52,19 @@ export function doitDemanderAvis(
   etat: EtatAvis,
   detail: DetailMoment = {},
 ): boolean {
-  if (etat === "ouvert") return false;
-  if (stats.avisDemandes >= DEMANDES_MAX) return false;
-  if (partiesJouees(stats) < PARTIES_MIN) return false;
-  if (joursEntre(stats.dernierAvis, aujourdhui) < JOURS_ENTRE_DEMANDES)
+  if (etat === "ouvert" || !fonctionActive("demandeNote")) return false;
+  if (stats.avisDemandes >= AVIS.demandesMax) return false;
+  if (partiesJouees(stats) < AVIS.partiesMin) return false;
+  if (joursEntre(stats.dernierAvis, aujourdhui) < AVIS.joursEntreDemandes)
     return false;
   if (moment === "victoire") {
     return (
-      stats.serieVictoires >= SERIE_VICTOIRES_MIN ||
-      (detail.essais !== undefined && detail.essais <= ESSAIS_MAX_FIERTE)
+      stats.serieVictoires >= AVIS.serieVictoiresMin ||
+      stats.serie >= AVIS.joursDeJeuMin ||
+      (detail.essais !== undefined && detail.essais <= AVIS.essaisMaxFierte)
     );
   }
-  if (moment === "sprint") return stats.sprints >= SPRINTS_MIN;
+  if (moment === "sprint") return stats.sprints >= AVIS.sprintsMin;
   const total = detail.total ?? 0;
   return total > 0 && (detail.bonnes ?? 0) / total >= VF_TAUX_MIN;
 }
@@ -162,7 +154,7 @@ export function bandeauAvisVisible(
   fermetures: FermeturesBandeau = { le: null, fois: 0 },
   aujourdhui = "",
 ): boolean {
-  if (etat === "ouvert" || partiesJouees(stats) < PARTIES_MIN) return false;
+  if (etat === "ouvert" || partiesJouees(stats) < AVIS.partiesMin) return false;
   if (etat === "aucun") return true;
   if (fermetures.fois >= FERMETURES_MAX) return false;
   return joursEntre(fermetures.le, aujourdhui) >= JOURS_RETOUR_BANDEAU;
@@ -170,5 +162,5 @@ export function bandeauAvisVisible(
 
 /** Le bouton de fin de partie gagnée : tant que le joueur n'a pas ouvert la page d'avis. */
 export function boutonAvisVisible(stats: Stats, etat: EtatAvis): boolean {
-  return etat !== "ouvert" && partiesJouees(stats) >= PARTIES_MIN;
+  return etat !== "ouvert" && partiesJouees(stats) >= AVIS.partiesMin;
 }

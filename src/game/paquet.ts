@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 // API « legacy » d'expo-file-system (toujours fournie par Expo 58) : documentDirectory, downloadAsync…
 import * as FileSystem from 'expo-file-system/legacy';
 import { URL_SERVEUR } from '../config';
+import { appliquerReglages } from './reglages';
 import { FORMAT_PAQUET, ImagePaquet, Paquet, appliquerPaquet, imageLocale, marquerImageLocale } from '../data/contenuServeur';
 
 /**
@@ -60,6 +61,7 @@ function nettoyer(brut: any): Paquet | null {
     masques: { enigmes: liste(m.enigmes) ? m.enigmes : [], vraiFaux: liste(m.vraiFaux) ? m.vraiFaux : [], images: liste(m.images) ? m.images : [] },
     calendrier: brut.calendrier && typeof brut.calendrier === 'object' ? brut.calendrier : {},
     versionMin: { rappel: version(vm.rappel), blocage: version(vm.blocage) },
+    reglages: brut.reglages && typeof brut.reglages === 'object' ? brut.reglages : {},
   };
 }
 
@@ -124,6 +126,7 @@ export async function chargerPaquetLocal(): Promise<void> {
     const p = nettoyer(lu.paquet);
     if (!p) return;
     appliquerPaquet(p);
+    appliquerReglages(p.reglages);
     etag = typeof lu.etag === 'string' ? lu.etag : null;
     await reconnaitreImages(p.images);
   } catch {
@@ -143,6 +146,7 @@ export async function rafraichirPaquet(): Promise<boolean> {
     if (!p) return false;
     etag = r.headers.get('etag');
     appliquerPaquet(p);
+    appliquerReglages(p.reglages);
     await AsyncStorage.setItem(CLE, JSON.stringify({ etag, paquet: p }));
     await reconnaitreImages(p.images);
     return true;
