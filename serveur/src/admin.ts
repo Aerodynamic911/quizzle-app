@@ -1,6 +1,6 @@
 // BackOffice de moderation : une page web + quelques routes /admin.
 // Acces : Cloudflare Access devant admin.occitangames.com, et, en plus, verification ici
-// que l'adresse e-mail authentifiee par Access est bien celle du secret ADMIN_EMAIL.
+// que le jeton signe par Access (signature, audience, expiration) porte une adresse du secret ADMIN_EMAIL.
 
 import { FAVICON_PNG_BASE64 } from './favicon';
 import { effacerJoueur } from './effacement';
@@ -26,15 +26,51 @@ interface LignePseudo {
   signalements: number;
 }
 
-// Identite donnee par Cloudflare Access : en-tete e-mail, sinon contenu du jeton d'acces.
-function emailAccess(requete: Request): string {
-  const direct = (requete.headers.get('cf-access-authenticated-user-email') ?? '').trim().toLowerCase();
-  if (direct) return direct;
+// Cles publiques de signature de Cloudflare Access (gardees 10 minutes en memoire).
+let cles: { domaine: string; le: number; liste: JsonWebKey[] } | null = null;
+
+async function clesAccess(domaine: string): Promise<JsonWebKey[]> {
+  if (cles && cles.domaine === domaine && Date.now() - cles.le < 600_000) return cles.liste;
+  const rep = await fetch(`https://${domaine}/cdn-cgi/access/certs`);
+  if (!rep.ok) throw new Error('certs');
+  const donnees = (await rep.json()) as { keys: JsonWebKey[] };
+  cles = { domaine, le: Date.now(), liste: donnees.keys };
+  return donnees.keys;
+}
+
+function b64url(texte: string): Uint8Array<ArrayBuffer> {
+  const b = atob(texte.replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(b, (c) => c.charCodeAt(0)) as Uint8Array<ArrayBuffer>;
+}
+
+// Identite donnee par Cloudflare Access : on ne fait confiance qu'au jeton signe par Cloudflare
+// (signature RS256, emetteur, audience et expiration verifies). Les en-tetes e-mail sont ignores.
+async function emailAccess(requete: Request, env: Env): Promise<string> {
+  const domaine = (env.ACCESS_TEAM_DOMAIN ?? '').trim();
+  const aud = (env.ACCESS_AUD ?? '').trim();
   const jeton = requete.headers.get('cf-access-jwt-assertion') ?? '';
+  if (!domaine || !aud || !jeton) return '';
   try {
-    const charge = jeton.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-    const donnees = JSON.parse(atob(charge)) as { email?: string };
-    return (donnees.email ?? '').trim().toLowerCase();
+    const [h, c, sig] = jeton.split('.');
+    if (!h || !c || !sig) return '';
+    const entete = JSON.parse(new TextDecoder().decode(b64url(h))) as { alg?: string; kid?: string };
+    if (entete.alg !== 'RS256') return '';
+    const jwk = (await clesAccess(domaine)).find((k) => (k as { kid?: string }).kid === entete.kid);
+    if (!jwk) return '';
+    const cle = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', cle, b64url(sig), new TextEncoder().encode(`${h}.${c}`));
+    if (!ok) return '';
+    const charge = JSON.parse(new TextDecoder().decode(b64url(c))) as {
+      email?: string;
+      iss?: string;
+      aud?: string | string[];
+      exp?: number;
+    };
+    if (charge.iss !== `https://${domaine}`) return '';
+    const auds = Array.isArray(charge.aud) ? charge.aud : [charge.aud ?? ''];
+    if (!auds.includes(aud)) return '';
+    if (!charge.exp || charge.exp * 1000 < Date.now()) return '';
+    return (charge.email ?? '').trim().toLowerCase();
   } catch {
     return '';
   }
@@ -42,14 +78,15 @@ function emailAccess(requete: Request): string {
 
 // ADMIN_EMAIL peut contenir plusieurs adresses separees par des virgules.
 // Retourne null si l'acces est autorise, sinon la raison du refus.
-function refus(requete: Request, env: Env): string | null {
+async function refus(requete: Request, env: Env): Promise<string | null> {
   const autorises = (env.ADMIN_EMAIL ?? '')
     .split(',')
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
   if (!autorises.length) return 'secret_absent';
-  const recu = emailAccess(requete);
-  if (!recu) return 'email_absent';
+  if (!env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return 'access_non_configure';
+  const recu = await emailAccess(requete, env);
+  if (!recu) return 'jeton_invalide';
   return autorises.includes(recu) ? null : 'email_different';
 }
 
@@ -60,7 +97,7 @@ export async function adminRequete(requete: Request, env: Env, url: URL): Promis
     return new Response(octets, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' } });
   }
 
-  const motif = refus(requete, env);
+  const motif = await refus(requete, env);
   if (motif) return erreur(403, 'acces_refuse', { motif });
 
   const { pathname } = url;
