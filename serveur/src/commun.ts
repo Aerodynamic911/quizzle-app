@@ -21,6 +21,9 @@ export interface Env {
   DB: D1Database;
   // Secret Cloudflare : adresse e-mail autorisee dans le BackOffice (jamais dans le depot).
   ADMIN_EMAIL?: string;
+  // Cloudflare Access : domaine d'equipe (ex. monequipe.cloudflareaccess.com) et AUD de l'application. Les deux sont obligatoires : sans eux, le BackOffice refuse tout.
+  ACCESS_TEAM_DOMAIN?: string;
+  ACCESS_AUD?: string;
   // Secret : sel de l'empreinte anonyme des appareils (comptage des joueurs actifs). Absent = rien n'est compte.
   SEL_VISITES?: string;
   // Secret : jeton de lecture de GET /v1/actifs (collecte du tableau de bord). Absent = route inexistante.
