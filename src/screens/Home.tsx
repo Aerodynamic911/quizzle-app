@@ -96,7 +96,10 @@ export default function Home({
 }: Props) {
   // Sur un petit écran (iPhone SE), le bandeau écraserait la mascotte : le bouton des préférences reste disponible.
   const { height: hauteurEcran } = useWindowDimensions();
-  const afficherAvis = avisVisible && hauteurEcran >= 800;
+  // Un seul bandeau à la fois (le message du serveur prime sur la demande d'avis).
+  const [bandeauMasque, setBandeauMasque] = useState(false);
+  const afficherAvis = avisVisible && hauteurEcran >= 800 && !message && !bandeauMasque;
+  const afficherMessage = !!message && !bandeauMasque;
   // Petit écran : le bloc « Jouez entre amis » perd son titre et ses lignes d'état pour laisser de la place à la mascotte.
   // Il passe aussi en compact si la mascotte n'a plus la place (Android avec grande police ou barres système hautes) :
   // une fois activé, il le reste pour ne pas osciller (le compact libère de la place, qui le désactiverait).
@@ -116,6 +119,11 @@ export default function Home({
   useEffect(() => {
     if (hauteurScene && hauteurPuces && placeMascotte < 90 && !manquePlace) setManquePlace(true);
   }, [hauteurScene, hauteurPuces, placeMascotte, manquePlace]);
+  // Si, même en mode compact, le bandeau prend la place des puces (série, jokers, cartes), on le retire pour cet affichage :
+  // il ne chevauche jamais rien. Une fois retiré, il le reste (sinon il reviendrait et repousserait les puces en boucle).
+  useEffect(() => {
+    if (compact && hauteurScene && hauteurPuces && placeMascotte < 90 && (message || avisVisible) && !bandeauMasque) setBandeauMasque(true);
+  }, [compact, hauteurScene, hauteurPuces, placeMascotte, message, avisVisible, bandeauMasque]);
   const tauxVictoire = stats.parties > 0 ? Math.round((stats.victoires / stats.parties) * 100) : 0;
   const maxRep = Math.max(1, ...stats.repartition);
 
@@ -239,7 +247,7 @@ export default function Home({
         </View>
       </View>
 
-      {message && (
+      {afficherMessage && message && (
         <View style={styles.bandeauAvis}>
           <TouchableOpacity
             style={styles.bandeauAvisCorps}
@@ -247,8 +255,8 @@ export default function Home({
             activeOpacity={message.lien ? 0.85 : 1}
             accessibilityRole={message.lien ? 'link' : 'text'}
           >
-            <Text style={styles.bandeauAvisTexte}>{message.titre}</Text>
-            <Text style={styles.bandeauAvisAction}>{message.texte}</Text>
+            <Text style={styles.bandeauAvisTexte} numberOfLines={1}>{message.titre}</Text>
+            <Text style={styles.bandeauAvisAction} numberOfLines={2}>{message.texte}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => onFermerMessage?.(message.id)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityRole="button" accessibilityLabel={tr('Fermer', 'Close')}>
             <Text style={styles.bandeauAvisFermer}>✕</Text>
