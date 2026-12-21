@@ -3,7 +3,15 @@
   "avis": {},
   "bonus": {},
   "rappel": {},
-  "messages": [],
+  "messages": [
+    {
+      "id": "test-reglage-21-12",
+      "debut": "2026-12-21",
+      "fin": "2026-12-23",
+      "titre": { "fr": "Test des réglages à distance", "en": "Remote settings test" },
+      "texte": { "fr": "Ce message vient du serveur, sans nouvelle version de l'appli.", "en": "This message comes from the server, with no new app version." }
+    }
+  ],
   "defisSemaine": [],
   "musique": { "pistes": [], "parEvenement": {} }
 }
