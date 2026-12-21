@@ -17,6 +17,11 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Cloudflare Access (BackOffice) : valeurs publiques, pas des secrets (verification du jeton signe).
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "benichoujulien.cloudflareaccess.com",
+    "ACCESS_AUD": "ca99cd8080789a8964aaa798832148ceeff3bb52bb87d4756377b945c49bbdd1"
+  },
   "triggers": { "crons": ["0 8 * * *"] },
   "observability": { "enabled": true }
 }
