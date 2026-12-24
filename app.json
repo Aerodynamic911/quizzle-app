@@ -3,13 +3,14 @@
     "name": "Quizzle",
     "slug": "mot-mystere",
     "owner": "solauw-sound",
-    "version": "1.6.0",
+    "version": "1.6.1",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0F1224",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.occitangames.quizzle",
+      "googleServicesFile": "./GoogleService-Info.plist",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleDevelopmentRegion": "fr",
@@ -18,6 +19,12 @@
           "en"
         ],
         "CFBundleAllowMixedLocalizations": true,
+        "FIREBASE_ANALYTICS_COLLECTION_ENABLED": false,
+        "GOOGLE_ANALYTICS_DEFAULT_ALLOW_ANALYTICS_STORAGE": false,
+        "GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE": false,
+        "GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA": false,
+        "GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS": false,
+        "FirebaseAutomaticScreenReportingEnabled": false,
         "NSPhotoLibraryUsageDescription": "Quizzle peut enregistrer l'image de votre défi dans vos photos, seulement si vous le choisissez au moment du partage.",
         "NSPhotoLibraryAddUsageDescription": "Quizzle peut enregistrer l'image de votre défi dans vos photos, seulement si vous le choisissez au moment du partage."
       },
@@ -129,6 +136,11 @@
         {
           "android": {
             "enableMinifyInReleaseBuilds": false
+          },
+          "ios": {
+            "extraPods": [
+              { "name": "GoogleUtilities", "modular_headers": true }
+            ]
           }
         }
       ],

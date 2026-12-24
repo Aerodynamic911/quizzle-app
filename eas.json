@@ -24,9 +24,7 @@
         "uploadDebugSymbols": true
       },
       "uploadSourceMaps": true,
-      "android": {
-        "uploadDebugSymbols": true
-      }
+      "android": {}
     }
   },
   "submit": {

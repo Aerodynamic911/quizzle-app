@@ -19,6 +19,8 @@ export const INTERRUPTEURS = {
   defiSemaine: true,
   classementAmis: true,
   demandeNote: true,
+  /** Question sur la mesure de la publicité (iPhone). */
+  mesurePub: true,
 };
 const INTERRUPTEURS_DEFAUT = { ...INTERRUPTEURS };
 
