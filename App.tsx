@@ -60,6 +60,8 @@ import { chargerPaquetLocal, rafraichirPaquet, telechargerImagesManquantes } fro
 import { paquetActuel } from './src/data/contenuServeur';
 import { etatVersion, noterRappelVu, rappelDejaVuAujourdhui } from './src/game/versionMin';
 import MiseAJourModal from './src/ui/MiseAJourModal';
+import MesurePubModal from './src/ui/MesurePubModal';
+import { choisirMesure, preparerMesure } from './src/game/mesurePub';
 import { fermerNouveautes, nouveautesAAfficher } from './src/game/nouveautes';
 import EvenementCarte from './src/screens/EvenementCarte';
 import Game from './src/screens/Game';
@@ -159,6 +161,8 @@ function Application() {
   const [fermeturesAvis, setFermeturesAvis] = useState<FermeturesBandeau>({ le: null, fois: 0 });
   // Écran de nouveautés après une mise à jour (au plus 3 ouvertures, voir src/game/nouveautes.ts).
   const [nouveautes, setNouveautes] = useState(false);
+  // Accord pour mesurer la publicité (iPhone), demandé une seule fois.
+  const [demandeMesure, setDemandeMesure] = useState(false);
   // Change quand le serveur apporte un nouveau contenu (événement) : l'écran se redessine.
   const [, setVersionContenus] = useState(0);
   // Demande de mise à jour réglée par le serveur : rappel qu'on peut fermer, ou blocage.
@@ -296,6 +300,10 @@ function Application() {
     };
     // Une seule fois par ouverture de l'appli, quand les données sont chargées.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pret]);
+
+  useEffect(() => {
+    if (pret) preparerMesure().then(setDemandeMesure);
   }, [pret]);
 
   useEffect(() => {
@@ -1068,6 +1076,15 @@ function Application() {
         onFermer={() => {
           setMiseAJour(null);
           noterRappelVu();
+        }}
+      />
+
+      <MesurePubModal
+        // Jamais deux fenêtres à la fois (iOS), ni pendant l'écran de chargement.
+        visible={demandeMesure && pret && delaiEcoule && !nouveautes && recompenses.length === 0 && miseAJour === null}
+        onChoix={(accepte) => {
+          setDemandeMesure(false);
+          choisirMesure(accepte);
         }}
       />
 

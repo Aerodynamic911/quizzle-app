@@ -5,6 +5,7 @@ import { IMAGES, creditsImagesServeur } from '../data/images';
 import { LIEN_AVIS } from '../config';
 import { Difficulte, Langue, Preferences, TrancheAge } from '../game/preferences';
 import { activerRappel, couperRappel, rappelActive } from '../game/rappel';
+import { choisirMesure, choixMesure, mesureDisponible } from '../game/mesurePub';
 import { fonctionActive } from '../game/reglages';
 import { tr } from '../i18n';
 import { couleurs, rayon } from '../theme';
@@ -58,6 +59,10 @@ export default function PreferencesEcran({ prefs, onChange, onRetour, onProfil, 
   const [rappelRefuse, setRappelRefuse] = useState(false);
   useEffect(() => {
     rappelActive().then(setRappel);
+  }, []);
+  const [mesure, setMesure] = useState(false);
+  useEffect(() => {
+    choixMesure().then((c) => setMesure(c === 'oui'));
   }, []);
   async function basculerRappel(v: boolean) {
     setRappelRefuse(false);
@@ -147,6 +152,29 @@ export default function PreferencesEcran({ prefs, onChange, onRetour, onProfil, 
             <Text style={styles.boutonAvisTexte}>👤 {tr('Mon pseudo', 'My nickname')}</Text>
           </TouchableOpacity>
         </Section>
+
+        {mesureDisponible() && (
+          <Section titre={tr('Confidentialité', 'Privacy')}>
+            <View style={styles.ligneInterrupteur}>
+              <Text style={styles.libelleInterrupteur}>📊 {tr('Mesure de nos publicités', 'Measuring our ads')}</Text>
+              <Switch
+                value={mesure}
+                onValueChange={(v) => {
+                  setMesure(v);
+                  choisirMesure(v);
+                }}
+                trackColor={{ true: couleurs.accent }}
+                accessibilityLabel={tr('Mesure de nos publicités', 'Measuring our ads')}
+              />
+            </View>
+            <Text style={styles.note}>
+              {tr(
+                'Si elle est activée, Google reçoit des données techniques pour nous dire quelles publicités amènent des joueurs.',
+                'When on, Google receives technical data to tell us which ads bring players.',
+              )}
+            </Text>
+          </Section>
+        )}
 
         {LIEN_AVIS !== '' && (
           <Section titre={tr('Votre avis', 'Your review')}>
